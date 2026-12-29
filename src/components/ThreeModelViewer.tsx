@@ -1,8 +1,9 @@
-import React, { useEffect, Suspense, useState, useRef, useCallback } from 'react';
+import React, { useEffect, Suspense, useState, useRef, useCallback, useMemo } from 'react';
 import * as THREE from 'three';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { OrbitControls, Loader } from '@react-three/drei';
 import { GLTFLoader } from 'three-stdlib';
+import { NutKeo3D, thaoTac3D } from './project/dieuKhien3D';
 import { AlertCircle, RefreshCw, Focus, Camera, Box } from 'lucide-react';
 
 // ---------------------------------------------------------------------------
@@ -199,14 +200,23 @@ interface ThreeModelViewerProps {
  ignoreModuleNames?: string[];
 }
 
-export function ThreeModelViewer({ url, focusModuleNames, focusKey, ignoreModuleNames }: ThreeModelViewerProps) {
+export function ThreeModelViewer({ url, focusModuleNames: focusGoc, focusKey, ignoreModuleNames: ignoreGoc }: ThreeModelViewerProps) {
  const [error, setError] = useState<string | null>(null);
  const controlsRef = useRef<any>(null);
+ const khungRef = useRef<HTMLDivElement>(null);
  const [scene, setScene] = useState<THREE.Group | null>(null);
  const [focusTarget, setFocusTarget] = useState<FocusTarget | null>(null);
  const [boundingBox, setBoundingBox] = useState<THREE.Box3 | null>(null);
  const [showBoundingBox, setShowBoundingBox] = useState(true);
  const [isOrtho, setIsOrtho] = useState(true);
+ const [cheDoKeo, setCheDoKeo] = useState(false);
+ // Giữ nguyên tham chiếu khi nội dung không đổi, để dữ liệu cập nhật không làm mất góc nhìn đang xem
+ const khoaFocus = JSON.stringify(focusGoc ?? []);
+ const khoaBoQua = JSON.stringify(ignoreGoc ?? []);
+ const focusModuleNames = useMemo<string[]>(() => JSON.parse(khoaFocus), [khoaFocus]);
+ const ignoreModuleNames = useMemo<string[]>(() => JSON.parse(khoaBoQua), [khoaBoQua]);
+ const dangXemCum = useRef(false);
+ dangXemCum.current = focusModuleNames.length > 0;
  const sceneBounds = useRef<{ center: THREE.Vector3; maxDim: number } | null>(null);
 
  // Extract key from module code: "OAHB1_BAT2.T1" → "bat2"
@@ -275,11 +285,12 @@ export function ThreeModelViewer({ url, focusModuleNames, focusKey, ignoreModule
   const size = box.getSize(new THREE.Vector3());
   const maxDim = Math.max(size.x, size.y, size.z);
 
-  // Zoom: object fills ~80% of viewport (~800px reference width)
-  const isMobile = window.innerWidth < 640;
-  const fillRatio = isMobile ? 0.8 * 0.5 : 0.8;
-  const viewportRef = 800;
-  const zoom = Math.min(500, Math.max(5, (viewportRef * fillRatio) / maxDim));
+  // Zoom: cả cụm nằm gọn ~85% khung thật. Kích thước hình chiếu khi nhìn theo hướng (1, 1, 1)
+  const rongKhung = khungRef.current?.clientWidth || 800;
+  const caoKhung = khungRef.current?.clientHeight || 600;
+  const rongChieu = Math.max(0.01, (size.x + size.z) / Math.SQRT2);
+  const caoChieu = Math.max(0.01, (size.x + 2 * size.y + size.z) / Math.sqrt(6));
+  const zoom = Math.min(500, Math.max(5, 0.85 * Math.min(rongKhung / rongChieu, caoKhung / caoChieu)));
 
   // Camera offset: comfortable isometric distance
   const distance = maxDim * 1.5;
@@ -324,9 +335,9 @@ export function ThreeModelViewer({ url, focusModuleNames, focusKey, ignoreModule
   }
  }, [scene]);
 
- // Auto-reset on first load
+ // Auto-reset on first load (đang xem một cụm thì giữ zoom cụm, vd khi vừa chuyển sang file 3D khác)
  useEffect(() => {
-  if (scene) {
+  if (scene && !dangXemCum.current) {
    const timer = setTimeout(() => resetView(), 120);
    return () => clearTimeout(timer);
   }
@@ -370,7 +381,7 @@ export function ThreeModelViewer({ url, focusModuleNames, focusKey, ignoreModule
  }
 
  return (
-  <div className="w-full h-full bg-[#f8f9fa] relative group">
+  <div ref={khungRef} className="w-full h-full bg-[#f8f9fa] relative group">
    <Canvas
     key={isOrtho ? 'ortho' : 'persp'}
     orthographic={isOrtho}
@@ -387,10 +398,11 @@ export function ThreeModelViewer({ url, focusModuleNames, focusKey, ignoreModule
     </Suspense>
     <FocusAnimator target={focusTarget} onDone={() => setFocusTarget(null)} controlsRef={controlsRef} />
     {showBoundingBox && <FocusBoundingBox box={boundingBox} clusterKey={focusKey || ''} />}
-    <OrbitControls ref={controlsRef} enableRotate enableZoom enablePan={false} makeDefault />
+    <OrbitControls ref={controlsRef} {...thaoTac3D(cheDoKeo)} makeDefault />
    </Canvas>
 
     <div className="absolute bottom-3 right-3 flex items-center space-x-2">
+     <NutKeo3D bat={cheDoKeo} onDoi={() => setCheDoKeo((v) => !v)} />
      <button type="button" onClick={() => { setBoundingBox(null); resetView(); }} title="Tự động căn góc Isometric"
       className="p-2 bg-white/95 backdrop-blur-sm text-slate-700 rounded-lg shadow-lg hover:text-indigo-600 transition-all border border-slate-200 cursor-pointer">
       <Focus size={14} />

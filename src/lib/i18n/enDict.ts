@@ -1,5 +1,7 @@
 /* Sinh tự động từ mã nguồn (scripts dịch) — từ điển Việt → Anh cho lớp dịch giao diện. Bổ sung chuỗi mới theo hướng dẫn docs/da-ngon-ngu.md. */
 export const DICT: Record<string, string> = {
+"Đang kéo. Bấm để chuyển về xoay": "Panning. Click to switch to rotate",
+"Đang xoay. Bấm để chuyển sang kéo": "Rotating. Click to switch to pan",
 "Tấm chi tiết": "Panel part",
 "Đang tra dự án…": "Looking up the project…",
 "Dự án chưa có tấm này. Mở bản vẽ trong SketchUp, bấm Gửi lên ERP rồi quét lại.": "This panel is not in the project yet. Open the drawing in SketchUp, press Gửi lên ERP, then scan again.",

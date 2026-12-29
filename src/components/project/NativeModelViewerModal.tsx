@@ -18,6 +18,17 @@ function chuanHoa3D(s: string): string {
   .replace(/[^a-z0-9]/g, '');
 }
 
+/**
+ * Mã dạng "DỰ ÁN_CỤM_T1_Cánh trái" (plugin EasyCabinet): cụm nằm GIỮA mã, đoạn cuối "T1" trùng nhau ở mọi cụm.
+ * Trả về khoá gồm dự án + cụm + tủ ("daikitt1"). Mã kiểu khác → '' (dùng cách cũ: đoạn cuối là cụm).
+ */
+function khoaCumGiuaMa(ma: string, cum: string): string {
+ const doan = String(ma || '').split('_');
+ const c = chuanHoa3D(cum);
+ const i = c ? doan.findIndex((d, k) => k > 0 && k < doan.length - 1 && chuanHoa3D(d) === c) : -1;
+ return i === -1 ? '' : chuanHoa3D(doan.slice(0, i + 2).join(''));
+}
+
 function toEmbeddableUrl(url: string): string {
  if (!url) return '';
  const match = url.match(/\/file\/d\/([^/]+)/);
@@ -124,7 +135,8 @@ export function NativeModelViewerModal({
    projectEntries.forEach(e => {
     if (e.cluster !== c) return;
     // Tên object chỉnh thủ công thay cho moduleCode; không có thì dùng logic gốc
-    addName(e.objectName || e.moduleCode || '');
+    const ma = e.objectName || e.moduleCode || '';
+    addName(khoaCumGiuaMa(ma, c) || ma);
     // Tên cụm object dùng làm alias khớp object 3D của cụm (chỉ khớp mesh, không đổi tên sidebar)
     addName(e.objectClusterName || '');
    });

@@ -4,7 +4,9 @@ import { Canvas } from '@react-three/fiber';
 import { OrbitControls, useGLTF } from '@react-three/drei';
 import { isGlassMaterial, applyGlassMaterial } from '../../lib/glassMaterials';
 import { normalizeGlbUrl } from '../../lib/glbUrl';
-import { Focus, AlertCircle } from 'lucide-react';export interface MatchLogEntry {
+import { Focus, AlertCircle } from 'lucide-react';
+import { NutKeo3D, thaoTac3D } from './dieuKhien3D';
+export interface MatchLogEntry {
  name: string;
   /** Tên object đã bỏ "/" và "." để hiển thị/đối chiếu key: "BAT.T1" → "BATT1" */
   displayName?: string;
@@ -534,10 +536,15 @@ class ErrorBoundary extends React.Component<{ children: React.ReactNode, onError
 // MAIN EXPORTED THREE VIEWER
 // ----------------------------------------------------------------------
 
-export function ModuleThreeViewer({ url, moduleName, cameraAngle, onMatchLog, customFadedKeys = [], customClearKeys = [], clearKeyExcludes = [], fadedKeyExcludes = [], stateOverrides = null }: ModuleThreeViewerProps) {
+export function ModuleThreeViewer({ url, moduleName: moduleNameGoc, cameraAngle, onMatchLog, customFadedKeys = [], customClearKeys = [], clearKeyExcludes = [], fadedKeyExcludes = [], stateOverrides = null }: ModuleThreeViewerProps) {
  const [error, setError] = useState<string | null>(null);
  const [scene, setScene] = useState<THREE.Group | null>(null);
  const controlsRef = useRef<any>(null);
+ const [cheDoKeo, setCheDoKeo] = useState(false);
+ // Màn cha hay truyền mảng tên mới sau mỗi lần cập nhật: giữ nguyên tham chiếu khi nội dung không đổi,
+ // nếu không góc nhìn đang xoay / kéo sẽ bị trả về mặc định
+ const khoaTen = JSON.stringify(moduleNameGoc);
+ const moduleName = useMemo<string | string[]>(() => JSON.parse(khoaTen ?? '""'), [khoaTen]);
  /** Không mesh nào khớp cấu kiện (không có object clear) → báo lỗi, không hiện mô hình */
  const [khongKhop, setKhongKhop] = useState(false);
 
@@ -643,10 +650,11 @@ export function ModuleThreeViewer({ url, moduleName, cameraAngle, onMatchLog, cu
                <Model url={url} moduleName={moduleName} onLoad={setScene} onMatchLog={xuLyMatchLog} customFadedKeys={customFadedKeys} customClearKeys={customClearKeys} clearKeyExcludes={clearKeyExcludes} fadedKeyExcludes={fadedKeyExcludes} stateOverrides={stateOverrides} />
      </ErrorBoundary>
     </Suspense>
-    <OrbitControls ref={controlsRef} enableRotate enableZoom enablePan={false} makeDefault />
+    <OrbitControls ref={controlsRef} {...thaoTac3D(cheDoKeo)} makeDefault />
    </Canvas>
 
    <div className="absolute bottom-3 right-3 flex items-center space-x-2">
+    <NutKeo3D bat={cheDoKeo} onDoi={() => setCheDoKeo((v) => !v)} />
     <button type="button" onClick={resetView} title="Tự động căn góc Isometric"
      className="p-2 bg-white/95 backdrop-blur-sm text-slate-700 rounded-lg shadow-lg hover:text-indigo-600 transition-all border border-slate-200 cursor-pointer">
      <Focus size={14} />
