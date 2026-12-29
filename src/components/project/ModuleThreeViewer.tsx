@@ -169,6 +169,12 @@ export function isMainComponent(meshName: string, targetModuleName: string | str
 // THREE.JS MODEL COMPONENT
 // ----------------------------------------------------------------------
 
+/** Phần không được chọn: xám nhạt, gần trong suốt để làm nền */
+const DO_MO_NEN = 0.06;
+const MAU_NEN = 0x94a3b8;
+/** Viền của cấu kiện đang xem */
+const MAU_VIEN_CHON = 0xea580c;
+
 function Model({ url, moduleName, onLoad, onMatchLog, customFadedKeys = [], customClearKeys = [], clearKeyExcludes = [], fadedKeyExcludes = [], stateOverrides = null }: ModelProps) {
   const { scene } = useGLTF(normalizeGlbUrl(url));
 
@@ -428,22 +434,28 @@ function Model({ url, moduleName, onLoad, onMatchLog, customFadedKeys = [], cust
        if (isGlassMesh) {
         applyGlassMaterial(child.material, child.userData.originalMaterial);
        } else {
-        child.material.transparent = false;
+        // Xếp cùng lượt vẽ với phần nền (transparent) nhưng vẽ SAU nó, nên cấu kiện
+        // đang xem luôn hiện rõ dù nằm khuất sau tấm khác. Vẫn đặc: opacity = 1.
+        child.material.transparent = true;
         child.material.opacity = 1.0;
+        child.material.depthWrite = true;
        }
+       child.renderOrder = isGlassMesh ? 3 : 2;
       }
      } else if (normalState === 'faded') {
       child.visible = true;
       if (child.material) {
-       // Mờ nhưng vẫn nhìn rõ (0.3) — tránh cảm giác material bị ẩn/không hiển thị
-       if (isGlassMesh) {
-        // Kính ở trạng thái mờ: giữ DoubleSide/depthWrite như kính để không biến mất hoàn toàn
-        applyGlassMaterial(child.material, child.userData.originalMaterial);
-        child.material.opacity = 0.3;
-       } else {
-        child.material.transparent = true;
-        child.material.opacity = 0.3;
-       }
+       if (isGlassMesh) applyGlassMaterial(child.material, child.userData.originalMaterial);
+       child.material.transparent = true;
+       child.material.opacity = DO_MO_NEN;
+       // Không ghi độ sâu: nền không che cấu kiện đang xem
+       child.material.depthWrite = false;
+       // Bỏ vân và màu thật để chỉ cấu kiện đang xem còn màu
+       if (child.material.map) child.material.map = null;
+       if (child.material.color) child.material.color.setHex(MAU_NEN);
+       if ('vertexColors' in child.material) child.material.vertexColors = false;
+       child.material.needsUpdate = true;
+       child.renderOrder = 0;
       }
      } else {
       child.visible = false;
@@ -455,19 +467,20 @@ function Model({ url, moduleName, onLoad, onMatchLog, customFadedKeys = [], cust
       // → thứ tự render bất định, viền đen vẽ đè lên thân trong suốt → trông như
       // "chỉ thấy outline đen, không thấy vật thể". Bỏ viền để thân kính hiện rõ.
       const shouldShowOutline = normalState === 'clear' && !isGlassMesh;
-      const edgeOpacity = shouldShowOutline ? 0.75 : 0;
+      const edgeOpacity = shouldShowOutline ? 1 : 0;
       const hasWireframe = child.children.some((c: any) => c.userData.isWireframe);
 
       if (shouldShowOutline) {
        if (!hasWireframe) {
         const edges = new THREE.EdgesGeometry(child.geometry);
         const lineMaterial = new THREE.LineBasicMaterial({
-         color: 0x000000,
+         color: MAU_VIEN_CHON,
          transparent: true,
          opacity: edgeOpacity,
         });
         const lineSegments = new THREE.LineSegments(edges, lineMaterial);
         lineSegments.userData.isWireframe = true;
+        lineSegments.renderOrder = 4;
         lineSegments.position.copy(child.position);
         lineSegments.rotation.copy(child.rotation);
         lineSegments.scale.copy(child.scale);
