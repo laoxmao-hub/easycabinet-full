@@ -28,6 +28,8 @@ import { LoadingScreen } from './screens/LoadingScreen';
 import { ManagementScreen } from './screens/ProjectManagementScreen';
 import { DeliveryReceiptScreen } from './screens/DeliveryReceiptScreen';
 import { LoginScreen } from './screens/LoginScreen';
+import ChoPhepPlugin from './components/ChoPhepPlugin';
+import { docYeuCauPlugin, xoaYeuCauPlugin } from './lib/ketNoiPlugin';
 import { InventoryScreen } from './screens/InventoryScreen';
 import { OutsourcingScreen } from './screens/OutsourcingScreen';
 import PartnerOrderScreen, { PartnerFactoryScreen } from './screens/PartnerOrderScreen';
@@ -2884,8 +2886,9 @@ function KhungChoKyThuat() {
 }
 
 function AppContent() {
-  const { user, login, loading, logout, role, roles } = useAuth();
+  const { user, login, loading, logout, role, roles, isGuest } = useAuth();
   const { setLang } = useLanguage();
+  const [yeuCauPlugin, setYeuCauPlugin] = useState(docYeuCauPlugin);
   const [isQuickScanPage, setIsQuickScanPage] = useState(false);
 
   useEffect(() => {
@@ -2994,6 +2997,11 @@ function AppContent() {
         </button>
       </div>
     );
+  }
+
+  // Plugin EasyCabinet xin dùng tài khoản đang mở (chỉ tài khoản nhân viên, không áp dụng khách hàng)
+  if (user && yeuCauPlugin && !isGuest && !user.isAnonymous) {
+    return <ChoPhepPlugin yeuCau={yeuCauPlugin} onDong={() => { xoaYeuCauPlugin(); setYeuCauPlugin(null); }} />;
   }
 
   return user ? <MainScreen /> : <LoginScreen />;

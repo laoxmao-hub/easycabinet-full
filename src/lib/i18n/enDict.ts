@@ -14873,5 +14873,29 @@ export const TPL: Array<[string, string]> = [
 [
 "{} · {} đầu mục phân bổ Công trường chưa lập đề nghị vật tư{}",
 "{} · {} items assigned to Site without a material request{}"
+],
+[
+"Đăng nhập EasyCabinet trong SketchUp",
+"Sign in to EasyCabinet in SketchUp"
+],
+[
+"Plugin trên máy này sẽ dùng tài khoản và quyền của bạn trên ERP. Chỉ cho phép nếu bạn vừa bấm đăng nhập trong SketchUp.",
+"The plugin on this computer will use your ERP account and permissions. Only allow this if you just pressed sign in inside SketchUp."
+],
+[
+"Cho phép",
+"Allow"
+],
+[
+"Không cho phép",
+"Don't allow"
+],
+[
+"Dùng tài khoản khác",
+"Use another account"
+],
+[
+"Đang gửi…",
+"Sending\u2026"
 ]
 ];
