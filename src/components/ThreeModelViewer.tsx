@@ -1,9 +1,9 @@
 import React, { useEffect, Suspense, useState, useRef, useCallback, useMemo } from 'react';
 import * as THREE from 'three';
 import { Canvas, useFrame } from '@react-three/fiber';
-import { OrbitControls, Loader } from '@react-three/drei';
+import { Loader } from '@react-three/drei';
 import { GLTFLoader } from 'three-stdlib';
-import { NutKeo3D, thaoTac3D } from './project/dieuKhien3D';
+import { CAT_GAN, DieuKhien3D, NutKeo3D } from './project/dieuKhien3D';
 import { AlertCircle, RefreshCw, Focus, Camera, Box } from 'lucide-react';
 
 // ---------------------------------------------------------------------------
@@ -385,7 +385,7 @@ export function ThreeModelViewer({ url, focusModuleNames: focusGoc, focusKey, ig
    <Canvas
     key={isOrtho ? 'ortho' : 'persp'}
     orthographic={isOrtho}
-    camera={isOrtho ? { zoom: 55, position: [100, 100, 100] } : { fov: 50, position: [100, 100, 100] }}
+    camera={isOrtho ? { zoom: 55, position: [100, 100, 100], near: CAT_GAN, far: 1000 } : { fov: 50, position: [100, 100, 100] }}
     shadows={{ type: THREE.PCFShadowMap }}
     gl={{ antialias: true }}
    >
@@ -398,7 +398,7 @@ export function ThreeModelViewer({ url, focusModuleNames: focusGoc, focusKey, ig
     </Suspense>
     <FocusAnimator target={focusTarget} onDone={() => setFocusTarget(null)} controlsRef={controlsRef} />
     {showBoundingBox && <FocusBoundingBox box={boundingBox} clusterKey={focusKey || ''} />}
-    <OrbitControls ref={controlsRef} {...thaoTac3D(cheDoKeo)} makeDefault />
+    <DieuKhien3D controlsRef={controlsRef} cheDoKeo={cheDoKeo} />
    </Canvas>
 
     <div className="absolute bottom-3 right-3 flex items-center space-x-2">

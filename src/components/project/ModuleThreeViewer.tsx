@@ -1,11 +1,11 @@
 import React, { useEffect, Suspense, useState, useRef, useMemo } from 'react';
 import * as THREE from 'three';
 import { Canvas } from '@react-three/fiber';
-import { OrbitControls, useGLTF } from '@react-three/drei';
+import { useGLTF } from '@react-three/drei';
 import { isGlassMaterial, applyGlassMaterial } from '../../lib/glassMaterials';
 import { normalizeGlbUrl } from '../../lib/glbUrl';
 import { Focus, AlertCircle } from 'lucide-react';
-import { NutKeo3D, thaoTac3D } from './dieuKhien3D';
+import { CAT_GAN, DieuKhien3D, NutKeo3D } from './dieuKhien3D';
 export interface MatchLogEntry {
  name: string;
   /** Tên object đã bỏ "/" và "." để hiển thị/đối chiếu key: "BAT.T1" → "BATT1" */
@@ -639,7 +639,7 @@ export function ModuleThreeViewer({ url, moduleName: moduleNameGoc, cameraAngle,
   >
    <Canvas
     orthographic
-    camera={{ zoom: 55, position: [100, 100, 100] }}
+    camera={{ zoom: 55, position: [100, 100, 100], near: CAT_GAN, far: 1000 }}
     shadows={{ type: THREE.PCFShadowMap }}
     gl={{ antialias: true }}
    >
@@ -650,7 +650,7 @@ export function ModuleThreeViewer({ url, moduleName: moduleNameGoc, cameraAngle,
                <Model url={url} moduleName={moduleName} onLoad={setScene} onMatchLog={xuLyMatchLog} customFadedKeys={customFadedKeys} customClearKeys={customClearKeys} clearKeyExcludes={clearKeyExcludes} fadedKeyExcludes={fadedKeyExcludes} stateOverrides={stateOverrides} />
      </ErrorBoundary>
     </Suspense>
-    <OrbitControls ref={controlsRef} {...thaoTac3D(cheDoKeo)} makeDefault />
+    <DieuKhien3D controlsRef={controlsRef} cheDoKeo={cheDoKeo} />
    </Canvas>
 
    <div className="absolute bottom-3 right-3 flex items-center space-x-2">
