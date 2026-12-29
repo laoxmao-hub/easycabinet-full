@@ -5,6 +5,8 @@ import { ProjectEntry, getModuleInstances } from '../types';
 import { parseEc1Qr, parseQRCode } from '../lib/qrParser';
 import { parseKienQrJson } from '../lib/kienQr';
 import { findScanInstanceByScan, parseScanInstance } from '../lib/scanInstanceUtil';
+import { laTemTamChiTiet } from '../lib/tamChiTiet';
+import { TheTamChiTiet } from './TheTamChiTiet';
 import jsQR from 'jsqr';
 
 interface ScannerModalProps {
@@ -44,6 +46,7 @@ export function ScannerModal({ onClose, onScan, projectEntries }: ScannerModalPr
  const [stream, setStream] = useState<MediaStream | null>(null);
  const [error, setError] = useState<string | null>(null);
  const [cameraReady, setCameraReady] = useState(false);
+ const [tamChiTiet, setTamChiTiet] = useState<{ maDuAn: string; maTam: string; so?: number } | null>(null);
  const scanningRef = useRef<number | null>(null);
  const activeStreamRef = useRef<MediaStream | null>(null);
 
@@ -221,6 +224,14 @@ export function ScannerModal({ onClose, onScan, projectEntries }: ScannerModalPr
  // Tem tạm chuẩn EC1 (EC1|TP|<dự án>|M|<mã kiện>|<số>) → quy về "<mã kiện>|<số>" như tem thường
  if (!kienQr) {
  const ec1 = parseEc1Qr(rawCleaned);
+ // Tem tấm chi tiết (hông, đáy, hậu…): chỉ tra cứu tại đây, không trả về màn gọi — các màn đó tìm gần đúng
+ // theo tên sẽ hiểu nhầm là cả thùng rồi đóng gói / giao nhận sai
+ if (ec1 && laTemTamChiTiet(ec1) && !projectEntries.some(e => e.id === ec1.code || e.moduleCode === ec1.code)) {
+ if (scanningRef.current) cancelAnimationFrame(scanningRef.current);
+ playSuccessBeep();
+ setTamChiTiet({ maDuAn: ec1.projectCode, maTam: ec1.code, so: ec1.instanceIndex });
+ return true;
+ }
  if (ec1) {
  kienJsonProject = ec1.projectCode || undefined;
  rawCleaned = ec1.instanceIndex ? `${ec1.code}|${ec1.instanceIndex}` : ec1.code;
@@ -452,6 +463,13 @@ export function ScannerModal({ onClose, onScan, projectEntries }: ScannerModalPr
  }
  };
 
+ // Đóng thẻ tấm chi tiết và chạy lại vòng quét đang dừng
+ const quetTiep = () => {
+ setTamChiTiet(null);
+ if (scanningRef.current) cancelAnimationFrame(scanningRef.current);
+ if (cameraReady) scanningRef.current = requestAnimationFrame(scanLoop);
+ };
+
  // Hàm xử lý khi người dùng chụp ảnh hoặc tải lên hình ảnh mã QR
  const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
  const file = e.target.files?.[0];
@@ -569,6 +587,15 @@ export function ScannerModal({ onClose, onScan, projectEntries }: ScannerModalPr
  </div>
 
  <canvas ref={canvasRef} className="hidden" />
+
+ {tamChiTiet && (
+ <TheTamChiTiet
+ key={`${tamChiTiet.maTam}|${tamChiTiet.so ?? ''}`}
+ {...tamChiTiet}
+ onQuetTiep={quetTiep}
+ onDong={onClose}
+ />
+ )}
  </div>
  );
 }
