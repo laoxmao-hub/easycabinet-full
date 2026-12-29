@@ -1,0 +1,323 @@
+{
+  "ui": {
+    "ten": [
+      "Trợ lý quy trình",
+      "Process assistant"
+    ],
+    "moTa": [
+      "Hỏi cách làm, bước tiếp theo, tra chứng từ và việc của bạn",
+      "Ask how to do things, next steps, look up documents and your tasks"
+    ],
+    "goiY": [
+      "Hỏi về quy trình, số phiếu, dự án…",
+      "Ask about a process, document number, project…"
+    ],
+    "gui": [
+      "Gửi",
+      "Send"
+    ],
+    "dangNghi": [
+      "Đang tra cứu…",
+      "Looking it up…"
+    ],
+    "moMan": [
+      "Mở màn hình",
+      "Open screen"
+    ],
+    "xemHuongDan": [
+      "Xem hướng dẫn",
+      "View guide"
+    ],
+    "xoa": [
+      "Cuộc trò chuyện mới",
+      "New conversation"
+    ],
+    "dong": [
+      "Đóng",
+      "Close"
+    ],
+    "daTra": [
+      "Đã tra",
+      "Looked up"
+    ],
+    "cheDoDemo": [
+      "Chế độ không AI: trả lời theo hướng dẫn và dữ liệu, chưa nối máy chủ AI.",
+      "No-AI mode: answers from the guide and data, AI server not connected."
+    ],
+    "loi": [
+      "Trợ lý chưa trả lời được. Thử lại sau.",
+      "The assistant could not answer. Try again later."
+    ],
+    "chao": [
+      "Chào {ten}. Tôi trả lời về quy trình trong hệ thống, tra trạng thái chứng từ (gõ số phiếu) và liệt kê việc đang chờ bạn. Tôi chỉ đọc, không thao tác thay bạn.",
+      "Hi {ten}. I answer questions about the processes in the system, look up document status (type the number) and list tasks waiting for you. I only read, never act for you."
+    ],
+    "cg1": [
+      "Đơn hàng dưới 20 triệu có cần hợp đồng không?",
+      "Does an order under 20 million need a contract?"
+    ],
+    "cg2": [
+      "Tôi đang có việc gì cần xử lý?",
+      "What tasks are waiting for me?"
+    ],
+    "cg3": [
+      "Sau khi CEO duyệt ĐNTT thì ai làm tiếp?",
+      "After the CEO approves a payment request, who acts next?"
+    ],
+    "cg4": [
+      "Tình hình dự án MAU-VILLA",
+      "Status of project MAU-VILLA"
+    ],
+    "tool_tim_chung_tu": [
+      "tìm chứng từ",
+      "document search"
+    ],
+    "tool_viec_cua_toi": [
+      "việc của bạn",
+      "your tasks"
+    ],
+    "tool_tong_quan_du_an": [
+      "tổng quan dự án",
+      "project overview"
+    ],
+    "l_khongThay": [
+      "Chưa tìm thấy bước nào khớp. Thử gõ tên việc (vd \"lập đề nghị vật tư\", \"phiếu thu\", \"chốt WBS\") hoặc số phiếu.",
+      "No matching step found. Try the task name (e.g. \"material request\", \"receipt\", \"lock WBS\") or a document number."
+    ],
+    "l_theoHuongDan": [
+      "Theo hướng dẫn quy trình:",
+      "From the process guide:"
+    ],
+    "l_chungTu": [
+      "Chứng từ {ma}:",
+      "Document {ma}:"
+    ],
+    "l_khongCoChungTu": [
+      "Không tìm thấy chứng từ {ma} trong phần bạn được xem.",
+      "Document {ma} not found in what you can access."
+    ],
+    "l_viec": [
+      "Bạn có {n} việc đang chờ:",
+      "You have {n} tasks waiting:"
+    ],
+    "l_khongViec": [
+      "Hiện không có việc nào đang chờ bạn.",
+      "No tasks are waiting for you right now."
+    ],
+    "l_duAn": [
+      "Dự án {ma}:",
+      "Project {ma}:"
+    ],
+    "l_khongDuAn": [
+      "Không tìm thấy dự án {ma}.",
+      "Project {ma} not found."
+    ]
+  },
+  "trangThai": {
+    "pending": [
+      "chờ duyệt",
+      "pending approval"
+    ],
+    "cho_duyet": [
+      "chờ duyệt",
+      "pending approval"
+    ],
+    "cho_qlda": [
+      "chờ Trưởng BP / QLDA duyệt",
+      "waiting for the head / PM"
+    ],
+    "cho_ceo": [
+      "chờ CEO duyệt",
+      "waiting for the CEO"
+    ],
+    "cho_quan_ly": [
+      "chờ quản lý duyệt",
+      "waiting for the manager"
+    ],
+    "cho_ke_toan": [
+      "chờ kế toán",
+      "waiting for accounting"
+    ],
+    "cho_xuat_kho": [
+      "đã duyệt · chờ kho xuất",
+      "approved · waiting for stock issue"
+    ],
+    "cho_xuat": [
+      "chờ xuất kho",
+      "waiting for stock issue"
+    ],
+    "cho_bao_gia": [
+      "chờ báo giá",
+      "waiting for quotes"
+    ],
+    "ns_ok": [
+      "đã duyệt ngân sách · chờ CEO",
+      "budget approved · waiting for CEO"
+    ],
+    "ceo_ok": [
+      "CEO đã duyệt · chờ lên kế hoạch chi",
+      "CEO approved · waiting for scheduling"
+    ],
+    "scheduled": [
+      "đã lên kế hoạch chi · chờ chi",
+      "scheduled · waiting to pay"
+    ],
+    "paid": [
+      "đã thanh toán",
+      "paid"
+    ],
+    "approved": [
+      "đã duyệt",
+      "approved"
+    ],
+    "da_duyet": [
+      "đã duyệt",
+      "approved"
+    ],
+    "rejected": [
+      "từ chối",
+      "rejected"
+    ],
+    "tu_choi": [
+      "từ chối",
+      "rejected"
+    ],
+    "da_huy": [
+      "đã huỷ",
+      "cancelled"
+    ],
+    "issued": [
+      "đã phát hành",
+      "issued"
+    ],
+    "sent": [
+      "đã gửi NCC",
+      "sent to supplier"
+    ],
+    "confirmed": [
+      "NCC đã xác nhận",
+      "confirmed by supplier"
+    ],
+    "ordered": [
+      "đã đặt hàng",
+      "ordered"
+    ],
+    "received": [
+      "đã nhận hàng",
+      "received"
+    ],
+    "da_nhan": [
+      "đã nhận",
+      "received"
+    ],
+    "da_giao": [
+      "đã giao",
+      "delivered"
+    ],
+    "hoan_tat": [
+      "hoàn tất",
+      "completed"
+    ],
+    "draft": [
+      "nháp",
+      "draft"
+    ],
+    "nhap": [
+      "nháp",
+      "draft"
+    ],
+    "huy": [
+      "đã huỷ",
+      "cancelled"
+    ],
+    "active": [
+      "đang hiệu lực",
+      "active"
+    ],
+    "hieu_luc": [
+      "đang hiệu lực",
+      "in force"
+    ],
+    "cho_xuong": [
+      "Chờ xưởng nhận",
+      "Awaiting factory"
+    ],
+    "xuong_tu_choi": [
+      "Xưởng từ chối",
+      "Factory declined"
+    ],
+    "dang_sx": [
+      "Đang sản xuất",
+      "In production"
+    ],
+    "hoan_thanh": [
+      "Hoàn thành",
+      "Completed"
+    ]
+  },
+  "quyTac": {
+    "vi": [
+      "Đơn đặt hàng (NCC hoặc gia công) có tổng giá trị gồm VAT và chi phí khác dưới 20.000.000 đ không yêu cầu hợp đồng: NCC xác nhận đơn xong lập đề nghị thanh toán ngay.",
+      "Đề nghị vật tư theo BOM tạm: đề nghị = BOM tạm − tồn kho khả dụng. Khi BOM chính phát hành: đề nghị thêm = BOM chính − đã ĐNVT (kể cả phiếu chờ duyệt). Kho cấp phần còn thiếu từ tồn khả dụng, thiếu nữa mới đặt mua. Không lập trùng ĐNVT.",
+      "BOM chính thấp hơn số đã đề nghị theo BOM tạm: nếu ĐNVT còn chờ duyệt thì có nút Điều chỉnh để giảm số lượng trước khi duyệt; ĐNVT đã duyệt thì không thông báo, không lập thêm.",
+      "Đề nghị thanh toán (ĐNTT) đi 5 bước: lập ĐNTT → kế toán kiểm soát ngân sách → CEO duyệt → kế toán lên kế hoạch chi → kế toán lập phiếu chi ở Sổ thu chi (ĐNTT tự chuyển Đã thanh toán).",
+      "Hợp đồng nguyên tắc với NCC: PO / báo giá phải được duyệt 2 bên trước khi lập ĐNTT.",
+      "Phiếu cá nhân (nghỉ phép, thiết bị, công tác, tạm ứng, thanh toán, giải chi) đều do CEO duyệt trước; giải chi: kế toán kiểm tra trước, CEO duyệt, kế toán chi / thu phần chênh lệch.",
+      "Gia công ngoài xưởng do thủ kho kiêm mua hàng xưởng làm, không qua phòng Mua hàng; hàng gia công xưởng nhận, không nhập kho. Đề nghị vật tư dùng chung xưởng (Sản xuất › Đề nghị vật tư - Gia công ngoài): thủ kho lập ĐNVT → Kế hoạch kiểm → CEO duyệt → phiếu thành ĐNVT đã duyệt (trung tâm XUONG) và báo Mua hàng; Mua hàng lập ĐNMH ở Quản lý chuỗi cung ứng › Đề nghị mua hàng theo quy trình chung (CEO duyệt ĐNMH → đơn NCC → thanh toán → kho nhận, cộng tồn). Vật tư nhỏ lẻ cho xưởng dưới 3 triệu (nút «Vật tư nhỏ lẻ · tự mua»): thủ kho lập ĐNVT → Kế hoạch kiểm → thủ kho lập ĐNMH (tổng gồm VAT, chi phí khác phải dưới 3.000.000 đ, vượt thì chuyển luồng Mua hàng) → CEO duyệt → thủ kho mua, tự thanh toán bằng quỹ riêng, bấm «Ghi mua · quỹ thủ kho · nhập kho» (số tiền thực trả, hoá đơn, số lượng nhập kho — cộng tồn) → lập Giải chi tạm ứng quỹ ở Công việc của tôi, tích chọn các khoản mua nhỏ lẻ xưởng (mã CPVH1, trung tâm XUONG). Tab «Quỹ thủ kho · đối chiếu» theo dõi từng khoản: chưa giải chi / đang giải chi / đã hạch toán và số lệch giữa thực trả và giải chi. Phiếu đề nghị vật tư / gia công ngoài chưa phát hành đơn đặt hàng (vật tư: chưa CEO duyệt) thì thủ kho (hoặc người lập) bấm Huỷ phiếu, ghi lý do; số lượng gia công đã đề nghị trả lại cho mục BOM. Đã phát hành đơn thì xử lý ở đơn đặt hàng.",
+      "Chưa chốt WBS thì Kế hoạch chưa lập được lệnh sản xuất và chưa giao nhận công trường theo WBS.",
+      "Xưởng đối tác (menu Xưởng Đối Tác › Đơn Hàng Xưởng Đối Tác): đặt sản phẩm hoàn chỉnh, đóng gói theo mục BOQ. Bên mình không quản lý công đoạn của xưởng nhưng quản lý dữ liệu cấu kiện như xưởng mình. Người lập chọn dự án, mục BOQ (mặc định mục phân bổ Nhà máy), SL, đơn giá đặt, hạn giao, bản vẽ → trình CEO duyệt → đơn gửi xưởng; xưởng nhận đơn (cam kết ngày giao) hoặc từ chối. Bên mình gán cấu kiện của dự án (Lệnh sản xuất / 3D) vào từng mục của đơn (nút Gán cấu kiện). Menu Xưởng Đối Tác › Quản Lý Sản Xuất Xưởng Đối Tác (sau Đơn Hàng Xưởng Đối Tác) là chính màn Lệnh sản xuất / Dự án sản xuất của xưởng mình (danh sách dự án, cấu kiện, chi tiết, 3D, in tem QR, chỉnh Excel, ảnh QC…) nhưng chỉ gồm cấu kiện giao xưởng đối tác; có khung «Hồ sơ kỹ thuật theo phần» của từng đơn (Bản vẽ 3D, Shop drawings, Bản vẽ lắp ráp, Checklist, BOM, File CNC, Tài liệu khác) — người lập đơn xưởng đối tác / kỹ thuật tải lên, xưởng được báo và xem / tải về; mọi chức năng giữ nguyên, chỉ bỏ QC công đoạn (hàng trắng, hàng sơn): cấu kiện xưởng đối tác chỉ có QC lắp ráp hoàn thiện (H) và QC đóng gói (Đ). Xưởng đối tác yêu cầu QC ở màn QC (loại kiểm Hàng Hoàn Thiện / Hàng Đóng Gói), QC bên mình kiểm theo phiếu như xưởng mình; đóng gói, lên hàng, quét QR như xưởng mình (lên hàng chỉ cần đạt 2 công đoạn QC). Tiến độ đơn tự tính theo cấu kiện: QC hoàn thiện đạt → đã đóng gói → đã lên hàng → nhận đạt. Thủ kho / công trường bấm Nhận hàng theo từng phiếu lên hàng, đánh dấu cấu kiện lỗi (ghi tình trạng); mọi cấu kiện nhận đạt thì đơn hoàn thành. Nghiệm thu mỗi mục = giá trị mục × cấu kiện nhận đạt / tổng cấu kiện; công nợ = nghiệm thu (+VAT) − đã trả. Đơn tính vào kiểm soát ngân sách BOQ; vượt ngân sách mục phải ghi lý do khi trình. Tài khoản xưởng (vai trò Xưởng đối tác, gắn ở Danh Mục Xưởng Đối Tác).",
+      "Quản lý tài chính theo file DRACO Finance Management 2027: Sổ Thu Chi (đọc ảnh chuyển khoản tự điền phiếu chi; số hoá đơn; phiếu VAY/TRAVAY/CPLV chọn khoản vay) → Thu / Chi Theo Hợp Đồng (các lần thanh toán tự lấy từ sổ, giá trị quyết toán, dự trù 48 tuần W1–W4 lấy theo đợt thanh toán, gõ tay ô vàng) → Khoản Vay (dư nợ, lãi từ sổ thu chi, lịch dự kiến) → Dòng Tiền (thực tế tháng + kế hoạch tuần; tuần có giao dịch đúng mã thì thực tế thay dự trù, giao dịch ở tuần khác trừ ô dự trù sớm nhất như macro; ô đã có thực tế bị khoá) → Báo Cáo Tài Chính (KQKD 01–60, thuế, khoản mục quản trị). Nút Năm tài chính: tạo năm mới, nhập tay số dư đầu kỳ."
+    ]
+  },
+  "tenMan": {
+    "my-tasks": "Công việc của tôi",
+    "process-guide": "Hướng dẫn quy trình",
+    "partner-orders": "Đơn Hàng Xưởng Đối Tác",
+    "partner-production": "Quản Lý Sản Xuất Xưởng Đối Tác",
+    "partner-factories": "Danh Mục Xưởng Đối Tác",
+    "finance-transactions": "Sổ Thu Chi",
+    "finance-receipts": "Thu Theo Hợp Đồng",
+    "finance-payments": "Chi Theo Hợp Đồng",
+    "finance-loans": "Khoản Vay",
+    "cash-flow": "Dòng Tiền",
+    "financial-report": "Báo Cáo Tài Chính"
+  },
+  "loaiChungTu": {
+    "supplyRequests": [
+      "Đề nghị vật tư",
+      "Material request"
+    ],
+    "purchaseRequests": [
+      "Đề nghị mua hàng",
+      "Purchase request"
+    ],
+    "purchaseOrders": [
+      "Đơn đặt hàng NCC",
+      "Supplier order"
+    ],
+    "paymentRequests": [
+      "Đề nghị thanh toán",
+      "Payment request"
+    ],
+    "contracts": [
+      "Hợp đồng",
+      "Contract"
+    ],
+    "subcontractRequests": [
+      "Đề nghị cung ứng công trường / thầu phụ",
+      "Site supply / subcontract request"
+    ],
+    "siteDeliveries": [
+      "Giao nhận công trường",
+      "Site receiving slip"
+    ],
+    "personalRequests": [
+      "Phiếu cá nhân (tạm ứng / thanh toán / giải chi)",
+      "Personal request (advance / reimbursement / settlement)"
+    ],
+    "hrBusinessTrips": [
+      "Phiếu công tác",
+      "Business trip"
+    ]
+  }
+}

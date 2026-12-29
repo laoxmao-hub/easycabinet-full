@@ -1,0 +1,22 @@
+node_modules/
+build/
+dist/
+coverage/
+.vite/
+.DS_Store
+*.log
+.env*
+!.env.example
+
+src/backups/
+
+# Khoá service account Firestore — không commit
+scripts/service-account*.json
+
+# Thư mục công cụ / cục bộ — không commit
+.vercel/
+.freebuff/
+.cloud-attachments/
+
+# File sinh tu dong (anh base64 cho ban demo) - GitHub bao nham secret, khong commit
+src/preview/anhQuyTrinh.ts

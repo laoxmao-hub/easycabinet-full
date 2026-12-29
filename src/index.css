@@ -1,0 +1,687 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Segoe UI", Roboto, "Helvetica Neue", Arial, ui-sans-serif, system-ui, sans-serif;
+  /* Be Vietnam Pro có đủ dấu tiếng Việt; Outfit thì không nên tiêu đề bị vỡ chữ */
+  --font-display: "Segoe UI", Roboto, "Helvetica Neue", Arial, ui-sans-serif, system-ui, sans-serif;
+
+  --color-primary: #2563EB;
+  --color-bg-light: #F5F7FA;
+  --color-bg-dark: #1E293B;
+
+  /* ------------------------------------------------------------------
+     BỘ MÀU DRACO CRM
+     Ghi đè thẳng vào thang màu của Tailwind, nên toàn bộ class sẵn có
+     (bg-indigo-600, text-slate-500, border-gray-100 ...) đổi theo cùng lúc
+     mà không phải sửa từng màn hình.
+     ------------------------------------------------------------------ */
+
+  /* Trung tính pha tím — ấm hơn slate xám lạnh mặc định */
+  --color-slate-50:  #F9FAFB;
+  --color-slate-100: #F5F7FA;
+  --color-slate-200: #E5E7EB;
+  --color-slate-300: #D1D5DB;
+  --color-slate-400: #868E9A;
+  --color-slate-500: #6B7280;
+  --color-slate-600: #4B5563;
+  --color-slate-700: #374151;
+  --color-slate-800: #1F2937;
+  --color-slate-900: #111827;
+  --color-slate-950: #030712;
+
+  --color-gray-50:  #F9FAFB;
+  --color-gray-100: #EDF0F4;
+  --color-gray-200: #E5E7EB;
+  --color-gray-300: #D1D5DB;
+  --color-gray-400: #868E9A;
+  --color-gray-500: #6B7280;
+  --color-gray-600: #4B5563;
+  --color-gray-700: #374151;
+  --color-gray-800: #1F2937;
+  --color-gray-900: #111827;
+
+  /* Xanh cobalt điện — màu hành động chính, bật hẳn trên nền đen trắng */
+  --color-indigo-50:  #EFF6FF;
+  --color-indigo-100: #DBEAFE;
+  --color-indigo-200: #BFDBFE;
+  --color-indigo-300: #93C5FD;
+  --color-indigo-400: #60A5FA;
+  --color-indigo-500: #3B82F6;
+  --color-indigo-600: #2563EB;
+  --color-indigo-700: #1D4ED8;
+  --color-indigo-800: #1E40AF;
+  --color-indigo-900: #1E3A8A;
+
+  /* Bạc hà — trạng thái đạt */
+  --color-emerald-50:  #E8FDF6;
+  --color-emerald-100: #D2FBEC;
+  --color-emerald-200: #A8F5D9;
+  --color-emerald-300: #6EE9BE;
+  --color-emerald-400: #35D6A0;
+  --color-emerald-500: #10B981;
+  --color-emerald-600: #059669;
+  --color-emerald-700: #059669;
+  --color-emerald-800: #08674B;
+  --color-emerald-900: #08543E;
+
+  /* San hô — cảnh báo, lỗi */
+  --color-rose-50:  #FFF1ED;
+  --color-rose-100: #FFE1D8;
+  --color-rose-200: #FFC3B2;
+  --color-rose-300: #FF9A80;
+  --color-rose-400: #FF7551;
+  --color-rose-500: #F43F5E;
+  --color-rose-600: #E11D48;
+  --color-rose-700: #C63417;
+  --color-rose-800: #A3163C;
+  --color-rose-900: #8B1637;
+
+  /* Nắng — đang chờ, dở dang */
+  --color-amber-50:  #FFF8E8;
+  --color-amber-100: #FFEFC9;
+  --color-amber-200: #FFDD93;
+  --color-amber-300: #FFC752;
+  --color-amber-400: #FBBF24;
+  --color-amber-500: #F59E0B;
+  --color-amber-600: #D97706;
+  --color-amber-700: #B45309;
+  --color-amber-800: #92400E;
+  --color-amber-900: #78350F;
+
+  /* Bo góc mềm hơn — giao diện thân thiện, bớt cứng */
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.625rem;
+  --radius-2xl: 0.75rem;
+  --radius-3xl: 0.875rem;
+}
+
+@layer base {
+  body {
+    @apply font-sans antialiased text-slate-900 bg-slate-100 transition-colors duration-300;
+    /* Nền lưới bản vẽ kỹ thuật — rất nhạt, gợi lại bản vẽ tủ trên giấy kẻ ô */
+    /* Nền phẳng, sạch — điểm nhấn dành cho nội dung */
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+    font-feature-settings: "kern" 1;
+  }
+
+  /* Viền focus rõ ràng cho người dùng bàn phím */
+  :focus-visible {
+    outline: 2px solid var(--color-indigo-500);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+}
+
+/* ---------- Vi tương tác ---------- */
+
+/* Nút nhấn có phản hồi tức thì */
+button:not(:disabled) {
+  transition: transform 0.12s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+}
+button:not(:disabled):active {
+  transform: scale(0.985);
+}
+
+
+/* Hàng bảng sáng lên theo con trỏ */
+tbody tr {
+  transition: background-color 0.15s ease;
+}
+
+/* Tôn trọng thiết lập giảm chuyển động của hệ điều hành */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .card-flat:hover { transform: none; }
+}
+
+.card-flat {
+  @apply bg-white border border-slate-200 rounded-lg shadow-none transition-all;
+}
+  
+.btn-flat {
+  @apply px-5 py-2.5 rounded-2xl font-black uppercase tracking-wider text-[11px] transition-all active:scale-95 disabled:opacity-50;
+}
+
+a, button {
+  @apply cursor-pointer;
+}
+/* Custom scrollbar */
+@media (min-width: 1024px) {
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-slate-300 rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-slate-400;
+  }
+}
+
+/* Tối ưu hóa kích thước chữ và khoảng cách (density) cho di động */
+@media (max-width: 1024px) {
+  html {
+    font-size: 15px !important;
+  }
+}
+
+@media (max-width: 768px) {
+  html {
+    font-size: 14px !important;
+  }
+  
+  /* Giảm margins/paddings chung của màn hình app */
+  #app-content {
+    padding: 0.5rem !important;
+  }
+  
+
+  
+  #bottom-nav {
+    min-height: 48px !important;
+    padding-top: 0.2rem !important;
+    padding-bottom: 0.2rem !important;
+  }
+
+  /* Thu nhỏ padding của các flat cards trên mobile */
+  .card-flat {
+    padding: 0.75rem !important;
+  }
+
+  /* Làm gọn các form input và control trên mobile */
+  input, select, textarea {
+    padding-top: 0.4rem !important;
+    padding-bottom: 0.4rem !important;
+    padding-left: 0.6rem !important;
+    padding-right: 0.6rem !important;
+    font-size: 0.95rem !important;
+    border-radius: 0.5rem !important;
+  }
+
+  button {
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 480px) {
+  html {
+    font-size: 13.5px !important;
+  }
+
+  /* Giảm khoảng thưa của các container di động */
+  .space-y-4 > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 0.5rem !important;
+  }
+  .space-y-6 > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 0.75rem !important;
+  }
+  .space-y-8 > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 1rem !important;
+  }
+  
+  .space-x-4 > :not([hidden]) ~ :not([hidden]) {
+    margin-left: 0.5rem !important;
+  }
+
+  .p-6 {
+    padding: 0.75rem !important;
+  }
+  
+  .p-4 {
+    padding: 0.6rem !important;
+  }
+
+  .gap-4 {
+    gap: 0.6rem !important;
+  }
+
+  .gap-6 {
+    gap: 0.75rem !important;
+  }
+
+  .rounded-2xl {
+    border-radius: 0.75rem !important;
+  }
+
+  .rounded-3xl {
+    border-radius: 1rem !important;
+  }
+
+}
+
+/* Loading bar animation */
+@keyframes loading-bar-slide {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(350%); }
+}
+
+.loading-bar-slide {
+  animation: loading-bar-slide 1.2s ease-in-out infinite;
+}
+
+
+/* ---------- Điểm nhấn: hành động chính dùng gradient tím điện ---------- */
+
+/* Chỉ áp cho nút bấm, không đụng tới badge hay nhãn cùng màu */
+button.bg-indigo-600:not(:disabled) {
+  background-image: none;
+  box-shadow: 0 1px 2px 0 rgba(16, 24, 40, 0.06);
+}
+button.bg-indigo-600:not(:disabled):hover {
+  box-shadow: 0 4px 10px -4px rgba(37, 99, 235, 0.45);
+}
+
+/* Mục menu đang mở: gradient kèm vạch sáng bên trái để định vị nhanh */
+aside nav button.bg-indigo-600 {
+  background-image: none;
+  box-shadow: none;
+  position: relative;
+}
+aside nav button.bg-indigo-600::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 18%;
+  bottom: 18%;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: #93C5FD;
+}
+
+/* Badge số liệu nảy nhẹ khi vừa xuất hiện */
+@keyframes draco-pop {
+  0% { transform: scale(0.6); opacity: 0; }
+  60% { transform: scale(1.12); opacity: 1; }
+  100% { transform: scale(1); }
+}
+aside nav span.bg-rose-500 {
+  animation: draco-pop 0.32s ease-out;
+}
+
+
+/* ---------- Nền menu: xanh cobalt đậm thay cho đen ----------
+   Chỉ nhắm đúng khung menu và header di động, không đụng tới
+   text-slate-900 vốn là màu chữ chính của toàn app. */
+
+#pc-sidebar {
+  /* Xanh đen, chuyển sắc từ dưới lên: đáy đậm, đỉnh nhạt dần */
+  background-color: #111827;
+  background-image: none;
+  border-right-color: rgba(255, 255, 255, 0.06);
+}
+
+/* Header di động và ngăn kéo menu ăn theo cùng tông */
+#app-header.bg-slate-800 {
+  background-color: #FFFFFF;
+}
+@media (min-width: 768px) {
+  #app-header.bg-slate-800 {
+    background-color: #fff;
+  }
+}
+
+/* Dải phân cách trong menu sáng hơn để đọc được trên nền xanh */
+#pc-sidebar .border-slate-800 {
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Mục menu chưa chọn: nền hover sáng nhẹ thay vì xám đen */
+#pc-sidebar nav button:hover:not(.bg-indigo-600) {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+#pc-sidebar .hover\:bg-slate-800:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+/* ---------- Sắc thái chữ: nhẹ nhàng hơn, bớt gắt ---------- */
+
+/* Menu: chữ mảnh, mục con viết thường cho dễ đọc */
+#pc-sidebar nav span { font-weight: inherit; }
+
+
+/* =====================================================================
+   THEME TINH GỌN — ưu tiên ngăn nắp, dễ đọc (23/10/2026)
+
+   Đặt NGOÀI @layer nên thắng các utility của Tailwind mà không cần
+   !important, áp đồng loạt cho mọi màn hình không phải sửa từng file.
+   Muốn một chỗ giữ chữ in hoa: thêm class `giu-hoa`.
+   ===================================================================== */
+
+body {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: #1F2937;
+  font-feature-settings: "kern" 1;
+}
+
+/* 1. Độ đậm: bớt chữ siêu đậm, phân cấp bằng cỡ chữ và màu */
+.font-black { font-weight: 700; }
+.font-extrabold { font-weight: 600; }
+.font-bold { font-weight: 600; }
+input, select, textarea { font-weight: 500; }
+
+/* 2. Bỏ viết hoa toàn bộ — chữ cái đầu viết hoa, phần còn lại giữ như gõ */
+.uppercase:not(.giu-hoa) { text-transform: none; }
+.uppercase:not(.giu-hoa)::first-letter { text-transform: uppercase; }
+.tracking-widest, .tracking-wider, .tracking-wide { letter-spacing: 0.01em; }
+.tracking-tight, .tracking-tighter { letter-spacing: -0.005em; }
+
+/* Tiêu đề cột bảng và nhãn nhóm menu: giữ in hoa nhỏ, giãn chữ vừa phải */
+th, th *, .giu-hoa {
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+th {
+  font-size: 0.6875rem;
+  font-weight: 600;
+}
+th::first-letter, th *::first-letter { text-transform: uppercase; }
+
+/* 3. Cỡ chữ: không còn chữ 8–10px, tính theo rem để màn nhỏ co theo */
+.text-\[8px\], .text-\[9px\] { font-size: 0.6875rem; line-height: 1rem; }
+.text-\[10px\] { font-size: 0.71875rem; line-height: 1.05rem; }
+.text-\[11px\] { font-size: 0.75rem; line-height: 1.1rem; }
+.text-xs { font-size: 0.8125rem; line-height: 1.2rem; }
+
+/* 4. Bớt chuyển động gây xao nhãng — giữ vòng quay tải và khung chờ */
+.animate-bounce, .animate-ping { animation: none; }
+svg.animate-pulse, span.animate-pulse, p.animate-pulse, h1.animate-pulse,
+h2.animate-pulse, h3.animate-pulse, button.animate-pulse, td.animate-pulse,
+td .animate-pulse, li.animate-pulse { animation: none; }
+
+/* 5. Bóng đổ phẳng: khung phân tách bằng viền; chỉ menu xổ / hộp nổi có bóng */
+.shadow-sm, .shadow, .shadow-md { box-shadow: none; }
+.shadow-lg, .shadow-xl { box-shadow: 0 6px 20px -10px rgba(17, 24, 39, 0.22); }
+button.bg-indigo-600:not(:disabled), button.bg-indigo-600:not(:disabled):hover { box-shadow: none; }
+
+/* 6. Khung và viền đồng nhất */
+.border-gray-100 { border-color: #E5E7EB; }
+.bg-slate-100\/50, .bg-slate-100\/20 { background-color: #F9FAFB; }
+
+/* 7. Bảng: hàng thoáng, đường kẻ mảnh, rê chuột nhạt */
+tbody tr:hover { background-color: #F9FAFB; }
+td { font-variant-numeric: tabular-nums; }
+
+/* 8. Ô nhập: cùng cỡ chữ, viền rõ, nền trắng */
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea {
+  font-size: 0.8125rem;
+}
+input::placeholder, textarea::placeholder { color: #9CA3AF; font-weight: 400; }
+
+/* 9. Thanh menu: nền đặc, mục đang mở nổi nhẹ thay vì khối xanh đậm */
+#pc-sidebar nav button { font-weight: 500; }
+#pc-sidebar nav button.bg-indigo-600 {
+  background-color: rgba(255, 255, 255, 0.09);
+  color: #FFFFFF;
+}
+#pc-sidebar nav button.bg-indigo-600::before { background: #60A5FA; }
+#pc-sidebar nav .giu-hoa { color: #9CA3AF; font-size: 0.6875rem; font-weight: 600; }
+
+/* 10. Thanh đầu trang: tiêu đề màn hình cỡ vừa, không in hoa */
+#app-header h1, #app-header h2 { letter-spacing: 0; }
+
+/* Huy hiệu đếm hình tròn cỡ cố định: giữ chữ nhỏ để số không tràn khỏi vòng */
+.rounded-full.h-4, .rounded-full.h-5, .rounded-full.w-4, .rounded-full.w-5 {
+  font-size: 0.5625rem;
+  line-height: 1;
+}
+.rounded-full.h-6, .rounded-full.w-6 { font-size: 0.625rem; line-height: 1; }
+
+/* Giãn chữ tùy chỉnh (tracking-[0.2em]…) về mức đọc thoải mái, trừ logo và nhãn giữ in hoa */
+[class*="tracking-["]:not(.giu-hoa) { letter-spacing: 0.02em; }
+.giu-hoa[class*="tracking-["] { letter-spacing: 0.12em; }
+
+/* Icon lớn mờ trang trí ở góc thẻ thống kê: bỏ cho thẻ gọn */
+main .absolute.-right-3.-bottom-3.rounded-full,
+main .absolute.-right-4.-bottom-4.rounded-full { display: none; }
+
+/* Trong bảng giữ chữ 12,5px để cột không bị bẻ dòng */
+td.text-xs, td .text-xs, table.text-xs td, tbody.text-xs td, tr.text-xs td { font-size: 0.78125rem; line-height: 1.15rem; }
+
+
+/* =====================================================================
+   THEME DOANH NGHIỆP — theo mẫu Expert ERP (23/10/2026)
+   Thanh menu sáng, nút chính màu cam, tab dạng thẻ, bảng có lưới,
+   ô nhập nền trắng, mật độ gọn. Đặt sau cùng để thắng các khối trên.
+   ===================================================================== */
+
+:root {
+  --erp-cam: #F47B20;
+  --erp-cam-dam: #DD6A12;
+  --erp-xanh: #2F6FED;
+  --erp-nen: #F2F4F7;
+  --erp-vien: #DADDE3;
+  --erp-vien-nhat: #E8EBEF;
+  --erp-chu: #1F2937;
+  --erp-chu-phu: #5B6472;
+}
+
+body { background-color: var(--erp-nen); font-size: 0.8125rem; color: var(--erp-chu); }
+.bg-slate-100 { background-color: var(--erp-nen); }
+h1, h2, h3 { letter-spacing: 0; }
+
+/* Bo góc nhỏ, phẳng */
+.rounded-lg { border-radius: 0.3125rem; }
+.rounded-xl { border-radius: 0.375rem; }
+.rounded-2xl, .rounded-3xl { border-radius: 0.5rem; }
+
+/* Khung nội dung: trắng, viền xám mảnh */
+.bg-white.border, .bg-white.border-gray-100, .card-flat { border-color: var(--erp-vien-nhat); }
+
+/* ---- Thanh menu sáng ---- */
+#pc-sidebar {
+  background-color: #FFFFFF;
+  border-right: 1px solid var(--erp-vien);
+  color: var(--erp-chu);
+}
+#pc-sidebar .border-slate-800, #pc-sidebar .border-b { border-color: var(--erp-vien-nhat); }
+#pc-sidebar .text-white, #pc-sidebar .text-slate-100, #pc-sidebar .text-slate-200,
+#pc-sidebar .text-slate-300 { color: var(--erp-chu); }
+#pc-sidebar .text-slate-400, #pc-sidebar .text-slate-500 { color: #8A929E; }
+#pc-sidebar .text-indigo-300 { color: var(--erp-cam); }
+#pc-sidebar nav button { color: #374151; font-weight: 400; }
+#pc-sidebar nav button:hover:not(.bg-indigo-600),
+#pc-sidebar .hover\:bg-slate-800:hover { background-color: #F3F5F8; }
+#pc-sidebar nav button.bg-indigo-600 {
+  background-color: #EAF1FE;
+  color: #1D4ED8;
+  font-weight: 500;
+}
+#pc-sidebar nav button.bg-indigo-600::before { background: var(--erp-xanh); }
+#pc-sidebar nav button.bg-slate-800 { background-color: #F3F5F8; color: var(--erp-chu); }
+#pc-sidebar nav .nhan-muc-menu { color: #8A929E; font-size: 0.6875rem; letter-spacing: 0.06em; }
+#pc-sidebar nav .nhom-phan-he { color: #374151; font-weight: 500; font-size: 0.78rem; letter-spacing: 0.01em; }
+#pc-sidebar .ma-phan-he { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.02em; text-transform: uppercase; }
+#pc-sidebar .border-l { border-color: var(--erp-vien-nhat); }
+/* Ô logo "D" của Draco giữ màu cam như logo mẫu */
+#pc-sidebar .w-9.h-9.bg-indigo-600, #app-header .w-9.h-9.bg-indigo-600 { background-color: var(--erp-cam); }
+/* Ô hồ sơ người dùng trên thanh menu */
+#pc-sidebar .bg-slate-800 { background-color: #F3F5F8; }
+#pc-sidebar .border-slate-700 { border-color: var(--erp-vien); }
+
+/* ---- Đầu trang trắng ở mọi cỡ màn hình ---- */
+#app-header { background-color: #FFFFFF; border-bottom: 1px solid var(--erp-vien); }
+#app-header .text-slate-100 { color: var(--erp-chu); }
+#app-header .bg-slate-800 { background-color: #F3F5F8; }
+#app-header .border-slate-700 { border-color: var(--erp-vien); }
+
+/* ---- Nút hành động chính: cam ---- */
+button.bg-indigo-600[class*="hover:bg-indigo-700"]:not(:disabled),
+button.bg-blue-600[class*="hover:bg-blue-700"]:not(:disabled),
+a.bg-indigo-600, label.bg-indigo-600 {
+  background-color: var(--erp-cam);
+  color: #FFFFFF;
+  border: 1px solid var(--erp-cam-dam);
+}
+button.bg-indigo-600[class*="hover:bg-indigo-700"]:not(:disabled):hover,
+button.bg-blue-600[class*="hover:bg-blue-700"]:not(:disabled):hover { background-color: var(--erp-cam-dam); }
+
+/* ---- Tab / nút chọn đang bật: thẻ trắng có viền (như "Thông tin đơn hàng") ---- */
+main button.bg-indigo-600:not([class*="hover:bg-indigo-700"]) {
+  background-color: #FFFFFF;
+  color: var(--erp-chu);
+  border: 1px solid var(--erp-vien);
+  box-shadow: inset 0 -2px 0 var(--erp-cam);
+}
+main button.bg-indigo-600:not([class*="hover:bg-indigo-700"]) .text-white { color: var(--erp-chu); }
+
+/* Nút phụ (Sửa / Huỷ / Xoá / Lưu): nền xám nhạt, viền rõ */
+main button.bg-white.border, main button.bg-slate-100, main button.bg-slate-200 {
+  border: 1px solid var(--erp-vien);
+}
+
+/* ---- Ô nhập: nền trắng, viền xám, cao gọn ---- */
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+select, textarea {
+  background-color: #FFFFFF;
+  border-color: #D3D7DE;
+  color: var(--erp-chu);
+}
+input:not([type="checkbox"]):not([type="radio"]):focus, select:focus, textarea:focus {
+  border-color: var(--erp-xanh);
+  box-shadow: 0 0 0 2px rgba(47, 111, 237, 0.12);
+  outline: none;
+}
+input:disabled, select:disabled, textarea:disabled { background-color: #F4F5F7; color: #6B7280; }
+label:not([class*="bg-"]) { color: var(--erp-chu-phu); font-weight: 500; }
+
+/* ---- Bảng kiểu lưới dữ liệu ---- */
+thead tr, thead th { background-color: #F5F6F8; }
+th {
+  color: #4B5563;
+  font-weight: 600;
+  border-bottom: 1px solid var(--erp-vien);
+}
+th, td { border-right: 1px solid var(--erp-vien-nhat); }
+th:last-child, td:last-child { border-right: 0; }
+td.py-4, td.py-3, td.py-3\.5 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+th.py-4, th.py-3, th.py-3\.5 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+td.px-6, th.px-6 { padding-left: 0.75rem; padding-right: 0.75rem; }
+tbody tr:hover { background-color: #F0F5FF; }
+tbody tr:nth-child(even) { background-color: #FBFCFD; }
+tbody tr:nth-child(even):hover { background-color: #F0F5FF; }
+
+/* ---- Thẻ chỉ số: phẳng, viền mảnh ---- */
+main .grid > .bg-white { border-color: var(--erp-vien-nhat); }
+
+/* Tiêu đề trang gọn như màn nghiệp vụ ERP */
+main h1.text-3xl, main h1.text-4xl, main h1.text-2xl { font-size: 1.375rem; line-height: 1.75rem; }
+main h1.text-xl { font-size: 1.125rem; }
+
+/* ==================================================================
+   THANH MENU NAVY · LOGO BRONZE (25/10/2026)
+   Ghi đè phần "Thanh menu sáng" ở trên. Chỉ đổi màu, không đổi bố cục.
+   ================================================================== */
+:root {
+  --menu-nen: #0F2744;        /* navy */
+  --menu-nen-dam: #0A1D34;
+  --menu-o: #16345A;          /* ô hồ sơ, mục đang mở */
+  --menu-hover: rgba(255, 255, 255, 0.06);
+  --menu-chu: #C8D3E1;
+  --menu-chu-phu: #8197B3;
+  --menu-vien: rgba(255, 255, 255, 0.08);
+  --bronze: #B07D45;
+  --bronze-sang: #D2A56C;
+  --bronze-dam: #8A5E2E;
+}
+
+#pc-sidebar {
+  background-color: var(--menu-nen);
+  border-right: 1px solid var(--menu-nen-dam);
+  color: var(--menu-chu);
+}
+#pc-sidebar .border-slate-800, #pc-sidebar .border-b, #pc-sidebar .border-l,
+#pc-sidebar .border-slate-700, #pc-sidebar .border-t { border-color: var(--menu-vien); }
+#pc-sidebar .text-white, #pc-sidebar .text-slate-100, #pc-sidebar .text-slate-200,
+#pc-sidebar .text-slate-300 { color: #FFFFFF; }
+#pc-sidebar .text-slate-400, #pc-sidebar .text-slate-500 { color: var(--menu-chu-phu); }
+#pc-sidebar nav button { color: var(--menu-chu); }
+#pc-sidebar nav button:hover:not(.bg-indigo-600),
+#pc-sidebar .hover\:bg-slate-800:hover { background-color: var(--menu-hover); color: #FFFFFF; }
+#pc-sidebar nav button.bg-indigo-600 {
+  background-color: rgba(210, 165, 108, 0.16);
+  color: #FFFFFF;
+  font-weight: 500;
+}
+#pc-sidebar nav button.bg-indigo-600::before { background: var(--bronze-sang); }
+#pc-sidebar nav button.bg-indigo-600 svg { color: var(--bronze-sang); }
+#pc-sidebar nav button.bg-slate-800 { background-color: var(--menu-o); color: #FFFFFF; }
+#pc-sidebar nav .nhan-muc-menu { color: var(--menu-chu-phu); }
+#pc-sidebar nav .nhom-phan-he { color: #E4EAF2; }
+#pc-sidebar .bg-slate-800 { background-color: var(--menu-o); }
+#pc-sidebar ::-webkit-scrollbar-thumb { background-color: rgba(255, 255, 255, 0.14); }
+
+/* Logo bronze: ô chữ E và chữ SYSTEM */
+.logo-app,
+#pc-sidebar .w-9.h-9.bg-indigo-600.logo-app,
+#app-header .w-9.h-9.bg-indigo-600.logo-app {
+  background: linear-gradient(135deg, var(--bronze-sang) 0%, var(--bronze) 55%, var(--bronze-dam) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+.ten-app-nhan { color: var(--bronze); }
+#pc-sidebar .ten-app { color: #FFFFFF; }
+#pc-sidebar .ten-app-nhan { color: var(--bronze-sang); }
+#app-header .ten-app { color: var(--menu-nen); }
+
+/* Bảng kiểu Excel (components/BangExcel): tiêu đề chữ thường, ô kẻ đủ viền */
+.bang-excel th, .bang-excel th * { text-transform: none; letter-spacing: normal; }
+.bang-excel th:last-child, .bang-excel td:last-child { border-right: 1px solid #E2E8F0; }
+
+/* ------------------------------------------------------------------
+   FOCUS NHÌN THẤY ĐƯỢC (bàn phím)
+   Nhiều ô nhập / nút dùng class `outline-none` của Tailwind nên người dùng
+   bàn phím không biết focus đang ở đâu. Khai báo ngoài @layer để thắng
+   utility `.outline-none` — một quy tắc chung, không phải sửa từng màn.
+   ------------------------------------------------------------------ */
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+button:focus-visible,
+a:focus-visible,
+[role="button"]:focus-visible {
+  outline: 2px solid var(--color-indigo-600, #2563EB);
+  outline-offset: 2px;
+}
+
+/* Ô nhập nằm trong bảng: viền focus vẽ vào trong để không nhảy bố cục */
+td input:focus-visible,
+td select:focus-visible,
+td textarea:focus-visible {
+  outline-offset: -1px;
+}
+/* Cửa sổ lớn (chi tiết, form, bảng): tự giãn theo nội dung, tối đa bằng bề rộng màn hình trừ lề lớp phủ.
+   Hộp thoại nhỏ (xác nhận, đăng nhập, form ngắn) giữ khổ cũ.
+   Đặt trong @layer components để w-full / max-w-* của Tailwind trên cùng thẻ vẫn thắng. */
+@layer components {
+  .cua-so-lon { width: fit-content; max-width: calc(100vw - 2rem); }
+}
+
+/* ── Bảng dạng ô Excel (module Quản lý tài chính) ──
+ * Trong @layer components: utility của Tailwind (bg-*, px-*) trên từng ô vẫn thắng.
+ * Ô cho nhập: nền vàng nhạt, bấm để sửa; Enter xuống ô dưới, Tab sang ô phải, Esc huỷ. */
+@layer components {
+  .bang-excel { border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums; font-size: 12px; }
+  .bang-excel th, .bang-excel td { border-right: 1px solid #cbd5e1; border-bottom: 1px solid #cbd5e1; padding: 3px 6px; height: 26px; }
+  .bang-excel tr > :first-child { border-left: 1px solid #cbd5e1; }
+  .bang-excel thead tr:first-child > * { border-top: 1px solid #cbd5e1; }
+  .bang-excel thead th { background: #e2e8f0; color: #334155; font-weight: 700; font-size: 11px; text-transform: none; letter-spacing: 0; }
+  .bang-excel td.o-nhap { background: #fef9c3; cursor: cell; }
+  .bang-excel td.o-nhap:hover { box-shadow: inset 0 0 0 1px #059669; }
+  .bang-excel td.o-khoa { cursor: not-allowed; background: #d1fae5; }
+  .bang-excel td.o-dang-sua { background: #fff; box-shadow: inset 0 0 0 2px #059669; padding: 0; }
+  .bang-excel .o-input { width: 100%; height: 25px; border: 0; outline: 0; background: transparent; font-size: 12px; padding: 0 6px; }
+}

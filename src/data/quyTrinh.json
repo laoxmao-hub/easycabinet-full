@@ -1,0 +1,2816 @@
+{
+"ui": {
+"tieuDe": [
+"Hướng dẫn quy trình",
+"Process guide"
+],
+"moTa": [
+"Các quy trình chính của hệ thống theo bộ phận: mỗi dòng là một bước, mỗi cột là bộ phận thực hiện, ảnh minh hoạ đánh số đúng chỗ thao tác.",
+"Main processes by department: each row is a step, each column is the department doing it, screenshots are numbered where you act."
+],
+"buoc": [
+"Bước",
+"Step"
+],
+"boPhan": [
+"Bộ phận",
+"Department"
+],
+"ketQua": [
+"Kết quả",
+"Result"
+],
+"phongTo": [
+"Bấm ảnh để phóng to",
+"Click an image to enlarge"
+],
+"anhLoi": [
+"Ảnh minh hoạ chưa tải được",
+"Screenshot could not be loaded"
+],
+"cacBuoc": [
+"bước",
+"steps"
+],
+"dong": [
+"Đóng",
+"Close"
+],
+"truoc": [
+"Bước trước",
+"Previous step"
+],
+"sau": [
+"Bước sau",
+"Next step"
+],
+"moMan": [
+"Mở màn hình",
+"Open screen"
+]
+},
+"nhom": [
+{
+"id": "kd",
+"vi": "Kinh doanh",
+"en": "Sales"
+},
+{
+"id": "da",
+"vi": "Dự án",
+"en": "Projects"
+},
+{
+"id": "sx",
+"vi": "Sản xuất",
+"en": "Production"
+},
+{
+"id": "cu",
+"vi": "Cung ứng",
+"en": "Supply chain"
+},
+{
+"id": "kv",
+"vi": "Kho vận",
+"en": "Warehouse"
+},
+{
+"id": "ns",
+"vi": "Tài chính · HCNS",
+"en": "Finance · HR"
+},
+{
+"id": "ht",
+"vi": "Hệ thống",
+"en": "System"
+}
+],
+"procs": [
+{
+"id": "kd",
+"nhom": "kd",
+"vi": "Khách hàng → Hợp đồng → Thu tiền",
+"en": "Customer → Contract → Collection",
+"mota_vi": "Kinh doanh tạo khách hàng, dự án kinh doanh và hợp đồng có đợt thanh toán; Quản lý dự án tạo dự án triển khai; Kế toán thu tiền theo hợp đồng.",
+"mota_en": "Sales creates the customer, the sales project and the contract with payment milestones; Project Management creates the delivery project; Accounting collects money against the contract.",
+"cols": [
+{
+"id": "kd",
+"vi": "Kinh doanh",
+"en": "Sales",
+"mau": "#2563eb"
+},
+{
+"id": "da",
+"vi": "Quản lý dự án",
+"en": "Project management",
+"mau": "#0d9488"
+},
+{
+"id": "kt",
+"vi": "Kế toán",
+"en": "Accounting",
+"mau": "#d97706"
+}
+],
+"steps": [
+{
+"col": "kd",
+"vi": "Thêm khách hàng",
+"en": "Add customer",
+"o_vi": "Quản lý kinh doanh › Dữ Liệu Khách Hàng › Thêm khách hàng",
+"o_en": "Sales › Customer Data › Add customer",
+"anh": [
+"k01-them-khach-hang"
+],
+"b_vi": [
+"Tên khách hàng",
+"Mã khách hàng — khoá liên kết, không đổi sau khi có hợp đồng",
+"Mã số thuế, liên hệ",
+"Tạo khách hàng"
+],
+"b_en": [
+"Customer name",
+"Customer code — the link key, do not change once a contract exists",
+"Tax code, contacts",
+"Create customer"
+],
+"kq_vi": "Khách hàng dùng chung cho dự án, hợp đồng, công nợ",
+"kq_en": "Customer shared by projects, contracts and receivables",
+"tab": "crm-customers"
+},
+{
+"col": "kd",
+"vi": "Tạo dự án kinh doanh",
+"en": "Create sales project",
+"o_vi": "Dữ Liệu Khách Hàng › dòng khách hàng › Tạo dự án",
+"o_en": "Customer Data › customer row › Create project",
+"anh": [
+"k02-tao-du-an-kd"
+],
+"b_vi": [
+"Tên dự án, địa điểm",
+"BOQ tham khảo (file / link)",
+"Bản vẽ tham khảo",
+"Tạo và gửi QLDA"
+],
+"b_en": [
+"Project name, location",
+"Reference BOQ (file / link)",
+"Reference drawings",
+"Create and send to PM"
+],
+"kq_vi": "Quản lý dự án nhận dự án chờ tạo",
+"kq_en": "Project Management receives a project to set up",
+"tab": "crm-customers"
+},
+{
+"col": "kd",
+"vi": "Lập hợp đồng khách hàng",
+"en": "Create customer contract",
+"o_vi": "Hợp Đồng Khách Hàng › Thêm hợp đồng",
+"o_en": "Customer Contracts › Add contract",
+"anh": [
+"k03-lap-hop-dong"
+],
+"b_vi": [
+"Khách hàng, dự án kinh doanh, dự án triển khai",
+"Số hợp đồng — bấm Tự đặt",
+"Giá trị trước thuế, VAT",
+"Đợt thanh toán — chọn mẫu hoặc thêm từng đợt",
+"Lưu hợp đồng"
+],
+"b_en": [
+"Customer, sales project, delivery project",
+"Contract number — click Auto",
+"Value before tax, VAT",
+"Payment milestones — pick a template or add one by one",
+"Save contract"
+],
+"kq_vi": "Giá trị hợp đồng đồng bộ sang dự án",
+"kq_en": "Contract value synced to the project",
+"tab": "contracts-customer"
+},
+{
+"col": "da",
+"vi": "Tạo dự án triển khai",
+"en": "Create delivery project",
+"o_vi": "Quản lý dự án › Dự Án",
+"o_en": "Project management › Projects",
+"anh": [
+"k04-qlda-tao-du-an"
+],
+"b_vi": [
+"Dự án Kinh doanh gửi sang · chờ tạo dự án",
+"Tạo dự án — hợp đồng tự gắn vào dự án"
+],
+"b_en": [
+"Projects sent by Sales · waiting to be created",
+"Create project — the contract links to it automatically"
+],
+"kq_vi": "Dự án có mã, nhân sự, BOQ chính thức",
+"kq_en": "Project gets its code, team and official BOQ",
+"tab": "project-registry"
+},
+{
+"col": "kt",
+"vi": "Lập phiếu thu theo hợp đồng",
+"en": "Record receipt against the contract",
+"o_vi": "Quản lý tài chính › Sổ Thu Chi › Phiếu thu",
+"o_en": "Finance › Cash Book › Receipt",
+"anh": [
+"k05-phieu-thu"
+],
+"b_vi": [
+"Khách hàng / người nộp",
+"Hợp đồng khách hàng — tự gắn theo dự án",
+"Số tiền phiếu",
+"Phân bổ theo dự án và mã doanh thu",
+"Ghi phiếu"
+],
+"b_en": [
+"Customer / payer",
+"Customer contract — linked by project automatically",
+"Receipt amount",
+"Allocation by project and revenue code",
+"Save receipt"
+],
+"kq_vi": "Tiền thu ghi vào đợt của hợp đồng",
+"kq_en": "Money is applied to the contract milestone",
+"tab": "finance-transactions"
+},
+{
+"col": "kd",
+"vi": "Theo dõi thu tiền, công nợ",
+"en": "Track collection and receivables",
+"o_vi": "Hợp Đồng Khách Hàng · Quản lý tài chính › Thu Theo Hợp Đồng",
+"o_en": "Customer Contracts · Finance › Receipts by Contract",
+"anh": [
+"k06-theo-doi-thu",
+"k07-cong-no-phai-thu"
+],
+"b_vi": [
+"Đã thu · còn phải thu",
+"Tiến độ thu từng hợp đồng",
+"Đợt kế tiếp và hạn thu"
+],
+"b_en": [
+"Collected · still receivable",
+"Collection progress per contract",
+"Next milestone and due date"
+],
+"kq_vi": "Nhắc đợt quá hạn; công nợ phải thu theo khách",
+"kq_en": "Overdue milestones flagged; receivables by customer",
+"tab": "contracts-customer"
+}
+]
+},
+{
+"id": "da",
+"nhom": "da",
+"vi": "Dự án → WBS → Lệnh sản xuất",
+"en": "Project → WBS → Production order",
+"mota_vi": "Quản lý dự án lập BOQ và chốt WBS; Kế hoạch nhận thông báo, lập lệnh sản xuất; Kỹ thuật lập hồ sơ sản xuất; Giám đốc nhà máy duyệt lệnh.",
+"mota_en": "Project Management builds the BOQ and locks the WBS; Planning is notified and creates the production order; Engineering prepares the production package; the Factory Director approves the order.",
+"cols": [
+{
+"id": "da",
+"vi": "Quản lý dự án",
+"en": "Project management",
+"mau": "#0d9488"
+},
+{
+"id": "kh",
+"vi": "Kế hoạch",
+"en": "Planning",
+"mau": "#2563eb"
+},
+{
+"id": "kt",
+"vi": "Kỹ thuật",
+"en": "Engineering",
+"mau": "#4f46e5"
+},
+{
+"id": "gd",
+"vi": "Giám đốc nhà máy",
+"en": "Factory director",
+"mau": "#db2777"
+}
+],
+"steps": [
+{
+"col": "da",
+"vi": "Tạo dự án",
+"en": "Create project",
+"o_vi": "Quản lý dự án › Dự Án › Tạo dự án",
+"o_en": "Project management › Projects › Create project",
+"anh": [
+"d01-tao-du-an"
+],
+"b_vi": [
+"Khách hàng",
+"Tên dự án",
+"Mã dự án — ghép từ mã khách hàng và tên",
+"Nhân sự dự án: QLDA, chỉ huy trưởng, giám sát",
+"Tạo dự án"
+],
+"b_en": [
+"Customer",
+"Project name",
+"Project code — built from customer code and name",
+"Project team: PM, site commander, supervisor",
+"Create project"
+],
+"kq_vi": "Khai báo tiếp BOQ, bản vẽ, spec, timeline",
+"kq_en": "Continue with BOQ, drawings, specs, timeline",
+"tab": "project-registry"
+},
+{
+"col": "da",
+"vi": "Lập BOQ / WBS",
+"en": "Build BOQ / WBS",
+"o_vi": "Dự án › BOQ",
+"o_en": "Project › BOQ",
+"anh": [
+"d02-lap-boq-wbs"
+],
+"b_vi": [
+"2|Thêm đầu mục (hoặc Nhập Excel theo form mẫu)",
+"3|Bộ phận: Nhà máy hoặc Công trường",
+"4|Phân bổ: vật tư · nhân công · đồ gia công · giao khoán",
+"5|Chốt WBS khi đủ thông tin"
+],
+"b_en": [
+"2|Add item (or Import Excel with the template)",
+"3|Department: Factory or Site",
+"4|Allocation: materials · labour · fabricated items · subcontract",
+"5|Lock WBS when complete"
+],
+"kq_vi": "Đầu mục Nhà máy đi sản xuất, đầu mục Công trường đi Scope thi công",
+"kq_en": "Factory items go to production, Site items go to Site Scope",
+"tab": "project-registry"
+},
+{
+"col": "da",
+"vi": "Chốt WBS",
+"en": "Lock WBS",
+"o_vi": "BOQ › Chốt WBS",
+"o_en": "BOQ › Lock WBS",
+"anh": [
+"d03-chot-wbs"
+],
+"b_vi": [
+"Kiểm tra số đầu mục, tổng giá trị",
+"Xác nhận — BOQ bị khoá"
+],
+"b_en": [
+"Check item count and total value",
+"Confirm — the BOQ is locked"
+],
+"kq_vi": "Hệ thống báo Kế hoạch lập lệnh sản xuất",
+"kq_en": "Planning is notified to create the production order",
+"tab": "project-registry"
+},
+{
+"col": "kh",
+"vi": "Nhận thông báo, lập lệnh",
+"en": "Receive notice, start order",
+"o_vi": "Quản lý sản xuất › Lệnh Sản Xuất",
+"o_en": "Production › Production Orders",
+"anh": [
+"d04-thong-bao-lap-lenh"
+],
+"b_vi": [
+"Dự án đã chốt WBS · chờ Kế hoạch lập lệnh",
+"Lập lệnh"
+],
+"b_en": [
+"Projects with locked WBS · waiting for Planning",
+"Create order"
+],
+"kq_vi": "Mở form tạo lệnh cho dự án",
+"kq_en": "Opens the order form for the project",
+"tab": "production-orders"
+},
+{
+"col": "kh",
+"vi": "Tạo lệnh sản xuất",
+"en": "Create production order",
+"o_vi": "Lệnh Sản Xuất › Tạo lệnh sản xuất",
+"o_en": "Production Orders › Create production order",
+"anh": [
+"d05-tao-lenh-sx"
+],
+"b_vi": [
+"Dự án đã nhận thông báo",
+"Hạn hoàn thành sản xuất",
+"Mức ưu tiên",
+"Tạo lệnh"
+],
+"b_en": [
+"Notified project",
+"Production due date",
+"Priority",
+"Create order"
+],
+"kq_vi": "Lệnh chờ Kỹ thuật lập hồ sơ",
+"kq_en": "Order waits for the engineering package",
+"tab": "production-orders"
+},
+{
+"col": "kt",
+"vi": "Dựng bản vẽ sản xuất, kiểm checklist",
+"en": "Production drawings and checklist",
+"o_vi": "Quản Lý Kỹ Thuật › dự án › Bước 01–04",
+"o_en": "Engineering › project › Steps 01–04",
+"anh": [
+"d06-ky-thuat-ban-ve"
+],
+"b_vi": [
+"2|Tải file bản vẽ sản xuất (3D / PDF)",
+"3|Trưởng kỹ thuật kiểm từng tiêu chí, đạt hết mới duyệt"
+],
+"b_en": [
+"2|Upload production drawings (3D / PDF)",
+"3|Engineering lead checks each criterion, all must pass"
+],
+"kq_vi": "Bước 03 phát hành BOM tạm cho cung ứng (xem quy trình Mua vật tư)",
+"kq_en": "Step 03 releases the provisional BOM to supply (see Purchasing flow)",
+"tab": "engineering"
+},
+{
+"col": "kt",
+"vi": "Hồ sơ sản xuất chính thức",
+"en": "Official production package",
+"o_vi": "Quản Lý Kỹ Thuật › Bước 05",
+"o_en": "Engineering › Step 05",
+"anh": [
+"d07-ho-so-sx-chinh-thuc"
+],
+"b_vi": [
+"BOM, checklist cấu kiện, bản vẽ lắp ráp, file CNC — leader duyệt từng phần",
+"Phát hành BOM chính · ghi đè BOM tạm"
+],
+"b_en": [
+"BOM, component checklist, assembly drawings, CNC files — lead approves each part",
+"Release main BOM · overrides the provisional BOM"
+],
+"kq_vi": "Lệnh sản xuất đủ điều kiện duyệt",
+"kq_en": "The production order can be approved",
+"tab": "engineering"
+},
+{
+"col": "gd",
+"vi": "Phê duyệt lệnh sản xuất",
+"en": "Approve production order",
+"o_vi": "Lệnh Sản Xuất › danh sách",
+"o_en": "Production Orders › list",
+"anh": [
+"d08-duyet-lenh-sx"
+],
+"b_vi": [
+"Cột Hồ sơ KT · Duyệt lệnh",
+"Chờ Kỹ thuật lập hồ sơ → nút duyệt khi hồ sơ đủ",
+"Trạng thái lệnh"
+],
+"b_en": [
+"Engineering package · Approval column",
+"Waiting for engineering → approve button when complete",
+"Order status"
+],
+"kq_vi": "Duyệt xong các khâu sản xuất mới mở",
+"kq_en": "Production stages open after approval",
+"tab": "production-orders"
+}
+]
+},
+{
+"id": "ct",
+"nhom": "da",
+"vi": "Cung ứng công trường · thầu phụ",
+"en": "Site supply · subcontracting",
+"mota_vi": "Đầu mục Công trường phân rã thành vật tư, nhân công, đồ gia công, giao khoán; QLDA / chỉ huy trưởng thu báo giá và trình duyệt; Trưởng BP dự án rồi CEO duyệt; thực hiện hợp đồng, nghiệm thu, thanh toán.",
+"mota_en": "Site items are broken down into materials, labour, fabricated items and subcontracts; the PM / site commander collects quotes and submits; the Project Head then the CEO approve; then contract, acceptance and payment.",
+"cols": [
+{
+"id": "ql",
+"vi": "QLDA · Chỉ huy trưởng",
+"en": "PM · Site commander",
+"mau": "#0d9488"
+},
+{
+"id": "tbp",
+"vi": "Trưởng BP dự án",
+"en": "Head of projects",
+"mau": "#2563eb"
+},
+{
+"id": "ceo",
+"vi": "CEO",
+"en": "CEO",
+"mau": "#db2777"
+},
+{
+"id": "kt",
+"vi": "Kế toán",
+"en": "Accounting",
+"mau": "#d97706"
+}
+],
+"steps": [
+{
+"col": "ql",
+"vi": "Phân rã đầu mục công trường",
+"en": "Break down site items",
+"o_vi": "Quản lý dự án › Scope Thi Công",
+"o_en": "Project management › Site Scope",
+"anh": [
+"c01-phan-ra-wbs"
+],
+"b_vi": [
+"Mở / thu gọn phân rã",
+"Thêm vật tư · nhân công · đồ gia công · giao khoán",
+"Cột phân rã từng đầu mục",
+"Lọc trạng thái WBS"
+],
+"b_en": [
+"Expand / collapse breakdown",
+"Add materials · labour · fabricated · subcontract",
+"Breakdown column per item",
+"Filter by WBS status"
+],
+"kq_vi": "Dòng phân rã sẵn sàng đề nghị",
+"kq_en": "Breakdown lines ready to request",
+"tab": "construction-scope"
+},
+{
+"col": "ql",
+"vi": "Chọn dòng, lập đề nghị",
+"en": "Select lines, create request",
+"o_vi": "Scope Thi Công › Đề nghị cung ứng",
+"o_en": "Site Scope › Supply request",
+"anh": [
+"c02-chon-dong-lap-de-nghi"
+],
+"b_vi": [
+"Chọn dòng (mỗi phiếu một nhóm, một dự án)",
+"Đề nghị vật tư",
+"Đề nghị nhân công",
+"Đề nghị giao khoán"
+],
+"b_en": [
+"Select lines (one group, one project per request)",
+"Material request",
+"Labour request",
+"Subcontract request"
+],
+"kq_vi": "Mở form đề nghị",
+"kq_en": "Opens the request form",
+"tab": "construction-scope"
+},
+{
+"col": "ql",
+"vi": "Lập đề nghị",
+"en": "Fill in the request",
+"o_vi": "Form đề nghị",
+"o_en": "Request form",
+"anh": [
+"c03-form-de-nghi"
+],
+"b_vi": [
+"Loại: đội nhóm / công nhật",
+"Ngày cần có mặt",
+"Đầu mục và khối lượng đề nghị",
+"Lập đề nghị"
+],
+"b_en": [
+"Type: team / day labour",
+"Required start date",
+"Items and requested quantity",
+"Create request"
+],
+"kq_vi": "Phiếu chờ báo giá",
+"kq_en": "Waiting for quotes",
+"tab": "construction-scope"
+},
+{
+"col": "ql",
+"vi": "Báo giá, chọn đơn vị, trình duyệt",
+"en": "Quotes, pick vendor, submit",
+"o_vi": "Scope Thi Công › mở phiếu",
+"o_en": "Site Scope › open request",
+"anh": [
+"c04-bao-gia-trinh-duyet"
+],
+"b_vi": [
+"Thêm đơn vị báo giá",
+"Nhập đơn giá từng đầu mục",
+"Chọn giá thấp nhất (hoặc chọn tay)",
+"Điều khoản thanh toán, thời gian",
+"Trình duyệt (Trưởng BP → CEO)"
+],
+"b_en": [
+"Add quoting vendor",
+"Unit price per item",
+"Pick lowest price (or choose)",
+"Payment terms, duration",
+"Submit (Head → CEO)"
+],
+"kq_vi": "Chờ Trưởng BP dự án duyệt",
+"kq_en": "Waiting for the Head of projects",
+"tab": "construction-scope"
+},
+{
+"col": "tbp",
+"vi": "Trưởng BP dự án duyệt",
+"en": "Head of projects approves",
+"o_vi": "Scope Thi Công › mở phiếu",
+"o_en": "Site Scope › open request",
+"anh": [
+"c05-truong-bp-duyet"
+],
+"b_vi": [
+"Tiến trình 5 bước",
+"Duyệt · chuyển CEO",
+"Trả lại sửa báo giá",
+"Từ chối"
+],
+"b_en": [
+"5-step progress",
+"Approve · send to CEO",
+"Return to fix quotes",
+"Reject"
+],
+"kq_vi": "Chờ CEO duyệt",
+"kq_en": "Waiting for the CEO",
+"tab": "construction-scope"
+},
+{
+"col": "ceo",
+"vi": "CEO duyệt",
+"en": "CEO approves",
+"o_vi": "Scope Thi Công › mở phiếu",
+"o_en": "Site Scope › open request",
+"anh": [
+"c06-ceo-duyet"
+],
+"b_vi": [
+"Duyệt · cho thực hiện hợp đồng",
+"Trả lại sửa báo giá"
+],
+"b_en": [
+"Approve · proceed to contract",
+"Return to fix quotes"
+],
+"kq_vi": "Người lập thực hiện hợp đồng",
+"kq_en": "The creator executes the contract",
+"tab": "construction-scope"
+},
+{
+"col": "ql",
+"vi": "Thực hiện hợp đồng",
+"en": "Execute the contract",
+"o_vi": "Scope Thi Công › mở phiếu › Thực hiện hợp đồng",
+"o_en": "Site Scope › open request › Execute contract",
+"anh": [
+"c07-thuc-hien-hop-dong"
+],
+"b_vi": [
+"Tải hợp đồng (.docx), số tự tạo",
+"Upload hợp đồng đã ký — mới có hiệu lực",
+"Đã đề nghị · đã chi · còn lại",
+"Nghiệm thu · quyết toán"
+],
+"b_en": [
+"Download contract (.docx), auto number",
+"Upload signed contract — then it takes effect",
+"Requested · paid · remaining",
+"Acceptance · settlement"
+],
+"kq_vi": "Hợp đồng hiệu lực mới tạm ứng / thanh toán",
+"kq_en": "Advances / payments only after it takes effect",
+"tab": "construction-scope"
+},
+{
+"col": "ql",
+"vi": "Nghiệm thu, quyết toán",
+"en": "Acceptance and settlement",
+"o_vi": "Phiếu › Nghiệm thu · quyết toán",
+"o_en": "Request › Acceptance · settlement",
+"anh": [
+"c08-nghiem-thu-quyet-toan"
+],
+"b_vi": [
+"Khối lượng · giá trị thực tế nghiệm thu",
+"3|Tải mẫu biên bản (.docx), ký rồi tải lên",
+"4|Lưu quyết toán"
+],
+"b_en": [
+"Actual accepted quantity · value",
+"3|Download minutes template (.docx), sign and upload",
+"4|Save settlement"
+],
+"kq_vi": "Đề nghị thanh toán: Trưởng BP → CEO → Kế toán chi",
+"kq_en": "Payment request: Head → CEO → Accounting pays",
+"tab": "construction-scope"
+},
+{
+"col": "kt",
+"vi": "Chi tiền",
+"en": "Pay",
+"o_vi": "Sổ Thu Chi › Đề nghị chờ chi",
+"o_en": "Cash Book › Requests to pay",
+"anh": [
+"12b-lap-phieu-chi"
+],
+"b_vi": [
+"Chọn đề nghị cần chi",
+"Tài khoản tiền",
+"Ghi phiếu"
+],
+"b_en": [
+"Pick the request to pay",
+"Cash account",
+"Save voucher"
+],
+"kq_vi": "Sổ thu chi, công nợ thầu phụ tự cập nhật",
+"kq_en": "Cash book and subcontractor payables updated",
+"tab": "finance-transactions"
+}
+]
+},
+{
+"id": "tcl",
+"nhom": "da",
+"vi": "Thi công & hồ sơ chất lượng",
+"en": "Site work & quality dossier",
+"mota_vi": "Chỉ huy trưởng khai báo nhân sự, ghi nhật ký, cập nhật khối lượng, giao nhận tại công trường; QLDA / CEO duyệt mục ngoài WBS; QC và QLDA hoàn thiện hồ sơ chất lượng để bàn giao.",
+"mota_en": "The site commander registers staff, keeps the daily log, updates quantities and receives goods on site; PM / CEO approve out-of-WBS items; QC and PM complete the quality dossier for handover.",
+"cols": [
+{
+"id": "cht",
+"vi": "Chỉ huy trưởng",
+"en": "Site commander",
+"mau": "#0d9488"
+},
+{
+"id": "ql",
+"vi": "Quản lý dự án",
+"en": "Project manager",
+"mau": "#2563eb"
+},
+{
+"id": "ceo",
+"vi": "CEO",
+"en": "CEO",
+"mau": "#db2777"
+},
+{
+"id": "qc",
+"vi": "QC · Chất lượng",
+"en": "QC · Quality",
+"mau": "#4f46e5"
+}
+],
+"steps": [
+{
+"col": "cht",
+"vi": "Khai báo nhân sự thi công",
+"en": "Register site staff",
+"o_vi": "Quản lý dự án › Nhật Ký Thi Công › Nhân sự thi công",
+"o_en": "Project management › Site Log › Site staff",
+"anh": [
+"f01-nhan-su-thi-cong"
+],
+"b_vi": [
+"Dự án",
+"Họ tên, vai trò, đơn vị",
+"Thêm vào dự án"
+],
+"b_en": [
+"Project",
+"Name, role, company",
+"Add to project"
+],
+"kq_vi": "Có nhân sự mới ghi được nhật ký",
+"kq_en": "Required before writing the log",
+"tab": "construction-log"
+},
+{
+"col": "cht",
+"vi": "Ghi nhật ký hằng ngày",
+"en": "Daily log",
+"o_vi": "Nhật Ký Thi Công",
+"o_en": "Site Log",
+"anh": [
+"f02-ghi-nhat-ky"
+],
+"b_vi": [
+"Ghi nhật ký",
+"Phiếu theo ngày: thời tiết, nhân lực, vướng mắc, an toàn",
+"In PDF sổ nhật ký"
+],
+"b_en": [
+"Write log",
+"Daily entry: weather, workforce, issues, safety",
+"Print the log book PDF"
+],
+"kq_vi": "Sổ nhật ký công trình",
+"kq_en": "Site log book",
+"tab": "construction-log"
+},
+{
+"col": "cht",
+"vi": "Cập nhật khối lượng",
+"en": "Update quantities",
+"o_vi": "Quản lý dự án › Tiến Độ Thi Công",
+"o_en": "Project management › Site Progress",
+"anh": [
+"f03-cap-nhat-khoi-luong"
+],
+"b_vi": [
+"Cập nhật khối lượng",
+"Tiến độ chung",
+"Luỹ kế theo đầu mục",
+"Số kỳ cập nhật"
+],
+"b_en": [
+"Update quantities",
+"Overall progress",
+"Cumulative per item",
+"Update periods"
+],
+"kq_vi": "Giá trị đã thực hiện theo hợp đồng",
+"kq_en": "Value done against the contract",
+"tab": "construction-progress"
+},
+{
+"col": "cht",
+"vi": "Giao nhận tại công trường",
+"en": "Receive goods on site",
+"o_vi": "Quản lý dự án › Giao Nhận Công Trường",
+"o_en": "Project management › Site Receiving",
+"anh": [
+"f04-giao-nhan-cong-truong"
+],
+"b_vi": [
+"Lập phiếu (theo WBS đã chốt)",
+"Phiếu chờ bạn duyệt"
+],
+"b_en": [
+"New slip (by locked WBS)",
+"Slips waiting for you"
+],
+"kq_vi": "Mục ngoài WBS / vượt khối lượng cần duyệt",
+"kq_en": "Out-of-WBS / excess items need approval",
+"tab": "site-receipt"
+},
+{
+"col": "ql",
+"vi": "Duyệt mục ngoài WBS",
+"en": "Approve out-of-WBS items",
+"o_vi": "Giao Nhận Công Trường › mở phiếu",
+"o_en": "Site Receiving › open slip",
+"anh": [
+"f05-duyet-ngoai-wbs"
+],
+"b_vi": [
+"Hạng mục, khối lượng nhận, tình trạng",
+"Lý do (bắt buộc khi từ chối)",
+"Từ chối",
+"QLDA duyệt → CEO duyệt"
+],
+"b_en": [
+"Items, received quantity, condition",
+"Reason (required to reject)",
+"Reject",
+"PM approves → CEO approves"
+],
+"kq_vi": "CEO duyệt xong mới ghi nhận khối lượng",
+"kq_en": "Quantities count after CEO approval",
+"tab": "site-receipt"
+},
+{
+"col": "cht",
+"vi": "Yêu cầu nghiệm thu",
+"en": "Request acceptance",
+"o_vi": "Hồ Sơ Chất Lượng › Nghiệm thu công trường",
+"o_en": "Quality Dossier › Site acceptance",
+"anh": [
+"f07-nghiem-thu-cong-truong"
+],
+"b_vi": [
+"Lập phiếu yêu cầu nghiệm thu",
+"Ghi kết quả, biên bản ký"
+],
+"b_en": [
+"Create acceptance request",
+"Record result, signed minutes"
+],
+"kq_vi": "Khối lượng nghiệm thu đạt so với hợp đồng",
+"kq_en": "Accepted quantity vs contract",
+"tab": "quality-dossier"
+},
+{
+"col": "qc",
+"vi": "Xử lý không phù hợp (NCR)",
+"en": "Non-conformance (NCR)",
+"o_vi": "Hồ Sơ Chất Lượng › Không phù hợp (NCR)",
+"o_en": "Quality Dossier › Non-conformance (NCR)",
+"anh": [
+"f08-ncr"
+],
+"b_vi": [
+"Tạo phiếu NCR",
+"Theo dõi khắc phục, xác nhận đóng"
+],
+"b_en": [
+"Create NCR",
+"Track fix, confirm closure"
+],
+"kq_vi": "Còn NCR mở thì chưa chốt được hồ sơ",
+"kq_en": "Open NCRs block closing the dossier",
+"tab": "quality-dossier"
+},
+{
+"col": "ql",
+"vi": "Chốt hồ sơ chất lượng",
+"en": "Close quality dossier",
+"o_vi": "Quản lý dự án › Hồ Sơ Chất Lượng",
+"o_en": "Project management › Quality Dossier",
+"anh": [
+"f06-ho-so-chat-luong"
+],
+"b_vi": [
+"Nhóm hồ sơ: shop drawing, mẫu, vật liệu, QC xưởng, nghiệm thu, NCR, bàn giao",
+"QC tại xưởng tự lấy từ Kiểm Hàng",
+"In mục lục hồ sơ",
+"Chốt hồ sơ khi đủ 100%"
+],
+"b_en": [
+"Groups: shop drawings, samples, materials, factory QC, acceptance, NCR, handover",
+"Factory QC pulled from Inspection",
+"Print dossier index",
+"Close dossier at 100%"
+],
+"kq_vi": "Bàn giao cho chủ đầu tư",
+"kq_en": "Handed over to the owner",
+"tab": "quality-dossier"
+}
+]
+},
+{
+"id": "bom",
+"nhom": "cu",
+"vi": "Mua vật tư theo BOM",
+"en": "Purchasing materials from the BOM",
+"mota_vi": "Vật tư theo BOM: Kế hoạch đề nghị, phòng Mua hàng mua, Tài chính thanh toán, Kho nhận và nhập kho.",
+"mota_en": "BOM materials: Planning requests, Purchasing buys, Finance pays, the Warehouse receives into stock.",
+"cols": [
+{
+"id": "kt",
+"vi": "Kỹ thuật",
+"en": "Engineering",
+"mau": "#4f46e5"
+},
+{
+"id": "kh",
+"vi": "Kế hoạch",
+"en": "Planning",
+"mau": "#2563eb"
+},
+{
+"id": "mh",
+"vi": "Mua hàng",
+"en": "Purchasing",
+"mau": "#16a34a"
+},
+{
+"id": "bd",
+"vi": "Ban duyệt · CEO",
+"en": "Approvers · CEO",
+"mau": "#db2777"
+},
+{
+"id": "tc",
+"vi": "Tài chính · Kế toán",
+"en": "Finance · Accounting",
+"mau": "#d97706"
+},
+{
+"id": "kho",
+"vi": "Kho",
+"en": "Warehouse",
+"mau": "#0d9488"
+}
+],
+"steps": [
+{
+"col": "kt",
+"vi": "Phát hành BOM tạm",
+"en": "Release provisional BOM",
+"o_vi": "Quản Lý Kỹ Thuật › dự án › Bước 03",
+"o_en": "Engineering › project › Step 03",
+"anh": [
+"01-phat-hanh-bom"
+],
+"b_vi": [
+"Bước 03 · BOM tạm",
+"Bảng BOM (nhập Excel hoặc thêm dòng)",
+"Phát hành BOM tạm cho cung ứng"
+],
+"b_en": [
+"Step 03 · Provisional BOM",
+"BOM table (import Excel or add rows)",
+"Release provisional BOM to supply"
+],
+"kq_vi": "Kế hoạch nhận thông báo",
+"kq_en": "Planning is notified",
+"tab": "engineering"
+},
+{
+"col": "kh",
+"vi": "Lập đề nghị vật tư",
+"en": "Create material request",
+"o_vi": "Quản lý chuỗi cung ứng › Đề Nghị Vật Tư › Lập đề nghị",
+"o_en": "Supply chain › Material Requests › New request",
+"anh": [
+"02-lap-dnvt"
+],
+"b_vi": [
+"Chọn dự án",
+"Ngày cần giao (bắt buộc)",
+"BOM: tồn kho, đã ĐNVT, kho cấp, cần đặt mua — không lập trùng",
+"Gửi duyệt"
+],
+"b_en": [
+"Pick the project",
+"Required delivery date",
+"BOM: stock, already requested, from stock, to purchase — no duplicates",
+"Submit"
+],
+"kq_vi": "Phiếu DNCC chờ duyệt",
+"kq_en": "Request waiting for approval",
+"tab": "supply-request"
+},
+{
+"col": "bd",
+"vi": "Duyệt đề nghị cung ứng",
+"en": "Approve supply request",
+"o_vi": "Đề Nghị Vật Tư › mở phiếu",
+"o_en": "Material Requests › open request",
+"anh": [
+"03-duyet-dnvt"
+],
+"b_vi": [
+"Tóm tắt phiếu",
+"Danh sách vật tư",
+"Duyệt phiếu",
+"Từ chối"
+],
+"b_en": [
+"Request summary",
+"Material list",
+"Approve",
+"Reject"
+],
+"kq_vi": "Kho xuất phần có sẵn; phần phải mua sang Mua hàng",
+"kq_en": "Stock part issued; purchase part goes to Purchasing",
+"tab": "supply-request"
+},
+{
+"col": "mh",
+"vi": "Báo giá, chọn NCC, phát hành đơn",
+"en": "Quotes, pick suppliers, issue orders",
+"o_vi": "Đề Nghị Mua Hàng › thẻ dự án › Báo giá",
+"o_en": "Purchase Requests › project card › Quotes",
+"anh": [
+"04-bao-gia-ncc"
+],
+"b_vi": [
+"Bảng so sánh: nhập giá, tích chọn NCC từng dòng",
+"VAT theo từng NCC",
+"Phát hành đơn"
+],
+"b_en": [
+"Comparison table: enter prices, tick a supplier per line",
+"VAT per supplier",
+"Issue orders"
+],
+"kq_vi": "Đơn tách theo NCC, chờ duyệt ĐNMH",
+"kq_en": "Orders split per supplier, waiting for approval",
+"tab": "purchase-request"
+},
+{
+"col": "bd",
+"vi": "Duyệt ĐNMH",
+"en": "Approve purchase request",
+"o_vi": "Đề Nghị Mua Hàng › Xem phiếu",
+"o_en": "Purchase Requests › View",
+"anh": [
+"05-duyet-dnmh"
+],
+"b_vi": [
+"Đơn đã phát hành · chờ duyệt",
+"Duyệt ĐNMH",
+"Từ chối"
+],
+"b_en": [
+"Issued orders · waiting for approval",
+"Approve",
+"Reject"
+],
+"kq_vi": "Đơn sang Đơn Đặt Hàng NCC",
+"kq_en": "Orders move to Supplier Orders",
+"tab": "purchase-request"
+},
+{
+"col": "mh",
+"vi": "Gửi NCC, ghi NCC xác nhận",
+"en": "Send to supplier, record confirmation",
+"o_vi": "Đơn Đặt Hàng NCC",
+"o_en": "Supplier Orders",
+"anh": [
+"06-gui-ncc"
+],
+"b_vi": [
+"Đơn của từng NCC",
+"Xác nhận đã gửi NCC, sau đó bấm Xác nhận khi NCC đồng ý"
+],
+"b_en": [
+"Order per supplier",
+"Mark as sent, then Confirm when the supplier agrees"
+],
+"kq_vi": "Đơn \"NCC đã xác nhận\"",
+"kq_en": "Order \"Confirmed by supplier\"",
+"tab": "supplier-orders"
+},
+{
+"col": "mh",
+"vi": "Lập hợp đồng NCC",
+"en": "Supplier contract",
+"o_vi": "Hợp Đồng NCC › Thêm hợp đồng",
+"o_en": "Supplier Contracts › Add contract",
+"anh": [
+"07-hop-dong"
+],
+"b_vi": [
+"1|Nhà cung cấp",
+"2|Phạm vi: theo một dự án",
+"4|Giá trị trước thuế (số HĐ bấm Tự đặt)",
+"5|Mẫu đợt thanh toán 30 · 70",
+"Đơn dưới 20 triệu không cần hợp đồng"
+],
+"b_en": [
+"1|Supplier",
+"2|Scope: one project",
+"4|Value before tax (contract number: Auto)",
+"5|Payment template 30 · 70",
+"Orders under 20 million need no contract"
+],
+"kq_vi": "Hợp đồng đang hiệu lực",
+"kq_en": "Contract in force",
+"tab": "contracts-supplier"
+},
+{
+"col": "mh",
+"vi": "Lập đề nghị thanh toán",
+"en": "Payment request",
+"o_vi": "Thanh Toán › Lập ĐNTT",
+"o_en": "Payments › New payment request",
+"anh": [
+"08-lap-dntt"
+],
+"b_vi": [
+"Đơn đặt hàng (PO)",
+"Loại thanh toán",
+"Số tiền đề nghị",
+"Hồ sơ đính kèm",
+"Lập phiếu"
+],
+"b_en": [
+"Purchase order (PO)",
+"Payment type",
+"Requested amount",
+"Attached documents",
+"Create"
+],
+"kq_vi": "ĐNTT chờ kiểm soát ngân sách",
+"kq_en": "Waiting for budget control",
+"tab": "payment"
+},
+{
+"col": "tc",
+"vi": "Kiểm soát ngân sách",
+"en": "Budget control",
+"o_vi": "Thanh Toán › mở ĐNTT",
+"o_en": "Payments › open request",
+"anh": [
+"09-duyet-ngan-sach"
+],
+"b_vi": [
+"Tiến trình 5 bước của ĐNTT",
+"Duyệt ngân sách"
+],
+"b_en": [
+"5-step progress of the request",
+"Approve budget"
+],
+"kq_vi": "Chuyển CEO duyệt",
+"kq_en": "Goes to the CEO",
+"tab": "payment"
+},
+{
+"col": "bd",
+"vi": "CEO duyệt chi",
+"en": "CEO approves payment",
+"o_vi": "Thanh Toán › mở ĐNTT",
+"o_en": "Payments › open request",
+"anh": [
+"10-ceo-duyet-dntt"
+],
+"b_vi": [
+"Tiến trình 5 bước của ĐNTT",
+"CEO duyệt"
+],
+"b_en": [
+"5-step progress of the request",
+"CEO approve"
+],
+"kq_vi": "Kế toán lên kế hoạch chi",
+"kq_en": "Accounting schedules the payment",
+"tab": "payment"
+},
+{
+"col": "tc",
+"vi": "Lên kế hoạch chi",
+"en": "Schedule payment",
+"o_vi": "Thanh Toán › mở ĐNTT",
+"o_en": "Payments › open request",
+"anh": [
+"11-len-ke-hoach-chi"
+],
+"b_vi": [
+"Tiến trình 5 bước của ĐNTT",
+"Ngày chi, hình thức · Lên kế hoạch"
+],
+"b_en": [
+"5-step progress of the request",
+"Payment date, method · Schedule"
+],
+"kq_vi": "Vào danh sách chờ chi",
+"kq_en": "Added to the to-pay list",
+"tab": "payment"
+},
+{
+"col": "tc",
+"vi": "Lập phiếu chi",
+"en": "Payment voucher",
+"o_vi": "Sổ Thu Chi › Đề nghị chờ chi",
+"o_en": "Cash Book › Requests to pay",
+"anh": [
+"12b-lap-phieu-chi"
+],
+"b_vi": [
+"Chọn ĐNTT cần chi",
+"Tài khoản tiền",
+"Ghi phiếu"
+],
+"b_en": [
+"Pick the request to pay",
+"Cash account",
+"Save voucher"
+],
+"kq_vi": "ĐNTT \"Đã thanh toán\", sổ thu chi tự ghi",
+"kq_en": "Request \"Paid\", cash book updated",
+"tab": "finance-transactions"
+},
+{
+"col": "kho",
+"vi": "Nhận hàng, nhập kho",
+"en": "Receive goods into stock",
+"o_vi": "Giao Nhận Hàng Hoá › Kho nhận hàng",
+"o_en": "Goods Receipt › Warehouse receiving",
+"anh": [
+"13-kho-nhan-hang"
+],
+"b_vi": [
+"Danh sách mã trong đơn",
+"Số lượng thực nhận",
+"Xác nhận"
+],
+"b_en": [
+"Items in the order",
+"Quantity received",
+"Confirm"
+],
+"kq_vi": "Cộng tồn, sinh phiếu nhập",
+"kq_en": "Stock increased, receipt slip created",
+"tab": "goods-receipt"
+}
+]
+},
+{
+"id": "gcn",
+"nhom": "cu",
+"vi": "Gia công ngoài xưởng",
+"en": "Outsourced fabrication",
+"mota_vi": "Mục gia công ngoài từ BOM: thủ kho kiêm mua hàng xưởng tự làm từ đề nghị tới đặt hàng, không qua phòng Mua hàng; xưởng nhận hàng, không nhập kho.",
+"mota_en": "Outsourced items from the BOM: the workshop storekeeper-buyer handles request to order without the Purchasing department; the workshop receives the goods, not the warehouse.",
+"cols": [
+{
+"id": "kt",
+"vi": "Kỹ thuật",
+"en": "Engineering",
+"mau": "#4f46e5"
+},
+{
+"id": "tk",
+"vi": "Thủ kho kiêm mua hàng xưởng",
+"en": "Workshop storekeeper-buyer",
+"mau": "#16a34a"
+},
+{
+"id": "kh",
+"vi": "Kế hoạch",
+"en": "Planning",
+"mau": "#2563eb"
+},
+{
+"id": "bd",
+"vi": "Ban duyệt · CEO",
+"en": "Approvers · CEO",
+"mau": "#db2777"
+},
+{
+"id": "tc",
+"vi": "Tài chính · Kế toán",
+"en": "Finance · Accounting",
+"mau": "#d97706"
+},
+{
+"id": "xu",
+"vi": "Xưởng",
+"en": "Workshop",
+"mau": "#0d9488"
+}
+],
+"steps": [
+{
+"col": "kt",
+"vi": "Đánh dấu gia công ngoài trên BOM",
+"en": "Mark outsourced items on the BOM",
+"o_vi": "Quản Lý Kỹ Thuật › Bước 03 / 05",
+"o_en": "Engineering › Step 03 / 05",
+"anh": [
+"g01-bom-gcn"
+],
+"b_vi": [
+"Dòng gia công ngoài: nhập tay mã / tên / ĐVT",
+"Đính bản vẽ / tài liệu",
+"Thêm mục gia công ngoài",
+"Phát hành BOM"
+],
+"b_en": [
+"Outsourced line: type code / name / unit",
+"Attach drawings / documents",
+"Add outsourced item",
+"Release BOM"
+],
+"kq_vi": "Thủ kho xưởng nhận thông báo",
+"kq_en": "Workshop storekeeper is notified",
+"tab": "engineering"
+},
+{
+"col": "tk",
+"vi": "Nhận mục chờ lập đề nghị",
+"en": "Pending items",
+"o_vi": "Đề Nghị Vật Tư - Gia Công Ngoài",
+"o_en": "Material Requests - Outsourcing",
+"anh": [
+"g02-khung-cho"
+],
+"b_vi": [
+"Mục gia công ngoài từ BOM chưa đề nghị",
+"Lập đề nghị gia công ngoài",
+"Số việc đang chờ bạn"
+],
+"b_en": [
+"Outsourced BOM items not yet requested",
+"Create outsourcing request",
+"Tasks waiting for you"
+],
+"kq_vi": "Mở form với các mục chọn sẵn",
+"kq_en": "Form opens with items preselected",
+"tab": "outsourcing"
+},
+{
+"col": "tk",
+"vi": "Lập đề nghị gia công ngoài",
+"en": "Create outsourcing request",
+"o_vi": "Đề Nghị Vật Tư - Gia Công Ngoài › form",
+"o_en": "Material Requests - Outsourcing › form",
+"anh": [
+"g03-lap-de-nghi"
+],
+"b_vi": [
+"Mục chọn sẵn, bản vẽ đi kèm",
+"Ngày cần giao",
+"Lập phiếu · gửi Kế hoạch kiểm"
+],
+"b_en": [
+"Preselected items with drawings",
+"Required date",
+"Create · send to Planning"
+],
+"kq_vi": "Phiếu chờ Kế hoạch kiểm",
+"kq_en": "Waiting for Planning check",
+"tab": "outsourcing"
+},
+{
+"col": "kh",
+"vi": "Kiểm số lượng, tiến độ",
+"en": "Check quantity and schedule",
+"o_vi": "Đề Nghị Vật Tư - Gia Công Ngoài › mở phiếu",
+"o_en": "Material Requests - Outsourcing › open request",
+"anh": [
+"g04-ke-hoach-kiem"
+],
+"b_vi": [
+"Trạng thái: Chờ Kế hoạch kiểm",
+"Danh sách mục",
+"Kế hoạch kiểm · đạt",
+"Trả lại (ghi lý do)"
+],
+"b_en": [
+"Status: waiting for Planning",
+"Item list",
+"Planning check · pass",
+"Return (with reason)"
+],
+"kq_vi": "Đạt: Mua hàng lập ĐNMH",
+"kq_en": "Pass: Purchasing creates the purchase request",
+"tab": "outsourcing"
+},
+{
+"col": "tk",
+"vi": "Lập ĐNMH xưởng",
+"en": "Workshop purchase request",
+"o_vi": "Đề Nghị Vật Tư - Gia Công Ngoài › Lập ĐNMH",
+"o_en": "Material Requests - Outsourcing › Create purchase request",
+"anh": [
+"g05-lap-dnmh-xuong"
+],
+"b_vi": [
+"NCC và đơn giá từng dòng",
+"VAT theo NCC",
+"Chi phí khác",
+"File báo giá",
+"Trình CEO duyệt"
+],
+"b_en": [
+"Supplier and unit price per line",
+"VAT per supplier",
+"Other costs",
+"Quotation file",
+"Submit to CEO"
+],
+"kq_vi": "Chờ CEO duyệt",
+"kq_en": "Waiting for the CEO",
+"tab": "outsourcing"
+},
+{
+"col": "bd",
+"vi": "CEO duyệt ĐNMH xưởng",
+"en": "CEO approves workshop purchase",
+"o_vi": "Đề Nghị Vật Tư - Gia Công Ngoài › mở phiếu",
+"o_en": "Material Requests - Outsourcing › open request",
+"anh": [
+"g06-ceo-duyet-dnmh"
+],
+"b_vi": [
+"1|Số ĐNMH, tổng tiền gồm VAT, người lập",
+"3|Trả lại ĐNMH (Mua hàng sửa giá / NCC)",
+"4|CEO duyệt ĐNMH"
+],
+"b_en": [
+"1|Request number, total incl. VAT, creator",
+"3|Return (Purchasing fixes price / supplier)",
+"4|CEO approve"
+],
+"kq_vi": "Mua hàng phát hành đơn",
+"kq_en": "Purchasing issues orders",
+"tab": "outsourcing"
+},
+{
+"col": "tk",
+"vi": "Phát hành đơn đặt hàng",
+"en": "Issue purchase orders",
+"o_vi": "Đề Nghị Vật Tư - Gia Công Ngoài › Phát hành đơn",
+"o_en": "Material Requests - Outsourcing › Issue orders",
+"anh": [
+"g07-phat-hanh-don"
+],
+"b_vi": [
+"Ngày giao dự kiến",
+"Phát hành"
+],
+"b_en": [
+"Expected delivery date",
+"Issue"
+],
+"kq_vi": "Một đơn cho mỗi NCC",
+"kq_en": "One order per supplier",
+"tab": "outsourcing"
+},
+{
+"col": "tk",
+"vi": "Gửi NCC, ghi NCC xác nhận",
+"en": "Send to supplier, record confirmation",
+"o_vi": "Đề Nghị Vật Tư - Gia Công Ngoài › tab Đơn đặt hàng",
+"o_en": "Material Requests - Outsourcing › Orders tab",
+"anh": [
+"g08-gui-ncc"
+],
+"b_vi": [
+"Đơn của từng NCC",
+"Gửi NCC, sau đó bấm NCC đã xác nhận"
+],
+"b_en": [
+"Order per supplier",
+"Send, then click Confirmed by supplier"
+],
+"kq_vi": "Đơn chờ làm hợp đồng (dưới 20 triệu không cần)",
+"kq_en": "Waiting for contract (not needed under 20 million)",
+"tab": "outsourcing"
+},
+{
+"col": "tk",
+"vi": "Lập hợp đồng NCC gia công",
+"en": "Fabrication contract",
+"o_vi": "Đề Nghị Vật Tư - Gia Công Ngoài › tab Hợp đồng NCC",
+"o_en": "Material Requests - Outsourcing › Supplier contracts tab",
+"anh": [
+"g09-hop-dong"
+],
+"b_vi": [
+"Nhà cung cấp gia công",
+"Phạm vi: theo một dự án",
+"Giá trị trước thuế (số HĐ bấm Tự đặt)",
+"Mẫu đợt thanh toán 30 · 70"
+],
+"b_en": [
+"Fabrication supplier",
+"Scope: one project",
+"Value before tax (contract number: Auto)",
+"Payment template 30 · 70"
+],
+"kq_vi": "Hợp đồng đang hiệu lực",
+"kq_en": "Contract in force",
+"tab": "outsourcing"
+},
+{
+"col": "tk",
+"vi": "Lập đề nghị thanh toán",
+"en": "Payment request",
+"o_vi": "Thanh Toán › Lập ĐNTT",
+"o_en": "Payments › New payment request",
+"anh": [
+"g10-lap-dntt"
+],
+"b_vi": [
+"Đơn gia công (PO)",
+"Loại thanh toán",
+"Số tiền đề nghị",
+"Lập phiếu"
+],
+"b_en": [
+"Fabrication order (PO)",
+"Payment type",
+"Requested amount",
+"Create"
+],
+"kq_vi": "ĐNTT chờ kiểm soát ngân sách",
+"kq_en": "Waiting for budget control",
+"tab": "payment"
+},
+{
+"col": "tc",
+"vi": "Kiểm soát ngân sách",
+"en": "Budget control",
+"o_vi": "Thanh Toán › mở ĐNTT",
+"o_en": "Payments › open request",
+"anh": [
+"g11-duyet-ngan-sach"
+],
+"b_vi": [
+"Tiến trình 5 bước của ĐNTT",
+"Duyệt ngân sách"
+],
+"b_en": [
+"5-step progress of the request",
+"Approve budget"
+],
+"kq_vi": "Chuyển CEO duyệt",
+"kq_en": "Goes to the CEO",
+"tab": "payment"
+},
+{
+"col": "bd",
+"vi": "CEO duyệt chi",
+"en": "CEO approves payment",
+"o_vi": "Thanh Toán › mở ĐNTT",
+"o_en": "Payments › open request",
+"anh": [
+"g12-ceo-duyet-dntt"
+],
+"b_vi": [
+"Tiến trình 5 bước của ĐNTT",
+"CEO duyệt"
+],
+"b_en": [
+"5-step progress of the request",
+"CEO approve"
+],
+"kq_vi": "Kế toán lên kế hoạch chi",
+"kq_en": "Accounting schedules the payment",
+"tab": "payment"
+},
+{
+"col": "tc",
+"vi": "Lên kế hoạch chi, lập phiếu chi",
+"en": "Schedule and pay",
+"o_vi": "Thanh Toán · Sổ Thu Chi",
+"o_en": "Payments · Cash Book",
+"anh": [
+"g13a-len-ke-hoach-chi",
+"g13b-lap-phieu-chi"
+],
+"b_vi": [
+"Tiến trình 5 bước của ĐNTT",
+"Ngày chi, hình thức · Lên kế hoạch"
+],
+"b_en": [
+"5-step progress of the request",
+"Payment date, method · Schedule"
+],
+"kq_vi": "ĐNTT \"Đã thanh toán\", sổ thu chi tự ghi",
+"kq_en": "Request \"Paid\", cash book updated",
+"tab": "payment"
+},
+{
+"col": "xu",
+"vi": "Xưởng nhận hàng gia công",
+"en": "Workshop receives fabricated goods",
+"o_vi": "Đề Nghị Vật Tư - Gia Công Ngoài › tab Đơn đặt hàng › Xưởng nhận hàng",
+"o_en": "Material Requests - Outsourcing › Orders tab › Workshop receiving",
+"anh": [
+"g14-xuong-nhan-hang"
+],
+"b_vi": [
+"Mục trong đơn",
+"Số lượng nhận lần này",
+"Xác nhận nhận hàng"
+],
+"b_en": [
+"Items in the order",
+"Quantity received now",
+"Confirm receipt"
+],
+"kq_vi": "Đơn \"Xưởng đã nhận hàng\" · không nhập kho",
+"kq_en": "Order \"Received by workshop\" · not added to stock",
+"tab": "outsourcing"
+}
+]
+},
+{
+"id": "sx",
+"nhom": "sx",
+"vi": "Sản xuất → QC → Đóng gói → Lên hàng",
+"en": "Production → QC → Packing → Loading",
+"mota_vi": "Kế hoạch giao việc cho tổ; tổ sản xuất giao nhận chuyển bước; QC kiểm từng công đoạn; tổ đóng gói đóng kiện, in tem; kho vận xếp hàng lên xe.",
+"mota_en": "Planning assigns work to teams; production teams hand over between stages; QC inspects each stage; packing packs and labels; logistics loads the truck.",
+"cols": [
+{
+"id": "kh",
+"vi": "Kế hoạch",
+"en": "Planning",
+"mau": "#2563eb"
+},
+{
+"id": "to",
+"vi": "Tổ sản xuất",
+"en": "Production team",
+"mau": "#4f46e5"
+},
+{
+"id": "qc",
+"vi": "QC",
+"en": "QC",
+"mau": "#db2777"
+},
+{
+"id": "dg",
+"vi": "Đóng gói",
+"en": "Packing",
+"mau": "#d97706"
+},
+{
+"id": "gh",
+"vi": "Kho vận · giao hàng",
+"en": "Logistics",
+"mau": "#0d9488"
+}
+],
+"steps": [
+{
+"col": "kh",
+"vi": "Giao việc cho tổ",
+"en": "Assign work to teams",
+"o_vi": "Quản lý sản xuất › Kế Hoạch › Tạo Công Việc",
+"o_en": "Production › Planning › New task",
+"anh": [
+"e01-giao-viec-to"
+],
+"b_vi": [
+"Tên công việc",
+"Tổ phụ trách: Sơn, Lắp ráp, Đóng gói",
+"Mức độ ưu tiên",
+"Tạo mới"
+],
+"b_en": [
+"Task name",
+"Team: Painting, Assembly, Packing",
+"Priority",
+"Create"
+],
+"kq_vi": "Việc hiện trên bảng của tổ",
+"kq_en": "Task appears on the team board",
+"tab": "planning"
+},
+{
+"col": "kh",
+"vi": "Theo dõi tiến độ các tổ",
+"en": "Track team progress",
+"o_vi": "Kế Hoạch",
+"o_en": "Planning",
+"anh": [
+"e01b-tien-do-to"
+],
+"b_vi": [
+"Lọc theo tổ, việc còn tồn đọng",
+"Lịch biểu & hạn chót"
+],
+"b_en": [
+"Filter by team, overdue work",
+"Calendar & deadlines"
+],
+"kq_vi": "Bảng tình trạng các bộ phận theo dự án ở đầu trang",
+"kq_en": "Department status per project at the top",
+"tab": "planning"
+},
+{
+"col": "to",
+"vi": "Giao nhận chuyển bước",
+"en": "Hand over between stages",
+"o_vi": "Quản lý sản xuất › Giao Nhận Chuyển Bước",
+"o_en": "Production › Stage Handover",
+"anh": [
+"e02-giao-nhan-chuyen-buoc",
+"e02b-phieu-giao"
+],
+"b_vi": [
+"Tạo phiếu giao",
+"Tạo phiếu nhận",
+"Lịch sử phiếu giao nhận"
+],
+"b_en": [
+"New handover slip",
+"New receiving slip",
+"Handover history"
+],
+"kq_vi": "Cấu kiện thêm thủ công hoặc quét QR",
+"kq_en": "Components added manually or by QR scan",
+"tab": "delivery"
+},
+{
+"col": "qc",
+"vi": "Tạo phiếu kiểm theo công đoạn",
+"en": "Create inspection by stage",
+"o_vi": "Quản lý sản xuất › Kiểm Hàng",
+"o_en": "Production › Inspection",
+"anh": [
+"e03-kiem-hang"
+],
+"b_vi": [
+"Công đoạn: hàng trắng, hàng sơn, hoàn thiện, đóng gói",
+"Tạo phiếu kiểm",
+"Phiếu đang chờ kiểm",
+"Cấu kiện báo lỗi QC"
+],
+"b_en": [
+"Stage: raw, painted, finished, packing",
+"New inspection",
+"Inspections in progress",
+"Components with QC defects"
+],
+"kq_vi": "Phiếu kiểm theo dự án và công đoạn",
+"kq_en": "Inspection per project and stage",
+"tab": "qc"
+},
+{
+"col": "qc",
+"vi": "Kiểm từng cấu kiện",
+"en": "Inspect each component",
+"o_vi": "Kiểm Hàng › mở phiếu",
+"o_en": "Inspection › open slip",
+"anh": [
+"e04-phieu-kiem"
+],
+"b_vi": [
+"Thêm thủ công",
+"Quét QR cấu kiện",
+"Tiến độ kiểm tra phiếu",
+"Danh sách cấu kiện: Đạt / Lỗi"
+],
+"b_en": [
+"Add manually",
+"Scan component QR",
+"Inspection progress",
+"Component list: Pass / Defect"
+],
+"kq_vi": "Đạt đủ 4 khâu thì vào hồ sơ chất lượng",
+"kq_en": "All 4 stages passed go into the quality dossier",
+"tab": "qc"
+},
+{
+"col": "dg",
+"vi": "Tạo packing list",
+"en": "Create packing list",
+"o_vi": "Quản lý sản xuất › Đóng Gói › Tạo mới",
+"o_en": "Production › Packing › New",
+"anh": [
+"e05-tao-packing-list"
+],
+"b_vi": [
+"Chọn dự án",
+"Xác nhận khởi tạo"
+],
+"b_en": [
+"Pick the project",
+"Confirm"
+],
+"kq_vi": "Danh sách kiện theo dự án",
+"kq_en": "Package list for the project",
+"tab": "packing"
+},
+{
+"col": "dg",
+"vi": "Đóng kiện, in tem",
+"en": "Pack and label",
+"o_vi": "Đóng Gói › mở packing list",
+"o_en": "Packing › open list",
+"anh": [
+"e06-dong-kien"
+],
+"b_vi": [
+"Quét mã kiện",
+"Lọc loại kiện: module, CTHT, phụ kiện",
+"In tem thùng",
+"Hoàn tất toàn bộ list"
+],
+"b_en": [
+"Scan package code",
+"Package type: module, accessories",
+"Print box labels",
+"Complete the list"
+],
+"kq_vi": "Kiện sẵn sàng lên hàng",
+"kq_en": "Packages ready for loading",
+"tab": "packing"
+},
+{
+"col": "gh",
+"vi": "Lên hàng (PKL)",
+"en": "Loading (PKL)",
+"o_vi": "Quản lý sản xuất › Lên Hàng › Tạo PKL mới",
+"o_en": "Production › Loading › New PKL",
+"anh": [
+"e07-len-hang-pkl"
+],
+"b_vi": [
+"Chọn dự án",
+"Xe vận chuyển",
+"Ghi chú đợt giao",
+"Xác nhận"
+],
+"b_en": [
+"Pick projects",
+"Truck",
+"Delivery batch note",
+"Confirm"
+],
+"kq_vi": "Quét kiện lên xe; công trường nhận theo phiếu giao nhận",
+"kq_en": "Scan packages onto the truck; the site receives with a receipt slip",
+"tab": "loading"
+}
+]
+},
+{
+"id": "xk",
+"nhom": "kv",
+"vi": "Yêu cầu xuất kho cho sản xuất",
+"en": "Stock issue for production",
+"mota_vi": "Tổ trưởng / Kế hoạch lập phiếu yêu cầu xuất; Giám đốc nhà máy duyệt; thủ kho lập phiếu xuất và trừ tồn.",
+"mota_en": "Team leader / Planning creates the issue request; the Factory Director approves; the storekeeper issues and deducts stock.",
+"cols": [
+{
+"id": "tt",
+"vi": "Tổ trưởng · Kế hoạch",
+"en": "Team leader · Planning",
+"mau": "#2563eb"
+},
+{
+"id": "gd",
+"vi": "Giám đốc nhà máy",
+"en": "Factory director",
+"mau": "#db2777"
+},
+{
+"id": "kho",
+"vi": "Thủ kho",
+"en": "Storekeeper",
+"mau": "#0d9488"
+}
+],
+"steps": [
+{
+"col": "tt",
+"vi": "Tạo phiếu yêu cầu xuất",
+"en": "Create issue request",
+"o_vi": "Quản lý chuỗi cung ứng › Kho Hàng › Yêu cầu xuất",
+"o_en": "Supply chain › Warehouse › Issue requests",
+"anh": [
+"g01-tao-yeu-cau-xuat"
+],
+"b_vi": [
+"Chọn dự án cần lấy vật tư",
+"Gõ tên / mã vật tư, Enter để thêm",
+"Thêm nhanh vật tư theo BOM dự án",
+"Ghi chú phiếu",
+"Gửi yêu cầu xuất"
+],
+"b_en": [
+"Pick the project",
+"Type material name / code, Enter to add",
+"Quick add from the project BOM",
+"Note",
+"Send request"
+],
+"kq_vi": "Phiếu chờ Giám đốc nhà máy duyệt",
+"kq_en": "Waiting for the Factory Director",
+"tab": "inventory"
+},
+{
+"col": "gd",
+"vi": "Duyệt phiếu yêu cầu xuất",
+"en": "Approve issue request",
+"o_vi": "Kho Hàng › Yêu cầu xuất",
+"o_en": "Warehouse › Issue requests",
+"anh": [
+"g02-gd-nha-may-duyet"
+],
+"b_vi": [
+"Chờ Giám đốc nhà máy duyệt",
+"Cảnh báo vượt BOM",
+"GĐ nhà máy duyệt",
+"Từ chối"
+],
+"b_en": [
+"Waiting for the Factory Director",
+"Over-BOM warning",
+"Director approves",
+"Reject"
+],
+"kq_vi": "Chuyển thủ kho lập phiếu xuất",
+"kq_en": "Goes to the storekeeper",
+"tab": "inventory"
+},
+{
+"col": "kho",
+"vi": "Lập phiếu xuất kho",
+"en": "Issue stock",
+"o_vi": "Kho Hàng › Xuất kho",
+"o_en": "Warehouse › Stock issue",
+"anh": [
+"g03-thu-kho-lap-phieu-xuat"
+],
+"b_vi": [
+"Tab Xuất kho",
+"Lập phiếu xuất kho",
+"Phiếu còn chờ GĐ duyệt"
+],
+"b_en": [
+"Stock issue tab",
+"Create issue slip",
+"Requests still waiting for approval"
+],
+"kq_vi": "Trừ tồn, ghi sổ cái giao dịch",
+"kq_en": "Stock deducted, ledger updated",
+"tab": "inventory"
+}
+]
+},
+{
+"id": "cn",
+"nhom": "ns",
+"vi": "Phiếu cá nhân: tạm ứng · công tác · nghỉ phép",
+"en": "Personal requests: advances · trips · leave",
+"mota_vi": "Nhân viên lập phiếu ở Công việc của tôi; CEO duyệt; kế toán chi / hạch toán, giải chi, hoàn ứng; HCNS ghi nhận nghỉ phép, công tác vào bảng công.",
+"mota_en": "Staff create requests in My Tasks; the CEO approves; Accounting pays, settles and refunds advances; HR records leave and trips on the timesheet.",
+"cols": [
+{
+"id": "nv",
+"vi": "Nhân viên",
+"en": "Employee",
+"mau": "#2563eb"
+},
+{
+"id": "ceo",
+"vi": "CEO",
+"en": "CEO",
+"mau": "#db2777"
+},
+{
+"id": "kt",
+"vi": "Kế toán",
+"en": "Accounting",
+"mau": "#d97706"
+},
+{
+"id": "hc",
+"vi": "HCNS",
+"en": "HR & Admin",
+"mau": "#0d9488"
+}
+],
+"steps": [
+{
+"col": "nv",
+"vi": "Chọn loại phiếu",
+"en": "Pick a request type",
+"o_vi": "Công Việc Của Tôi › Quản lý cá nhân",
+"o_en": "My Tasks › Personal",
+"anh": [
+"h01-phieu-ca-nhan"
+],
+"b_vi": [
+"Xin nghỉ phép",
+"Đề nghị vật tư, thiết bị",
+"Đề nghị công tác",
+"Đề nghị tạm ứng",
+"Đề nghị thanh toán",
+"Giải chi",
+"Hoàn ứng"
+],
+"b_en": [
+"Leave request",
+"Equipment request",
+"Business trip",
+"Advance request",
+"Reimbursement",
+"Settle advance",
+"Refund advance"
+],
+"kq_vi": "Tài khoản phải gắn hồ sơ nhân viên",
+"kq_en": "The account must be linked to an employee record",
+"tab": "my-tasks"
+},
+{
+"col": "nv",
+"vi": "Đề nghị tạm ứng",
+"en": "Advance request",
+"o_vi": "Quản lý cá nhân › Đề nghị tạm ứng",
+"o_en": "Personal › Advance request",
+"anh": [
+"h02-de-nghi-tam-ung"
+],
+"b_vi": [
+"Lý do tạm ứng",
+"Số tiền",
+"Dự án (nếu có)",
+"Ngày cần tiền, hạn giải chi",
+"Tài liệu kèm theo",
+"Gửi duyệt"
+],
+"b_en": [
+"Reason",
+"Amount",
+"Project (if any)",
+"Date needed, settlement deadline",
+"Attachments",
+"Submit"
+],
+"kq_vi": "Chờ CEO duyệt",
+"kq_en": "Waiting for the CEO",
+"tab": "my-tasks"
+},
+{
+"col": "nv",
+"vi": "Đề nghị công tác",
+"en": "Business trip request",
+"o_vi": "Quản lý HCNS › Đề Nghị Công Tác › Tạo phiếu",
+"o_en": "HR › Business Trips › New",
+"anh": [
+"h09-phieu-cong-tac"
+],
+"b_vi": [
+"Nơi công tác",
+"Ngày đi, ngày về",
+"Dự toán chi phí (tính theo định mức)",
+"Gửi duyệt"
+],
+"b_en": [
+"Destination",
+"Departure, return",
+"Cost estimate (by allowance rates)",
+"Submit"
+],
+"kq_vi": "Ngày công tác tự lên bảng công",
+"kq_en": "Trip days go to the timesheet",
+"tab": "hr-business-trip"
+},
+{
+"col": "ceo",
+"vi": "CEO duyệt phiếu",
+"en": "CEO approves",
+"o_vi": "Công Việc Của Tôi › Việc cần xử lý",
+"o_en": "My Tasks › To do",
+"anh": [
+"h03-ceo-duyet-viec"
+],
+"b_vi": [
+"Việc cần xử lý",
+"Xử lý — mở phiếu để duyệt / từ chối"
+],
+"b_en": [
+"To do",
+"Handle — open to approve / reject"
+],
+"kq_vi": "Phiếu chuyển kế toán / HCNS",
+"kq_en": "Goes to Accounting / HR",
+"tab": "my-tasks"
+},
+{
+"col": "kt",
+"vi": "Chi, giải chi, hoàn ứng",
+"en": "Pay, settle, refund",
+"o_vi": "Quản lý tài chính › Tạm Ứng · Thanh Toán · Giải Chi · Hoàn Ứng",
+"o_en": "Finance › Advances · Payments · Settlements",
+"anh": [
+"h04-ke-toan-chi"
+],
+"b_vi": [
+"Giải chi chờ kế toán kiểm tra",
+"Chờ CEO duyệt",
+"Chờ kế toán chi / hạch toán",
+"Tổng hợp tạm ứng theo nhân viên"
+],
+"b_en": [
+"Settlements waiting for accounting check",
+"Waiting for the CEO",
+"Waiting to be paid / posted",
+"Advances summary per employee"
+],
+"kq_vi": "Sổ thu chi tự ghi",
+"kq_en": "Cash book updated automatically",
+"tab": "personal-requests"
+},
+{
+"col": "kt",
+"vi": "Theo dõi hạn giải chi",
+"en": "Track settlement deadline",
+"o_vi": "Tạm Ứng › mở phiếu",
+"o_en": "Advances › open request",
+"anh": [
+"h05-phieu-tam-ung"
+],
+"b_vi": [
+"Số phiếu",
+"Đã chi · chờ giải chi",
+"Hạn giải chi"
+],
+"b_en": [
+"Request number",
+"Paid · waiting for settlement",
+"Settlement deadline"
+],
+"kq_vi": "Quá hạn được nhắc",
+"kq_en": "Overdue items are flagged",
+"tab": "personal-requests"
+},
+{
+"col": "hc",
+"vi": "Đơn nghỉ phép",
+"en": "Leave requests",
+"o_vi": "Quản lý HCNS › Chấm Công & Nghỉ Phép › Đơn nghỉ phép",
+"o_en": "HR › Attendance & Leave › Leave requests",
+"anh": [
+"h07-don-nghi-phep"
+],
+"b_vi": [
+"Tab đơn nghỉ phép",
+"Đơn chờ duyệt",
+"4|Cho tôi duyệt phiếu cá nhân (nếu được CEO uỷ quyền)"
+],
+"b_en": [
+"Leave tab",
+"Pending requests",
+"4|Let me approve personal requests (if delegated by the CEO)"
+],
+"kq_vi": "Duyệt xong tự lên bảng công",
+"kq_en": "Approved leave goes to the timesheet",
+"tab": "hr-attendance"
+},
+{
+"col": "hc",
+"vi": "Theo dõi công tác",
+"en": "Track business trips",
+"o_vi": "Quản lý HCNS › Đề Nghị Công Tác",
+"o_en": "HR › Business Trips",
+"anh": [
+"h08-de-nghi-cong-tac"
+],
+"b_vi": [
+"Tạo phiếu công tác",
+"3|Phiếu và trạng thái: chờ duyệt, tạm ứng, quyết toán"
+],
+"b_en": [
+"New trip",
+"3|Trips and status: pending, advance, settlement"
+],
+"kq_vi": "Kế toán chi tạm ứng, quyết toán vào sổ",
+"kq_en": "Accounting pays advances, settles in the books",
+"tab": "hr-business-trip"
+}
+]
+},
+{
+"id": "luong",
+"nhom": "ns",
+"vi": "Chấm công → Bảng lương",
+"en": "Attendance → Payroll",
+"mota_vi": "HCNS nhập dữ liệu máy chấm công, hệ thống tự tính công, phép, tăng ca; lập bảng lương từ hồ sơ và bảng công; CEO duyệt là chốt số liệu.",
+"mota_en": "HR imports the time-clock data, the system computes workdays, leave and overtime; payroll is built from records and the timesheet; CEO approval locks the numbers.",
+"cols": [
+{
+"id": "hc",
+"vi": "HCNS",
+"en": "HR & Admin",
+"mau": "#0d9488"
+},
+{
+"id": "ceo",
+"vi": "CEO",
+"en": "CEO",
+"mau": "#db2777"
+}
+],
+"steps": [
+{
+"col": "hc",
+"vi": "Chấm công",
+"en": "Attendance",
+"o_vi": "Quản lý HCNS › Chấm Công & Nghỉ Phép",
+"o_en": "HR › Attendance & Leave",
+"anh": [
+"i01-cham-cong"
+],
+"b_vi": [
+"Nhập file máy chấm công",
+"File mẫu",
+"Bảng công tháng",
+"Tổng công, phép, trễ, tăng ca"
+],
+"b_en": [
+"Import time-clock file",
+"Template",
+"Monthly timesheet",
+"Workdays, leave, late, overtime"
+],
+"kq_vi": "Đơn nghỉ phép, công tác đã duyệt tự lên bảng",
+"kq_en": "Approved leave and trips filled in",
+"tab": "hr-attendance"
+},
+{
+"col": "hc",
+"vi": "Lập bảng lương",
+"en": "Build payroll",
+"o_vi": "Quản lý HCNS › Bảng Lương",
+"o_en": "HR › Payroll",
+"anh": [
+"i02-bang-luong"
+],
+"b_vi": [
+"Thông số lương, thuế, bảo hiểm",
+"Thực lĩnh, chi phí doanh nghiệp",
+"Gửi duyệt",
+"In phiếu lương"
+],
+"b_en": [
+"Salary, tax, insurance settings",
+"Net pay, company cost",
+"Submit",
+"Print payslips"
+],
+"kq_vi": "Bảng lương chờ duyệt",
+"kq_en": "Payroll waiting for approval",
+"tab": "hr-payroll"
+},
+{
+"col": "ceo",
+"vi": "Duyệt & chốt bảng lương",
+"en": "Approve & lock payroll",
+"o_vi": "Bảng Lương",
+"o_en": "Payroll",
+"anh": [
+"i03-duyet-bang-luong"
+],
+"b_vi": [
+"Duyệt & chốt (hoặc Trả lại)",
+"Trạng thái bảng lương"
+],
+"b_en": [
+"Approve & lock (or Return)",
+"Payroll status"
+],
+"kq_vi": "Số liệu được khoá",
+"kq_en": "Numbers are locked",
+"tab": "hr-payroll"
+}
+]
+},
+{
+"id": "ht",
+"nhom": "ht",
+"vi": "Nhân sự, tài khoản & phân quyền",
+"en": "Staff, accounts & permissions",
+"mota_vi": "HCNS quản lý hồ sơ nhân viên và cơ cấu tổ chức; quản trị tạo tài khoản, gán vai trò và phân quyền từng bước phê duyệt.",
+"mota_en": "HR manages employee records and the org structure; the administrator creates accounts, assigns roles and sets permissions for each approval step.",
+"cols": [
+{
+"id": "hc",
+"vi": "HCNS",
+"en": "HR & Admin",
+"mau": "#0d9488"
+},
+{
+"id": "qt",
+"vi": "Quản trị hệ thống",
+"en": "System admin",
+"mau": "#475569"
+}
+],
+"steps": [
+{
+"col": "hc",
+"vi": "Hồ sơ nhân viên",
+"en": "Employee records",
+"o_vi": "Quản lý HCNS › Hồ Sơ Nhân Viên",
+"o_en": "HR › Employee Records",
+"anh": [
+"j01-ho-so-nhan-vien"
+],
+"b_vi": [
+"Thêm nhân viên",
+"Nhập từ Excel (mẫu có sẵn)",
+"Tạo tài khoản app cho hồ sơ"
+],
+"b_en": [
+"Add employee",
+"Import from Excel (template)",
+"Create app account for the record"
+],
+"kq_vi": "Hồ sơ là gốc cho chấm công, lương, phiếu cá nhân",
+"kq_en": "Records drive attendance, payroll, personal requests",
+"tab": "hr-employees"
+},
+{
+"col": "hc",
+"vi": "Cơ cấu tổ chức",
+"en": "Org structure",
+"o_vi": "Quản lý HCNS › Danh Mục Tổ Chức",
+"o_en": "HR › Organisation",
+"anh": [
+"j02-co-cau-to-chuc"
+],
+"b_vi": [
+"Thêm bộ phận",
+"Thêm chức vụ — mỗi chức vụ gắn một vị trí hệ thống"
+],
+"b_en": [
+"Add department",
+"Add position — each maps to a system role"
+],
+"kq_vi": "Vị trí quyết định quyền truy cập và bước duyệt",
+"kq_en": "Roles decide access and approval steps",
+"tab": "hr-catalog"
+},
+{
+"col": "qt",
+"vi": "Người dùng & vai trò",
+"en": "Users & roles",
+"o_vi": "Quản trị hệ thống › Nhân Sự",
+"o_en": "System › Staff",
+"anh": [
+"j03-nguoi-dung-vai-tro"
+],
+"b_vi": [
+"Thêm người dùng (gửi lời mời)",
+"Danh sách nhân sự, gán vai trò",
+"Phân quyền phê duyệt",
+"Cơ cấu & phân quyền màn hình"
+],
+"b_en": [
+"Add user (send invitation)",
+"Staff list, assign roles",
+"Approval permissions",
+"Structure & screen permissions"
+],
+"kq_vi": "Người dùng thấy đúng menu theo vai trò",
+"kq_en": "Users see the menu for their role",
+"tab": "users"
+},
+{
+"col": "qt",
+"vi": "Phân quyền phê duyệt",
+"en": "Approval permissions",
+"o_vi": "Nhân Sự › Phân quyền phê duyệt",
+"o_en": "Staff › Approval permissions",
+"anh": [
+"j04-phan-quyen-phe-duyet"
+],
+"b_vi": [
+"Tab phân quyền phê duyệt",
+"Mỗi bước: chọn vai trò được duyệt hoặc thêm người cụ thể, rồi Lưu"
+],
+"b_en": [
+"Approval permissions tab",
+"Each step: pick roles or add specific people, then Save"
+],
+"kq_vi": "Thông báo gửi đúng người được giao bước",
+"kq_en": "Notifications reach the assigned people",
+"tab": "users"
+}
+]
+}
+],
+"kich": {
+"01-phat-hanh-bom": [
+1200,
+749
+],
+"02-lap-dnvt": [
+1200,
+749
+],
+"03-duyet-dnvt": [
+1141,
+713
+],
+"04-bao-gia-ncc": [
+1200,
+750
+],
+"05-duyet-dnmh": [
+1200,
+749
+],
+"06-gui-ncc": [
+1200,
+749
+],
+"07-hop-dong": [
+1024,
+640
+],
+"08-lap-dntt": [
+1200,
+749
+],
+"09-duyet-ngan-sach": [
+1025,
+640
+],
+"10-ceo-duyet-dntt": [
+1025,
+640
+],
+"11-len-ke-hoach-chi": [
+1130,
+706
+],
+"12b-lap-phieu-chi": [
+1092,
+683
+],
+"13-kho-nhan-hang": [
+886,
+553
+],
+"c01-phan-ra-wbs": [
+1200,
+749
+],
+"c02-chon-dong-lap-de-nghi": [
+1200,
+749
+],
+"c03-form-de-nghi": [
+1013,
+633
+],
+"c04-bao-gia-trinh-duyet": [
+1200,
+749
+],
+"c05-truong-bp-duyet": [
+1200,
+749
+],
+"c06-ceo-duyet": [
+880,
+550
+],
+"c07-thuc-hien-hop-dong": [
+1200,
+749
+],
+"c08-nghiem-thu-quyet-toan": [
+1200,
+749
+],
+"d01-tao-du-an": [
+1200,
+749
+],
+"d02-lap-boq-wbs": [
+1002,
+626
+],
+"d03-chot-wbs": [
+880,
+550
+],
+"d04-thong-bao-lap-lenh": [
+1200,
+750
+],
+"d05-tao-lenh-sx": [
+880,
+550
+],
+"d06-ky-thuat-ban-ve": [
+909,
+568
+],
+"d07-ho-so-sx-chinh-thuc": [
+943,
+589
+],
+"d08-duyet-lenh-sx": [
+880,
+550
+],
+"e01-giao-viec-to": [
+880,
+550
+],
+"e01b-tien-do-to": [
+927,
+579
+],
+"e02-giao-nhan-chuyen-buoc": [
+1200,
+749
+],
+"e02b-phieu-giao": [
+1200,
+749
+],
+"e03-kiem-hang": [
+1200,
+749
+],
+"e04-phieu-kiem": [
+1200,
+749
+],
+"e05-tao-packing-list": [
+880,
+550
+],
+"e06-dong-kien": [
+1200,
+749
+],
+"e07-len-hang-pkl": [
+1104,
+690
+],
+"f01-nhan-su-thi-cong": [
+880,
+550
+],
+"f02-ghi-nhat-ky": [
+1200,
+749
+],
+"f03-cap-nhat-khoi-luong": [
+1200,
+749
+],
+"f04-giao-nhan-cong-truong": [
+1200,
+749
+],
+"f05-duyet-ngoai-wbs": [
+887,
+554
+],
+"f06-ho-so-chat-luong": [
+1200,
+749
+],
+"f07-nghiem-thu-cong-truong": [
+880,
+550
+],
+"f08-ncr": [
+1200,
+749
+],
+"g01-bom-gcn": [
+1200,
+750
+],
+"g01-tao-yeu-cau-xuat": [
+1200,
+749
+],
+"g02-gd-nha-may-duyet": [
+880,
+550
+],
+"g02-khung-cho": [
+1200,
+749
+],
+"g03-lap-de-nghi": [
+1200,
+749
+],
+"g03-thu-kho-lap-phieu-xuat": [
+886,
+554
+],
+"g04-ke-hoach-kiem": [
+1197,
+748
+],
+"g05-lap-dnmh-xuong": [
+1200,
+749
+],
+"g06-ceo-duyet-dnmh": [
+820,
+512
+],
+"g07-phat-hanh-don": [
+820,
+512
+],
+"g08-gui-ncc": [
+1200,
+749
+],
+"g09-hop-dong": [
+1024,
+640
+],
+"g10-lap-dntt": [
+1200,
+749
+],
+"g11-duyet-ngan-sach": [
+1025,
+640
+],
+"g12-ceo-duyet-dntt": [
+1025,
+640
+],
+"g13a-len-ke-hoach-chi": [
+1130,
+706
+],
+"g13b-lap-phieu-chi": [
+1092,
+683
+],
+"g14-xuong-nhan-hang": [
+885,
+553
+],
+"h01-phieu-ca-nhan": [
+1200,
+750
+],
+"h02-de-nghi-tam-ung": [
+885,
+553
+],
+"h03-ceo-duyet-viec": [
+1200,
+749
+],
+"h04-ke-toan-chi": [
+880,
+550
+],
+"h05-phieu-tam-ung": [
+1015,
+634
+],
+"h07-don-nghi-phep": [
+1200,
+749
+],
+"h08-de-nghi-cong-tac": [
+1200,
+749
+],
+"h09-phieu-cong-tac": [
+1200,
+749
+],
+"i01-cham-cong": [
+1200,
+749
+],
+"i02-bang-luong": [
+1200,
+750
+],
+"i03-duyet-bang-luong": [
+1049,
+655
+],
+"j01-ho-so-nhan-vien": [
+1200,
+750
+],
+"j02-co-cau-to-chuc": [
+1200,
+750
+],
+"j03-nguoi-dung-vai-tro": [
+1200,
+749
+],
+"j04-phan-quyen-phe-duyet": [
+1200,
+749
+],
+"k01-them-khach-hang": [
+949,
+593
+],
+"k02-tao-du-an-kd": [
+1200,
+750
+],
+"k03-lap-hop-dong": [
+1200,
+750
+],
+"k04-qlda-tao-du-an": [
+1200,
+749
+],
+"k05-phieu-thu": [
+1200,
+750
+],
+"k06-theo-doi-thu": [
+880,
+550
+],
+"k07-cong-no-phai-thu": [
+1184,
+900
+]
+}
+}
