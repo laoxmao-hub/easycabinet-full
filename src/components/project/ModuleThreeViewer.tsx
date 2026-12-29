@@ -435,14 +435,14 @@ function Model({ url, moduleName, onLoad, onMatchLog, customFadedKeys = [], cust
      } else if (normalState === 'faded') {
       child.visible = true;
       if (child.material) {
-       // Mờ nhưng vẫn nhìn rõ (0.15) — tránh cảm giác material bị ẩn/không hiển thị
+       // Mờ nhưng vẫn nhìn rõ (0.2) — tránh cảm giác material bị ẩn/không hiển thị
        if (isGlassMesh) {
         // Kính ở trạng thái mờ: giữ DoubleSide/depthWrite như kính để không biến mất hoàn toàn
         applyGlassMaterial(child.material, child.userData.originalMaterial);
-        child.material.opacity = 0.15;
+        child.material.opacity = 0.2;
        } else {
         child.material.transparent = true;
-        child.material.opacity = 0.15;
+        child.material.opacity = 0.2;
        }
       }
      } else {
