@@ -711,7 +711,9 @@ const FormPhieuGCN: React.FC<{
       getProjectExtras(da.projectCode).catch(() => ({ extras: null as any, updatedAt: 0 })),
     ])
       .then(([s, kt, ex]) => {
-        const sx = s.docs.map(d => ({ id: d.id, nguon: 'bom_sx', ...(d.data() as any) })).filter(laMucGCN);
+        // Chỉ lấy món gia công ngoài từ BOM. Cấu kiện sản xuất (danh sách tủ) không liệt kê, trừ dòng đã có sẵn trong phiếu cũ đang sửa
+        const trongPhieu = new Set((khoiTao.items || []).map(i => i.entryId));
+        const sx = s.docs.map(d => ({ id: d.id, nguon: 'bom_sx', ...(d.data() as any) })).filter(e => laMucGCN(e) && trongPhieu.has(e.id));
         const bomKTExtras = mucGCNTrongExtras(ex.extras, da.projectCode).map((it, i) => ({ id: `kt_ext_${it.materialCode}_${i}`, nguon: 'bom_kt',
           moduleCode: it.materialCode, cluster: it.materialName, area: 'BOM kỹ thuật',
           material: '', unit: it.unit || '', quantity: it.quantity, tepDinhKem: it.tepDinhKem || [], gcnBom: true }));
@@ -839,7 +841,7 @@ const FormPhieuGCN: React.FC<{
           <tbody className="divide-y divide-slate-100">
             {!pc ? <tr><td colSpan={11} className="px-3 py-8 text-center text-slate-500">Chọn dự án để lấy các mục gia công ngoài trong BOM phát hành.</td></tr>
               : dangTai ? <tr><td colSpan={11} className="px-3 py-8 text-center text-slate-500"><Loader2 size={14} className="inline animate-spin mr-1" /> Đang tải BOM…</td></tr>
-              : bom.length === 0 ? <tr><td colSpan={11} className="px-3 py-8 text-center text-slate-500">BOM phát hành của dự án chưa có mục gia công ngoài (cấu kiện phân loại «Gia công ngoài» hoặc dòng BOM nhóm GCN).</td></tr>
+              : bom.length === 0 ? <tr><td colSpan={11} className="px-3 py-8 text-center text-slate-500">BOM phát hành của dự án chưa có mục gia công ngoài (dòng BOM nhóm GCN).</td></tr>
               : bom.map(e => {
                 const d = dong(e);
                 const daChon = !!chon[e.id];
