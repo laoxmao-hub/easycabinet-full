@@ -64,7 +64,7 @@ export function PackingHeaderActionsMenu({
             setOpen(false);
         };
         const handleKey = (e: KeyboardEvent) => {
-            if (e.key === 'Escape') setOpen(false);
+            if (e.key === 'Escape') { e.preventDefault(); setOpen(false); }
         };
         const handleViewport = () => setOpen(false);
         document.addEventListener('mousedown', handlePointer);

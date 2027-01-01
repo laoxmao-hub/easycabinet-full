@@ -1018,7 +1018,7 @@ function ThemVatTuBom({ ds, daCo, onAdd, onThemMoi }) {
     if (e.key === "ArrowDown") { e.preventDefault(); setMo(true); setSang((h) => Math.min(h + 1, Math.max(loc.length - 1, 0))); }
     else if (e.key === "ArrowUp") { e.preventDefault(); setSang((h) => Math.max(h - 1, 0)); }
     else if (e.key === "Enter") { e.preventDefault(); if (mo && loc[sang]) them(loc[sang]); }
-    else if (e.key === "Escape") { setMo(false); }
+    else if (e.key === "Escape") { if (mo) e.preventDefault(); setMo(false); }
   };
   const doiBoLoc = (b) => { setBoLoc(b); setMo(true); requestAnimationFrame(() => inRef.current?.focus({ preventScroll: true })); };
   return (

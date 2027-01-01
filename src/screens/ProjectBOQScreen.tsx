@@ -86,7 +86,7 @@ const OSoCT: React.FC<{ so?: number; ct?: string; disabled?: boolean; loi?: stri
       <input value={sua ?? hien} disabled={disabled} title={goiY} data-o-ct={`${ma}:${ten}`} data-ct={ct || ''}
         onFocus={() => setSua(ct ? hienCT(ct) : so ? String(so) : '')}
         onChange={e => setSua(e.target.value)}
-        onKeyDown={e => { if (e.key === 'Enter') (e.target as HTMLInputElement).blur(); if (e.key === 'Escape') { setSua(null); (e.target as HTMLInputElement).blur(); } }}
+        onKeyDown={e => { if (e.key === 'Enter') (e.target as HTMLInputElement).blur(); if (e.key === 'Escape') { e.preventDefault(); setSua(null); (e.target as HTMLInputElement).blur(); } }}
         onBlur={() => { const v = sua; setSua(null); if (v !== null) onLuu(v); }}
         className={`w-full px-2 py-1 border border-transparent hover:border-slate-200 focus:border-indigo-600 rounded text-xs outline-none bg-transparent text-right ${ct ? 'pl-4 text-violet-700 font-bold' : 'text-slate-700'} ${loi ? 'text-rose-700' : ''}`} />
     </div>

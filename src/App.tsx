@@ -5,7 +5,7 @@
 
 import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Package, LogOut, Menu, X, Layers, Clock, BarChart3, Boxes, Users, User, Truck, ScanQrCode, ClipboardCheck, Bell, ListTodo, ClipboardList, Printer, Loader2, Globe, ChevronDown, ChevronRight, Factory, Settings, Receipt, TrendingUp, Target, Link2, ShoppingCart, Wallet, Contact, Briefcase, ShieldCheck, Building2, Database, Ruler, FolderKanban, HardHat, NotebookPen, Activity, CalendarCheck, Gauge, FileSignature, FileSpreadsheet, HandCoins, Languages, FolderTree, Pin, PinOff, SlidersHorizontal, Workflow, ArrowDownLeft, ArrowUpRight, Landmark } from 'lucide-react';
+import { Package, LogOut, Menu, X, ArrowLeft, Layers, Clock, BarChart3, Boxes, Users, User, Truck, ScanQrCode, ClipboardCheck, Bell, ListTodo, ClipboardList, Printer, Loader2, Globe, ChevronDown, ChevronRight, Factory, Settings, Receipt, TrendingUp, Target, Link2, ShoppingCart, Wallet, Contact, Briefcase, ShieldCheck, Building2, Database, Ruler, FolderKanban, HardHat, NotebookPen, Activity, CalendarCheck, Gauge, FileSignature, FileSpreadsheet, HandCoins, Languages, FolderTree, Pin, PinOff, SlidersHorizontal, Workflow, ArrowDownLeft, ArrowUpRight, Landmark } from 'lucide-react';
 import TroLyQuyTrinh from './components/TroLyQuyTrinh';
 import KhungXemTep from './components/KhungXemTep';
 import { collection, query, orderBy, onSnapshot, doc, writeBatch, getDocs, where, limit, updateDoc } from 'firebase/firestore';
@@ -19,6 +19,7 @@ import { useLanguage } from './lib/LanguageContext';
 import { db, handleFirestoreError, OperationType } from './lib/firebase';
 import { setProjectEntriesCache } from './lib/dualWrite';
 import { coBoNhoDem, docBoNhoDem, ghiBoNhoDem, xoaBoNhoDem } from './lib/boNhoDemDuAn';
+import { dayUrl, thayUrl, ganPhimEsc, luiLai, luiDuoc, theoDoiLichSu } from './lib/thoatVaLui';
 
 // Types
 import { Tab, StockItem, ProjectEntry, UserProfile, BusinessNotification, getModuleQcAggregate, laCKDoiTac, laPhanLoaiXDT } from './types';
@@ -435,7 +436,7 @@ function MainScreen() {
           url.searchParams.set('duan', maDA);
           url.searchParams.delete('pkl');
           url.searchParams.delete('pklCode');
-          window.history.pushState({}, '', `${url.pathname}${url.search}${url.hash}`);
+          dayUrl(`${url.pathname}${url.search}${url.hash}`);
         } catch { /* URL không hợp lệ — bỏ qua */ }
       }
     };
@@ -1151,14 +1152,20 @@ function MainScreen() {
 
   // ── Đường dẫn cứng: giữ trang/chi tiết đang mở trên URL để F5, copy link và
   // back/forward đều mở lại đúng nội dung (đối chiếu bản 1116) ──
+  // Đổi màn → thêm một bước lịch sử (nút Quay lại / Back / vuốt lùi về được màn trước).
+  // Lần đầu mở app chỉ ghi lại URL; Back/Forward thì URL đã đúng sẵn nên không thêm bước.
+  const navDaGhiRef = useRef(false);
   useEffect(() => {
     try {
       const url = new URL(window.location.href);
       if (url.searchParams.get('nav') !== (activeTab as string)) {
+        const daCo = url.searchParams.has('nav');
         url.searchParams.set('nav', activeTab as string);
-        window.history.replaceState({}, '', `${url.pathname}${url.search}${url.hash}`);
+        const moi = `${url.pathname}${url.search}${url.hash}`;
+        if (navDaGhiRef.current && daCo) dayUrl(moi); else thayUrl(moi);
       }
     } catch { /* URL không hợp lệ — bỏ qua */ }
+    navDaGhiRef.current = true;
   }, [activeTab]);
 
   useEffect(() => {
@@ -1168,7 +1175,7 @@ function MainScreen() {
       if ((url.searchParams.get('duan') || null) !== dangMo) {
         if (dangMo) url.searchParams.set('duan', dangMo);
         else url.searchParams.delete('duan');
-        window.history.replaceState({}, '', `${url.pathname}${url.search}${url.hash}`);
+        thayUrl(`${url.pathname}${url.search}${url.hash}`);
       }
     } catch { /* URL không hợp lệ — bỏ qua */ }
   }, [selectedProject]);
@@ -1180,7 +1187,7 @@ function MainScreen() {
       if ((url.searchParams.get('orderId') || null) !== dangMo) {
         if (dangMo) url.searchParams.set('orderId', dangMo);
         else url.searchParams.delete('orderId');
-        window.history.replaceState({}, '', `${url.pathname}${url.search}${url.hash}`);
+        thayUrl(`${url.pathname}${url.search}${url.hash}`);
       }
     } catch { /* URL không hợp lệ — bỏ qua */ }
   }, [selectedOrderId]);
@@ -1196,8 +1203,8 @@ function MainScreen() {
         pklUrlPrevRef.current = id;
         if (id) url.searchParams.set('pkl', id); else url.searchParams.delete('pkl');
         if (code) url.searchParams.set('pklCode', code); else url.searchParams.delete('pklCode');
-        if (!truocDo && id) window.history.pushState({}, '', `${url.pathname}${url.search}${url.hash}`);
-        else window.history.replaceState({}, '', `${url.pathname}${url.search}${url.hash}`);
+        if (!truocDo && id) dayUrl(`${url.pathname}${url.search}${url.hash}`);
+        else thayUrl(`${url.pathname}${url.search}${url.hash}`);
       }
     } catch { /* URL không hợp lệ — bỏ qua */ }
   }, [selectedLoadingPklId, selectedLoadingPklCode]);
@@ -1215,6 +1222,25 @@ function MainScreen() {
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
   }, []);
+
+  // Phím ESC: đóng cửa sổ trên cùng, không có cửa sổ thì quay lại màn trước (lib/thoatVaLui)
+  useEffect(() => ganPhimEsc(), []);
+  // Nút Quay lại chung: sáng khi màn đang xem có nút lùi hoặc còn bước lịch sử trong app
+  const [coTheLui, setCoTheLui] = useState(false);
+  useEffect(() => {
+    let hen: ReturnType<typeof setTimeout> | null = null;
+    const tinh = () => { if (hen) return; hen = setTimeout(() => { hen = null; setCoTheLui(luiDuoc()); }, 250); };
+    tinh();
+    const bo = theoDoiLichSu(tinh);
+    const quan = new MutationObserver(tinh);
+    const gan = () => ['app-header', 'app-content'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) quan.observe(el, { childList: true, subtree: true });
+    });
+    gan();
+    const lai = setTimeout(gan, 1500); // vùng nội dung có thể dựng sau lần render đầu
+    return () => { bo(); quan.disconnect(); clearTimeout(lai); if (hen) clearTimeout(hen); };
+  }, [user]);
 
   useEffect(() => {
     setIsSelectMode(false);
@@ -1586,7 +1612,7 @@ function MainScreen() {
   const [menuContext, setMenuContext] = useState<{ id: string; x: number; y: number } | null>(null);
   useEffect(() => {
     if (!menuContext) return;
-    const dong = (e: KeyboardEvent) => { if (e.key === 'Escape') setMenuContext(null); };
+    const dong = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.preventDefault(); setMenuContext(null); } };
     window.addEventListener('keydown', dong);
     return () => window.removeEventListener('keydown', dong);
   }, [menuContext]);
@@ -1991,6 +2017,20 @@ function MainScreen() {
                   title="Toggle sidebar"
                 >
                   <Menu size={20} />
+                </button>
+
+                {/* Quay lại màn trước (cũng là phím Esc khi không có cửa sổ nào mở) */}
+                <button
+                  type="button"
+                  data-nut-lui-chung
+                  onClick={() => { luiLai(); }}
+                  disabled={!coTheLui}
+                  className="p-2 rounded-lg transition-all flex items-center gap-1.5 text-slate-500 hover:bg-slate-100 hover:text-indigo-600 disabled:opacity-30 disabled:hover:bg-transparent disabled:cursor-default"
+                  title="Quay lại màn trước (Esc)"
+                  aria-label="Quay lại màn trước"
+                >
+                  <ArrowLeft size={20} />
+                  <span className="hidden xl:inline text-xs font-bold">Quay lại</span>
                 </button>
 
                 {/* Mobile Brand */}

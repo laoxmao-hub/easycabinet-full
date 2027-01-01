@@ -40,7 +40,7 @@ export default function KhungXemTep() {
   useEffect(() => {
     if (!ds.length) return;
     const phim = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') dong();
+      if (e.key === 'Escape') { e.preventDefault(); dong(); }
       if (e.key === 'ArrowLeft' && ds.length > 1) setI(x => (x - 1 + ds.length) % ds.length);
       if (e.key === 'ArrowRight' && ds.length > 1) setI(x => (x + 1) % ds.length);
     };

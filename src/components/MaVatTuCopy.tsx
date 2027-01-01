@@ -50,7 +50,7 @@ export default function MaVatTuCopy({
   useEffect(() => {
     if (!menu) return;
     const dong = () => setMenu(null);
-    const phim = (e: KeyboardEvent) => { if (e.key === 'Escape') setMenu(null); };
+    const phim = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.preventDefault(); setMenu(null); } };
     document.addEventListener('mousedown', dong);
     document.addEventListener('scroll', dong, true);
     document.addEventListener('keydown', phim);

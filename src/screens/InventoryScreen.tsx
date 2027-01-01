@@ -127,6 +127,7 @@ function MaterialSearchAdder({
  addItem(filtered[highlight]);
  }
  } else if (e.key === 'Escape') {
+ if (open) e.preventDefault();
  setOpen(false);
  }
  };
@@ -288,6 +289,7 @@ function MaterialSearchSelect({
     selectItem(filtered[highlight]);
    }
   } else if (e.key === 'Escape') {
+   if (open) e.preventDefault();
    setOpen(false);
   }
  };

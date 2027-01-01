@@ -41,7 +41,7 @@ export function ONhapSo({ v, onLuu, onHuy }: { v: number; onLuu: (n: number) => 
   const [s, setS] = React.useState(v ? String(Math.round(v)) : '');
   return (
     <input autoFocus value={s} onChange={e => setS(e.target.value.replace(/[^\d]/g, ''))} inputMode="numeric"
-      onKeyDown={e => { if (e.key === 'Enter') onLuu(Number(s) || 0); if (e.key === 'Escape') onHuy(); }}
+      onKeyDown={e => { if (e.key === 'Enter') onLuu(Number(s) || 0); if (e.key === 'Escape') { e.preventDefault(); onHuy(); } }}
       onBlur={() => onLuu(Number(s) || 0)}
       className="w-full px-1.5 py-0.5 border border-indigo-600 rounded-lg text-[11px] text-right outline-none bg-white" />
   );
@@ -90,7 +90,7 @@ export function OExcel({
           onKeyDown={e => {
             if (e.key === 'Enter') { e.preventDefault(); xong(1, 0); }
             else if (e.key === 'Tab') { e.preventDefault(); xong(0, e.shiftKey ? -1 : 1); }
-            else if (e.key === 'Escape') { huy.current = true; daXong.current = true; setSua(false); }
+            else if (e.key === 'Escape') { e.preventDefault(); huy.current = true; daXong.current = true; setSua(false); }
           }}
           className={`o-input ${kieu === 'so' || kieu === 'thap_phan' ? 'text-right' : ''}`} />
       ) : children}

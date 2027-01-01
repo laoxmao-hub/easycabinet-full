@@ -455,7 +455,7 @@ export const CoCauToChuc: React.FC<{ cheDo: 'hcns' | 'phan_quyen' }> = ({ cheDo 
   const oNhap = (placeholder: string) => (
     <input autoFocus value={suaO?.gt || ''} placeholder={placeholder} data-o-nhap
       onChange={e => datSua({ key: suaO!.key, gt: e.target.value })}
-      onKeyDown={e => { e.stopPropagation(); if (e.key === 'Enter') { e.preventDefault(); ghiO(true); } else if (e.key === 'Escape') datSua(null); }}
+      onKeyDown={e => { e.stopPropagation(); if (e.key === 'Enter') { e.preventDefault(); ghiO(true); } else if (e.key === 'Escape') { e.preventDefault(); datSua(null); } }}
       onBlur={() => ghiO(false)} onClick={e => e.stopPropagation()} onDoubleClick={e => e.stopPropagation()}
       className="flex-1 min-w-0 px-2 py-0.5 bg-white border border-indigo-400 rounded-lg text-[13px] text-slate-800 outline-none" />
   );

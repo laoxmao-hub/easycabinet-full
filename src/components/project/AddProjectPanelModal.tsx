@@ -225,6 +225,7 @@ export default function AddProjectPanelModal({
                 addItem(matchedInventoryItem.name, matchedInventoryItem.code);
             }
         } else if (e.key === "Escape") {
+            if (open) e.preventDefault(); // đang mở gợi ý: ESC chỉ đóng gợi ý, không đóng cửa sổ
             setOpen(false);
         }
     };

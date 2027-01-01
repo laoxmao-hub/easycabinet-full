@@ -208,6 +208,7 @@ export function AlertProvider({ children }: { children: React.ReactNode }) {
  {/* Close Button */}
  <button
  onClick={closeAlert}
+ data-dong
  className="absolute top-4 right-4 p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors"
  >
  <X size={16} />

@@ -1,5 +1,7 @@
 /* Sinh tự động từ mã nguồn (scripts dịch) — từ điển Việt → Anh cho lớp dịch giao diện. Bổ sung chuỗi mới theo hướng dẫn docs/da-ngon-ngu.md. */
 export const DICT: Record<string, string> = {
+"Quay lại màn trước (Esc)": "Back to previous screen (Esc)",
+"Quay lại màn trước": "Back to previous screen",
 "bỏ ghim": "unpin",
 "Đã ghim": "Pinned",
 "🇻🇳 Tiếng Việt": "🇻🇳 Vietnamese",

@@ -34,7 +34,7 @@ function writeParam(key: string, value: string | null) {
       if (current === null) return;
       url.searchParams.delete(key);
     }
-    window.history.replaceState({}, '', `${url.pathname}${url.search}${url.hash}`);
+    window.history.replaceState(window.history.state, '', `${url.pathname}${url.search}${url.hash}`);
   } catch {
     /* URL không hợp lệ — bỏ qua, chỉ ảnh hưởng tới việc copy link */
   }

@@ -53,3 +53,9 @@
 - Bộ nhớ đệm cấu kiện dự án ở IndexedDB (`lib/boNhoDemDuAn.ts`, hạn 7 ngày): mở app hiện ngay bản đệm rồi tải mới ở nền. Không lưu dữ liệu lớn vào localStorage (giới hạn ~5 MB).
 - Danh mục vật tư cho Quản lý kỹ thuật (3 kho `KHO_VAT_TU`) chỉ nạp khi mở tab `engineering` lần đầu; màn Kỹ thuật chờ đủ 3 kho mới dựng.
 - Không mở listener / truy vấn cả collection cho state không dùng tới; chạy `npx tsc --noEmit --noUnusedLocals -p .` phải sạch.
+
+## Phím ESC và nút Quay lại
+- Dùng chung ở `lib/thoatVaLui.ts`, gắn một lần trong App (`ganPhimEsc`, nút `data-nut-lui-chung` trên header). ESC: đóng cửa sổ trên cùng (lớp phủ `fixed` toàn màn hình) → đang gõ thì thôi gõ → quay lại màn trước.
+- Cửa sổ mới: nút đóng nên gắn `data-dong` (hoặc dùng icon `X` / nhãn "Đóng", "Hủy"). Nút lùi trong màn nên gắn `data-nut-lui` (hoặc icon `ArrowLeft` / chữ "Quay lại").
+- Component tự xử lý ESC (đóng gợi ý, huỷ sửa ô, đóng menu) phải gọi `e.preventDefault()` khi đã xử lý, để ESC không đi tiếp.
+- Đổi tab thêm một bước lịch sử (`dayUrl`); ghi URL không thêm bước dùng `thayUrl` — không gọi `history.replaceState({}, …)` (làm mất số bước lịch sử).

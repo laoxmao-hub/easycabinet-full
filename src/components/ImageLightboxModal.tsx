@@ -29,6 +29,7 @@ export const ImageLightboxModal: React.FC<ImageLightboxModalProps> = ({
  } else if (e.key === 'ArrowRight') {
  handleNext();
  } else if (e.key === 'Escape') {
+ e.preventDefault();
  onClose();
  }
  };

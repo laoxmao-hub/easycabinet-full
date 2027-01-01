@@ -129,7 +129,7 @@ export function OTimVatTu<T extends VatTuTraCuu>({
     if (e.key === 'ArrowDown') { e.preventDefault(); setMo(true); setSang(h => Math.min(h + 1, Math.max(loc.length - 1, 0))); }
     else if (e.key === 'ArrowUp') { e.preventDefault(); setSang(h => Math.max(h - 1, 0)); }
     else if (e.key === 'Enter') { if (mo && loc[sang]) { e.preventDefault(); chonVT(loc[sang]); } }
-    else if (e.key === 'Escape') { if (mo) { e.stopPropagation(); setMo(false); setTim(''); } }
+    else if (e.key === 'Escape') { if (mo) { e.preventDefault(); e.stopPropagation(); setMo(false); setTim(''); } }
     else if (e.key === 'Tab') { setMo(false); setTim(''); }
   };
 

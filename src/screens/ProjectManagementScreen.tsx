@@ -3850,10 +3850,12 @@ export function ManagementScreen({
                                                                                     if (
                                                                                         e.key ===
                                                                                         "Escape"
-                                                                                    )
+                                                                                    ) {
+                                                                                        e.preventDefault();
                                                                                         setEditingVatTuName(
                                                                                             null,
                                                                                         );
+                                                                                    }
                                                                                 }}
                                                                                 className="w-16 px-2 py-1 border border-indigo-300 rounded-lg text-[10px] font-black text-indigo-600 outline-none focus:border-indigo-600 font-mono"
                                                                             />

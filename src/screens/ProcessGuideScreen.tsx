@@ -64,7 +64,7 @@ const ProcessGuideScreen: React.FC = () => {
   useEffect(() => {
     if (!mo) return;
     const nghe = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setMo(null);
+      if (e.key === 'Escape') { e.preventDefault(); setMo(null); }
       if (e.key === 'ArrowRight') setMo(m => m && m.buoc < qt.steps.length - 1 ? { buoc: m.buoc + 1, anh: 0 } : m);
       if (e.key === 'ArrowLeft') setMo(m => m && m.buoc > 0 ? { buoc: m.buoc - 1, anh: 0 } : m);
     };
