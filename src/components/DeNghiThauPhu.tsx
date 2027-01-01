@@ -31,7 +31,6 @@ import { kiemTraTrungDauMuc, lyDoKhongXoaVi, soPhieuTiep } from '../lib/trangTha
 import { buocQLDACEO, KhungDuyet2Buoc, lucCua, ThanhBuocDuyet } from './KhungDuyet2Buoc';
 import { ThanhToanGK } from './ThanhToanThauPhu';
 import { taiBienBan } from '../lib/bienBanNghiemThu';
-import { batBuocTep, GHI_CHU_DEMO_TEP } from '../lib/banDemo';
 import { lapHopDong, loaiHDCT, taiMauHopDong, thongTinBenB, type HopDongDon } from '../lib/hopDongCongTruong';
 import { OHopDongDon } from './OHopDongDon';
 import { CanhBaoVuotNS } from './BangNganSachWBS';
@@ -433,7 +432,7 @@ export const DanhSachThauPhu: React.FC<{ quyenLap: boolean; locDuAn?: string; ye
     const cu = laCungUng(p.loai);
     if (qtForm.dong.length && qtForm.dong.every(d => !(d.klThucTe > 0))) return showError(cu ? 'Nhập số lượng thực nhận cho ít nhất một đầu mục.' : 'Nhập khối lượng thực tế nghiệm thu cho ít nhất một đầu mục.', 'Thiếu khối lượng');
     if (!(qtForm.giaTri > 0)) return showError(`${C.giaTriKT} phải lớn hơn 0.`, 'Thiếu giá trị');
-    if (batBuocTep() && !qtForm.tep.length) return showError(cu ? 'Upload ảnh phiếu giao hàng / biên bản giao nhận có chữ ký người nhận và người giao.' : 'Upload ảnh biên bản nghiệm thu có chữ ký giữa CHT / Giám sát và thầu phụ / đội nhóm.', 'Thiếu biên bản');
+    if (!qtForm.tep.length) return showError(cu ? 'Upload ảnh phiếu giao hàng / biên bản giao nhận có chữ ký người nhận và người giao.' : 'Upload ảnh biên bản nghiệm thu có chữ ký giữa CHT / Giám sát và thầu phụ / đội nhóm.', 'Thiếu biên bản');
     if (!qtForm.nghiemThuBoi.trim() || !qtForm.daiDienNT.trim()) return showError(cu ? 'Ghi tên người nhận hàng (CHT / Thủ kho) và người giao của NCC.' : 'Ghi tên người nghiệm thu (CHT / Giám sát) và đại diện thầu phụ / đội ký biên bản.', 'Thiếu người ký');
     if (dangTaiQT > 0) return showError('Đang tải ảnh, chờ một chút.');
     try {
@@ -977,7 +976,7 @@ export const DanhSachThauPhu: React.FC<{ quyenLap: boolean; locDuAn?: string; ye
                                 <input type="file" multiple accept="image/*,application/pdf" className="hidden" onChange={e => { taiAnhQT(e.target.files); e.target.value = ''; }} />
                               </label>
                             </div>
-                            {qtForm.tep.length === 0 ? <p className="text-[11px] text-slate-400">{C.chuaAnh}{!batBuocTep() && <span className="text-amber-700"> {GHI_CHU_DEMO_TEP}</span>}</p> : (
+                            {qtForm.tep.length === 0 ? <p className="text-[11px] text-slate-400">{C.chuaAnh}</p> : (
                               <div className="flex flex-wrap gap-1.5">
                                 {qtForm.tep.map(t => (
                                   <span key={t.id} className="flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-100 text-[11px] text-slate-700">
@@ -1032,10 +1031,7 @@ const DuyetDNTP: React.FC<{ p: PhieuTP }> = ({ p }) => {
   const { user, userProfile } = useAuth();
   const { showSuccess, showError, showConfirm } = useAlert();
   const quyen = useQuyen();
-  const [cfg, setCfg] = useState<any>(null);
   const [dangGhi, setDangGhi] = useState(false);
-  useEffect(() => onSnapshot(query(collection(db, 'projectConfigs'), where('projectCode', '==', p.projectCode)),
-    s => setCfg(s.docs[0]?.data() || null), () => setCfg(null)), [p.projectCode]);
   const ten = userProfile?.ten_that || user?.displayName || '';
   const C = chuTP(p.loai);
   const buoc: 'qlda' | 'ceo' | null = p.status === 'cho_qlda' ? 'qlda' : p.status === 'cho_ceo' ? 'ceo' : null;

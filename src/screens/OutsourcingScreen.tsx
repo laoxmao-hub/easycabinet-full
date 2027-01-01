@@ -21,9 +21,6 @@ import { timTheoMaTrongThongBao } from '../lib/moTheoThongBao';
 import type { HopDong } from '../lib/hopDong';
 import { useQuyen } from '../lib/phanQuyen';
 import { khopTuKhoa } from '../lib/formatters';
-import { laBanDemo } from '../lib/banDemo';
-import { napMauGCN, xoaMauGCN } from '../lib/mauGiaCongNgoai';
-import { loaiKhoCua } from '../lib/loaiKho';
 import ContractScreen from './ContractScreen';
 import { canLapHopDong, poDaThanhToan, trangThaiPO } from '../lib/trangThaiMuaHang';
 import { chuanHoaChiPhi, giaTriNCC, giaTriPhieu, idMoi, MUC_VAT, VAT_MAC_DINH, vatCua, type ChiPhiKhac } from '../lib/giaTriDonMua';
@@ -36,10 +33,9 @@ import { ONhapChungTu } from '../components/ChungTuNhapKho';
 import { nhanTrangThaiDN, useDeNghiCaNhan } from '../lib/deNghiCaNhan';
 import { moTepHoSoDuAn } from '../lib/engineeringData';
 import { getProjectExtras } from '../lib/engineeringProjectStore';
-import type { TepGCN } from '../lib/bomDuAn';
 import {
   buocPhieuXuong, ceoTraLaiPhieuVT, laVTTuMua, HAN_MUC_TU_MUA, chuyenLuongMuaHangVT, ghiMuaQuyTK, giaiChiCuaPhieu, tienMuaQuy, HUY_DUOC_GCN, huyPhieuGCN, ceoTraLaiDNMH, giaTriXuong, lapDNMHXuong, luuFileBaoGiaXuong, soDNMHXuong, vatNCCXuong,
-  BUOC_XUONG, MA_XUONG, NHAN_GCN, TEN_LOAI_PHIEU, TEN_XUONG, ceoDuyetGCN, daDeNghiTheoMuc, keHoachKiemGCN, laDongBomKTGCN, laMucGCN, laPhieuGCN, loaiPhieuXuong, mucGCNChoDeNghi,
+  MA_XUONG, NHAN_GCN, TEN_LOAI_PHIEU, TEN_XUONG, ceoDuyetGCN, daDeNghiTheoMuc, keHoachKiemGCN, laDongBomKTGCN, laMucGCN, laPhieuGCN, loaiPhieuXuong, mucGCNChoDeNghi,
   luuPhieuGCN, nhanHangGCN, phatHanhDonGCN, quyCachMuc, tenMucBomKT, mucGCNTrongExtras, tongTienGCN, khoaMucBomKT, type DongGCN, type LoaiPhieuXuong, type TrangThaiGCN,
 } from '../lib/giaCongNgoai';
 import { maHienThiCuaVatTu, maVatTuHienThi } from '../lib/maVatTuHienThi';
@@ -60,7 +56,7 @@ interface NCC { code: string; name: string; email?: string; phone?: string }
 interface DuAnCH { id: string; projectCode: string; projectName: string; isCompleted?: boolean }
 
 export const OutsourcingScreen: React.FC = () => {
-  const { user, userProfile, roles, hasRole } = useAuth();
+  const { user, userProfile } = useAuth();
   const { showSuccess, showError, showConfirm } = useAlert();
   const quyen = useQuyen();
   const ten = userProfile?.ten_that || user?.displayName || 'Người dùng';
@@ -120,7 +116,6 @@ export const OutsourcingScreen: React.FC = () => {
   const [ngayGiao, setNgayGiao] = useState('');
   const [nhan, setNhan] = useState<any | null>(null);
   const [dangLuu, setDangLuu] = useState(false);
-  const [dangNapMau, setDangNapMau] = useState(false);
   /** Làm mới: đọc lại BOM phát hành + phiếu để soát mục gia công ngoài còn sót chưa lập đề nghị */
   const [dangLamMoi, setDangLamMoi] = useState(false);
   const lamMoi = async () => {
@@ -143,25 +138,6 @@ export const OutsourcingScreen: React.FC = () => {
       showError('Không kiểm lại được dữ liệu BOM.');
     } finally { setDangLamMoi(false); }
   };
-  const coMau = dsPhieu.some(d => String(d.id).startsWith('mau_gcn_'));
-  /** Bản demo: nạp / xoá bộ dữ liệu mẫu để chạy thử toàn bộ quy trình */
-  const napMau = async () => {
-    setDangNapMau(true);
-    try {
-      await napMauGCN();
-      setLoc(''); setTim(''); setTab('phieu');
-      showSuccess('Đã nạp dữ liệu mẫu: dự án MAU-GCN, 4 NCC, 9 phiếu gia công ở đủ các bước, 2 phiếu đề nghị vật tư xưởng (1 đã chuyển Mua hàng thành ĐNVT DNCC-XUONG-001), 5 đơn đặt gia công, 3 hợp đồng và 2 ĐNTT đã chi.');
-    } catch (e) { console.error(e); showError('Không nạp được dữ liệu mẫu.'); }
-    finally { setDangNapMau(false); }
-  };
-  const xoaMau = () => showConfirm({
-    title: 'Xoá dữ liệu mẫu đề nghị vật tư - gia công ngoài',
-    message: 'Xoá dự án MAU-GCN, vật tư xưởng mẫu cùng các phiếu, đơn, hợp đồng, ĐNTT mẫu? Phiếu bạn tự lập thêm trên dự án mẫu (nếu có) vẫn giữ lại.',
-    onConfirm: async () => {
-      try { await xoaMauGCN(); showSuccess('Đã xoá dữ liệu mẫu gia công ngoài.'); }
-      catch (e) { console.error(e); showError('Không xoá được dữ liệu mẫu.'); }
-    },
-  });
 
   useEffect(() => {
     const loi = (c: string) => (e: any) => console.error(`Lỗi tải ${c}:`, e);
@@ -284,15 +260,6 @@ export const OutsourcingScreen: React.FC = () => {
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-2 shrink-0">
-          {laBanDemo() && (
-            <button onClick={napMau} disabled={dangNapMau} data-nap-mau-gcn title="Chỉ có ở bản demo"
-              className="flex items-center gap-1.5 px-3 py-2.5 rounded-lg border border-violet-300 bg-violet-100 text-violet-700 text-[11px] font-black uppercase tracking-widest hover:bg-violet-200 disabled:opacity-50 cursor-pointer">
-              {dangNapMau ? <Loader2 size={14} className="animate-spin" /> : <ClipboardCheck size={14} />} {coMau ? 'Nạp lại dữ liệu mẫu' : 'Nạp dữ liệu mẫu'}
-            </button>
-          )}
-          {laBanDemo() && coMau && (
-            <button onClick={xoaMau} data-xoa-mau-gcn className="px-3 py-2.5 rounded-lg border border-slate-200 bg-white text-slate-500 text-[11px] font-black uppercase tracking-widest hover:bg-slate-100 cursor-pointer">Xoá mẫu</button>
-          )}
           <button onClick={lamMoi} disabled={dangLamMoi} data-lam-moi-gcn title="Đọc lại BOM phát hành và phiếu để tìm mục còn sót cần lập đề nghị"
             className="flex items-center gap-1.5 px-3 py-2.5 rounded-lg border border-slate-200 bg-white text-slate-600 text-[11px] font-black uppercase tracking-widest hover:bg-slate-100 disabled:opacity-50 cursor-pointer">
             {dangLamMoi ? <Loader2 size={14} className="animate-spin" /> : <RefreshCw size={14} />} Làm mới

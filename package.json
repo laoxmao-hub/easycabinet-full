@@ -5,7 +5,6 @@
   "type": "module",
   "scripts": {
     "dev": "vite --port=3000 --host=0.0.0.0",
-    "preview:ui": "vite --config vite.preview.config.ts --port=4000 --host=0.0.0.0",
     "build:api": "esbuild src/lib/troLy/gemini.ts --bundle --format=esm --platform=node --outfile=api/troLyGemini.js --external:@google/genai",
     "build": "npm run build:api && vite build",
     "preview": "vite preview",

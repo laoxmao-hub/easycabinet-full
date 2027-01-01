@@ -154,7 +154,6 @@ const PurchaseRequestScreen: React.FC = () => {
   const [maDuAn, setMaDuAn] = useState('');
   const [soPhieuMoi, setSoPhieuMoi] = useState('');
   const [duAn, setDuAn] = useState<Array<{ code: string; name: string }>>([]);
-  const [danhMuc, setDanhMuc] = useState<Array<{ code: string; name: string; brand: string; unit: string }>>([]);
   /** Số liệu tham chiếu theo mã vật tư: khối lượng BOM và khối lượng đã đề nghị */
   const [thamChieu, setThamChieu] = useState<Record<string, { klBom: number; klDeNghi: number; unit: string; name: string }>>({});
   /** Danh sách vật tư đã đề nghị ở các phiếu Đề Nghị Vật Tư, để bấm thêm vào đơn */
@@ -368,11 +367,10 @@ const PurchaseRequestScreen: React.FC = () => {
 
       setSoPhieuMoi(`DNMH-${code}-${String(daCoSnap.docs.filter(d => !laPhieuGCN(d.data())).length + 1).padStart(3, '0')}`);
       const nhomTheoMa = new Map<string, { nhom: string; brand: string }>();
-      setDanhMuc((matSnap as any[]).map(m => {
+      (matSnap as any[]).forEach(m => {
         const ma = String(m.code || '').toUpperCase();
         if (ma) nhomTheoMa.set(ma, { nhom: String(m.category || '').trim(), brand: thuongHieuDong(null, m) });
-        return { code: ma, name: m.name || '', brand: thuongHieuDong(null, m), unit: m.unit || '' };
-      }).filter(m => m.code).sort((a, b) => a.code.localeCompare(b.code)));
+      });
 
       // Số lượng sản phẩm, để quy định mức BOM ra khối lượng thật
       const cfg = cfgSnap.docs.find(d => (d.data() as any).projectCode === code);

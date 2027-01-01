@@ -5,12 +5,11 @@
  *  - dichNgam(...): gom chuỗi tiếng Việt mới (khi lưu vật tư, cấu kiện, BOQ, dự án, nhân sự… hoặc khi màn hình English
  *    gặp chữ chưa có bản dịch) → gửi AI dịch theo lô → lưu vào kho. Mỗi chuỗi chỉ dịch một lần.
  *  - Bản Admin / CEO đã sửa tay (nguon = 'tay') không bao giờ bị AI ghi đè.
- *  - Bản demo không gọi AI thật: dịch mô phỏng theo từ điển + thuật ngữ, đánh dấu "mo_phong" để rà soát.
  */
 import { collection, doc, getDoc, getDocs, onSnapshot, setDoc } from 'firebase/firestore';
 import { db } from './firebase';
 import {
-  canDich, chuanKhoa, idBanDich, THUAT_NGU, VI_RE, type BanDich, type LoaiDuLieu, type NguonBanDich,
+  canDich, chuanKhoa, idBanDich, type BanDich, type LoaiDuLieu, type NguonBanDich,
 } from './banDichDuLieu';
 
 /* ---------------- Kho bản dịch (bộ nhớ) ---------------- */
@@ -51,7 +50,6 @@ export function layBanDich(vi: string): string | undefined {
 export const dsBanDich = () => [...kho.values()];
 
 /* ---------------- Gọi AI ---------------- */
-const laBanDemo = () => (import.meta as any).env?.VITE_BAN_DEMO === '1';
 
 /**
  * Chỉ gọi Gemini ở máy chủ phát triển (server.ts, localhost). Bản deploy Vercel KHÔNG chạy dịch Gemini:
@@ -78,52 +76,10 @@ async function quaMayChu(ds: Array<{ vi: string; loai: LoaiDuLieu }>): Promise<s
   } catch { return null; } finally { clearTimeout(hen); }
 }
 
-/* Dịch mô phỏng cho bản demo: từ điển giao diện + bảng thuật ngữ, ghép cụm dài nhất trước */
-let cumTu: Map<string, string> | null = null;
-let doDaiCum = 1;
-async function napCumTu() {
-  if (cumTu) return cumTu;
-  const { DICT } = await import('./i18n/enDict');
-  const m = new Map<string, string>();
-  Object.entries(DICT).forEach(([v, e]) => { const k = chuanKhoa(v); if (k.split(' ').length <= 5 && !/[{}:?!.]/.test(k)) m.set(k, e); });
-  THUAT_NGU.forEach(([v, e]) => m.set(chuanKhoa(v), e)); // thuật ngữ ưu tiên
-  m.forEach((_, k) => { doDaiCum = Math.max(doDaiCum, k.split(' ').length); });
-  cumTu = m;
-  return m;
-}
-async function moPhong(ds: Array<{ vi: string }>): Promise<string[]> {
-  const m = await napCumTu();
-  return ds.map(({ vi }) => {
-    const exact = m.get(chuanKhoa(vi));
-    if (exact) return exact;
-    const tu = vi.split(/(\s+|[|·–—,;()/])/);
-    const ra: string[] = [];
-    for (let i = 0; i < tu.length;) {
-      if (!tu[i] || /^(\s+|[|·–—,;()/])$/.test(tu[i])) { ra.push(tu[i]); i++; continue; }
-      let khop = '';
-      let buoc = 0;
-      // thử cụm 1..doDaiCum từ (bỏ qua khoảng trắng giữa các từ)
-      const tuThat: number[] = [];
-      for (let j = i; j < tu.length && tuThat.length < doDaiCum; j++) { if (tu[j] && !/^\s+$/.test(tu[j])) { if (/^[|·–—,;()/]$/.test(tu[j])) break; tuThat.push(j); } }
-      for (let n = tuThat.length; n >= 1; n--) {
-        const cum = tuThat.slice(0, n).map(j => tu[j]).join(' ');
-        const e = m.get(chuanKhoa(cum));
-        if (e) { khop = e; buoc = tuThat[n - 1] - i + 1; break; }
-      }
-      if (khop) { ra.push(ra.length && /\S$/.test(ra[ra.length - 1]) ? ' ' + khop : khop); i += buoc; }
-      else { ra.push(tu[i]); i++; }
-    }
-    const kq = ra.join('').replace(/\s{2,}/g, ' ').trim();
-    // Mô phỏng chỉ nhận khi dịch trọn câu; còn chữ Việt thì giữ nguyên để Admin / CEO dịch tay ở trang rà soát
-    if (VI_RE.test(kq)) return vi;
-    return kq.charAt(0).toUpperCase() + kq.slice(1);
-  });
-}
 
 /** Dịch một lô chuỗi; trả về null nếu không gọi được dịch vụ */
 export async function goiDich(ds: Array<{ vi: string; loai: LoaiDuLieu }>): Promise<{ en: string[]; nguon: NguonBanDich } | null> {
   if (!ds.length) return { en: [], nguon: 'ai' };
-  if (laBanDemo()) return { en: await moPhong(ds), nguon: 'mo_phong' };
   const en = await quaMayChu(ds);
   return en ? { en, nguon: 'ai' } : null;
 }

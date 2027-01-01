@@ -9,7 +9,6 @@ import { useAuth } from '../lib/AuthContext';
 import { luuFileKyThuat } from '../lib/engineeringStorage';
 import { moTepHoSoDuAn } from '../lib/engineeringData';
 import { ghiHieuLuc, type HopDongDon, type TepHDCT } from '../lib/hopDongCongTruong';
-import { batBuocTep, GHI_CHU_DEMO_TEP } from '../lib/banDemo';
 
 const oNho = 'px-2 py-1 bg-white border border-slate-200 rounded-lg text-xs text-slate-700 outline-none focus:border-indigo-600';
 
@@ -45,7 +44,7 @@ export const OHopDongDon: React.FC<{
 
   const xacNhan = () => {
     if (!hd) return;
-    if (batBuocTep() && !tep.length) return showError('Upload bản hợp đồng đã ký (scan PDF hoặc ảnh chụp đủ các trang).', 'Thiếu hợp đồng');
+    if (!tep.length) return showError('Upload bản hợp đồng đã ký (scan PDF hoặc ảnh chụp đủ các trang).', 'Thiếu hợp đồng');
     if (dangTai > 0) return showError('Đang tải file, chờ một chút.');
     showConfirm({
       title: 'Hợp đồng có hiệu lực',
@@ -119,7 +118,6 @@ export const OHopDongDon: React.FC<{
               </span>
             ))}
             {dangTai > 0 && <span className="text-[11px] text-slate-500 flex items-center gap-1"><Loader2 size={12} className="animate-spin" /> đang tải</span>}
-            {!batBuocTep() && !tep.length && <span className="text-[11px] text-amber-700">{GHI_CHU_DEMO_TEP}</span>}
           </div>
           <div className="flex justify-end gap-2">
             <button onClick={() => { setMo(false); setTep([]); }} className="px-3 py-1 rounded-lg border border-slate-200 text-[11px] font-black text-slate-600 hover:bg-slate-100 cursor-pointer">Huỷ</button>

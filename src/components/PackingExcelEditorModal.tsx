@@ -329,8 +329,6 @@ const liveUnpackedCTHTs = useMemo(() => {
 }, [cthtInitialized, cthtKiens, projectEntries, packingList.projectCode, unpackedCTHTs]);
  const [activeKienId, setActiveKienId] = useState<string | null>(null);
  const [isCthtDirty, setIsCthtDirty] = useState(false);
- const [isCreatingKien, setIsCreatingKien] = useState(false);
- const [tempKienName, setTempKienName] = useState('');
 
  const [showCreateKienModal, setShowCreateKienModal] = useState(false);
  const [newKienName, setNewKienName] = useState('');
@@ -2075,8 +2073,9 @@ const liveUnpackedCTHTs = useMemo(() => {
  <p className="text-slate-400 text-xs font-black uppercase tracking-wider">Chưa tạo kiện CTHT nào</p>
  <button
  onClick={() => {
- setTempKienName(generateNextKienName());
- setIsCreatingKien(true);
+ setNewKienName(generateNextKienName());
+ setNewKienCluster('Chi tiết hỗ trợ');
+ setShowCreateKienModal(true);
  }}
  className="mt-3 px-3 py-1.5 bg-indigo-700 hover:bg-indigo-700 text-white rounded-lg text-[10px] font-black uppercase tracking-widest transition-all cursor-pointer"
  >

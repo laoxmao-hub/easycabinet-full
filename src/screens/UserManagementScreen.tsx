@@ -79,7 +79,7 @@ const NhanVaiTro: React.FC<{ ma: string }> = ({ ma }) => {
 };
 
 export function UserManagementScreen({ onNavigateToTab }: { allUsers?: UserProfile[]; onNavigateToTab?: (tab: string) => void }) {
-  const { user, userProfile, batXemNhu, coXemNhu } = useAuth();
+  const { user, userProfile } = useAuth();
   const quyen = useQuyen();
   const { showSuccess, showError, showConfirm } = useAlert();
 
@@ -333,13 +333,6 @@ export function UserManagementScreen({ onNavigateToTab }: { allUsers?: UserProfi
                             ) : <span className="text-slate-300">—</span>}
                           </td>
                           <td className="px-4 py-3 text-right">
-                            {coXemNhu && u.uid !== user?.uid && !cho && (
-                              <button onClick={e => { e.stopPropagation(); batXemNhu(u); showSuccess(`Bản demo: đang xem như ${tenNguoi(u)}.`); }}
-                                title="Bản demo: xem và thao tác như người này"
-                                className="p-2 mr-1.5 rounded-lg border border-slate-200 text-slate-500 hover:text-amber-600 hover:border-amber-300 cursor-pointer">
-                                <Eye size={15} />
-                              </button>
-                            )}
                             {duocSuaNguoi(u) && (
                               <button onClick={e => { e.stopPropagation(); setDangSua(u); }} title="Phân quyền"
                                 className="p-2 rounded-lg border border-slate-200 text-slate-500 hover:text-indigo-600 hover:border-indigo-300 cursor-pointer">

@@ -4,12 +4,11 @@
  */
 
 import {
-  addDoc, collection, deleteDoc, doc, getDocs, onSnapshot, orderBy, query, serverTimestamp, updateDoc, writeBatch,
+  addDoc, collection, deleteDoc, doc, getDocs, onSnapshot, query, serverTimestamp, updateDoc, writeBatch,
 } from 'firebase/firestore';
-import { Boxes, Check, Copy, Download, Loader2, Package, Pencil, Plus, Scissors, Search, Trash2, X } from 'lucide-react';
+import { Boxes, Download, Loader2, Package, Pencil, Plus, Scissors, Search, Trash2, X } from 'lucide-react';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useAlert } from '../lib/AlertContext';
-import { diemTuKhoa } from '../lib/formatters';
 import { rutGonVatTu, tenVatTuCoPipe } from '../lib/tenVatTu';
 import { useAuth } from '../lib/AuthContext';
 import { db } from '../lib/firebase';
@@ -92,14 +91,6 @@ const MaterialCatalogScreen: React.FC = () => {
   const maHienThi = (v: VatTu) => maHienThiCuaVatTu(v);
   /** Tên theo form chuẩn có "|" */
   const tenHienThi = (v: VatTu) => tenVatTuCoPipe(v);
-  const [maVuaChep, setMaVuaChep] = useState('');
-  const chepMaVatTu = (ma: string) => {
-    if (!ma) return;
-    // Hiện dấu ✓ ngay khi bấm (trình duyệt có thể chặn clipboard mà không báo)
-    setMaVuaChep(ma);
-    setTimeout(() => setMaVuaChep(''), 1500);
-    navigator.clipboard?.writeText(ma).catch(() => { /* bỏ qua */ });
-  };
 
   // Đọc đủ 3 nguồn như màn Kho (kho nội bộ → danh mục chuẩn → danh mục cũ) và
   // gộp theo MÃ HIỂN THỊ: mỗi mã chỉ 1 dòng, ưu tiên bản ghi có tồn kho thật.

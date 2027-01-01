@@ -1,4 +1,4 @@
-import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { MoreVertical, FileEdit, CheckCircle, RotateCcw, Trash2, Loader2, RefreshCw, CheckSquare, Eraser } from 'lucide-react';
 import { useLanguage } from '../../lib/LanguageContext';

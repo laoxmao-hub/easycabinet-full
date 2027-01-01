@@ -1,10 +1,10 @@
-import { guardFirestore, guardFirestoreSilent } from '../../lib/firebaseSafe';
+import { guardFirestore } from '../../lib/firebaseSafe';
 /**
  * @license
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import {
     X,

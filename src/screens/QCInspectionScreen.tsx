@@ -301,7 +301,7 @@ export function QCInspectionScreen({
   setParentActiveTab
 }: QCInspectionScreenProps) {
   const { user, userProfile, role, hasRole } = useAuth();
-  const [activeInspectionStage, setActiveInspectionStage] = useState<GiaiDoanQC | null>(null);
+  const [activeInspectionStage] = useState<GiaiDoanQC | null>(null);
   const [selectedProjectCode, setSelectedProjectCode] = useState<string>('');
   const [selectedCreationStage, setSelectedCreationStage] = useState<GiaiDoanQC | null>(null);
   // Tài khoản xưởng đối tác: chỉ phiếu của xưởng mình, chỉ yêu cầu QC hoàn thiện / đóng gói
@@ -393,7 +393,6 @@ export function QCInspectionScreen({
 
   const closeInspectionModal = () => {
     setActiveModuleId(null);
-    setIsInspectionModalOpen(false);
     setIsInspectionReadOnly(false);
     setScannedQRResult(null);
     setQcInspectedQty('');
@@ -431,7 +430,7 @@ export function QCInspectionScreen({
     setViewingModuleInstanceIndex(failedInst?.instanceIndex);
     setViewingModule(module);
   };
-  const [manualCode, setManualCode] = useState('');
+  const [manualCode] = useState('');
   const [showManualAddModal, setShowManualAddModal] = useState(false);
   const [manualAddClusterFilter, setManualAddClusterFilter] = useState('');
   const [classificationFilter, setClassificationFilter] = useState<'all' | 'thung' | 'canh' | 'mat_hk' | 'ctht' | 'fail'>('all');
@@ -699,12 +698,6 @@ export function QCInspectionScreen({
   const duocTaoPhieuQC = quyenQC.laAdmin || quyenQC.duocDuyet('tao_phieu_qc');
 
   // Real-time counts for each stage
-  const [stageCounts, setStageCounts] = useState<{ [key: string]: number }>({
-    white: 0,
-    paint: 0,
-    finish: 0,
-    pack: 0
-  });
 
   // Logic to determine which stage the current user can add to and the descriptive title
   const getCreationConfig = (): { stageId: string; label: string; multiStage?: true; cacCongDoan?: Array<'paint' | 'finish' | 'pack'> } | null => {
@@ -782,15 +775,6 @@ export function QCInspectionScreen({
       return w?.status === 'pending' || p?.status === 'pending' || f?.status === 'pending' || pk?.status === 'pending';
     });
     setInspectedModules(pending);
-
-    const counts = { white: 0, paint: 0, finish: 0, pack: 0 };
-    projectEntries.forEach(m => {
-      if (getModuleQcAggregate(m, 'white')?.status === 'pending') counts.white++;
-      if (getModuleQcAggregate(m, 'paint')?.status === 'pending') counts.paint++;
-      if (getModuleQcAggregate(m, 'finish')?.status === 'pending') counts.finish++;
-      if (getModuleQcAggregate(m, 'pack')?.status === 'pending') counts.pack++;
-    });
-    setStageCounts(counts);
   }, [projectEntries]);
 
   // Listen to external pendingQCAction triggers (e.g. from Menu QR QuickScanner screen)
@@ -828,7 +812,6 @@ export function QCInspectionScreen({
                           !Array.isArray(data?.roles) || 
                           data?.roles.length === 0;
         if (needsSync) {
-          console.log("[Self-Heal] Đồng bộ lại thông tin tài khoản người dùng trên Firestore...");
           const existingRole = data?.role;
           const existingRoles = data?.roles;
           const resolvedRoles = Array.isArray(existingRoles) && existingRoles.length > 0
@@ -1198,13 +1181,11 @@ export function QCInspectionScreen({
       // Xác định instance cụ thể từ QR
       const instances = getModuleInstances(entry);
       let targetInstance = null;
-      let targetInstanceId = '';
       let targetInstanceIndex = 0;
 
       if (qrInstanceId) {
         targetInstance = instances.find(inst => inst.instanceId === qrInstanceId || inst.id === qrInstanceId);
         if (targetInstance) {
-          targetInstanceId = targetInstance.id || targetInstance.instanceId;
           targetInstanceIndex = targetInstance.instanceIndex || 0;
         }
       }
@@ -1212,14 +1193,12 @@ export function QCInspectionScreen({
       if (!targetInstance && result.parsedModuleId) {
         targetInstance = instances.find(inst => inst.id === result.parsedModuleId || inst.instanceId === result.parsedModuleId);
         if (targetInstance) {
-          targetInstanceId = targetInstance.id || targetInstance.instanceId;
           targetInstanceIndex = targetInstance.instanceIndex || 0;
         }
       }
       // Nếu vẫn không có, và module chỉ có 1 instance → dùng instance đó
       if (!targetInstance && instances.length === 1) {
         targetInstance = instances[0];
-        targetInstanceId = targetInstance.id || targetInstance.instanceId;
         targetInstanceIndex = targetInstance.instanceIndex || 0;
       }
 
@@ -1356,12 +1335,8 @@ export function QCInspectionScreen({
         if (matched) {
           const projEntry = projectEntries.find(e => e.id === getBaseModuleId(matched.id));
           if (projEntry) {
-            let targetInstanceId = qrInstanceId;
             const insts = getModuleInstances(projEntry);
             const foundInst = insts.find(inst => inst.instanceId === qrInstanceId || inst.id === qrInstanceId);
-            if (foundInst) {
-              targetInstanceId = foundInst.id || foundInst.instanceId;
-            }
             // Hiển thị chi tiết module thay vì mở modal kiểm định
             setViewingModuleQcStage(ticket.stage);
             setViewingModuleInstanceIndex(foundInst?.instanceIndex);
@@ -1376,7 +1351,6 @@ export function QCInspectionScreen({
         const fallbackEntry = matchedEntry || getMatchedEntry(result);
 
         if (fallbackEntry) {
-          let targetInstanceId = qrInstanceId;
           const insts = getModuleInstances(fallbackEntry);
           const foundInst = insts.find(inst => inst.instanceId === qrInstanceId || inst.id === qrInstanceId);
           // Hiển thị chi tiết module thay vì mở modal kiểm định
@@ -1514,14 +1488,12 @@ export function QCInspectionScreen({
 
         // Nếu không có pending stage, tìm trong qcTickets xem module có nằm trong phiếu nào không
         let ticketStage = pendingStage;
-        let foundTicket: any = null;
         if (!ticketStage) {
           for (const ticket of qcTickets) {
             const match = (ticket.modules || []).find((m: any) =>
               m.id === entry.id || m.moduleCode === entry.moduleCode
             );
             if (match) {
-              foundTicket = ticket;
               ticketStage = QC_STAGES.find(s => s.id === ticket.stage) || null;
               break;
             }
@@ -1531,7 +1503,6 @@ export function QCInspectionScreen({
         if (ticketStage) {
           // Hiển thị chi tiết module thay vì mở modal kiểm định
           setViewingModuleQcStage(ticketStage.id);
-          let targetInstanceId = qrInstanceId;
           const insts = getModuleInstances(entry);
           const foundInst = insts.find(inst => inst.instanceId === qrInstanceId || inst.id === qrInstanceId);
           setViewingModuleInstanceIndex(foundInst?.instanceIndex);
@@ -1939,10 +1910,8 @@ export function QCInspectionScreen({
   // Thêm tất cả module loại Thùng từ dự án vào phiếu kiểm (Hoàn Thiện / Đóng gói)
 
   const handleConfirmAdd = async () => {
-    console.log("Confirming module:", confirmingModule);
     if (!confirmingModule) return;
     const canAddStageId = getCanAddStage();
-    console.log("Can add stage ID:", canAddStageId);
     if (!canAddStageId) return;
 
     const stage = QC_STAGES.find(s => s.id === canAddStageId);
@@ -1952,7 +1921,6 @@ export function QCInspectionScreen({
       setConfirmingModule(null);
       return;
     }
-    console.log("Stage to add:", stage);
 
     // Hàng Sơn: cho thêm toàn bộ cấu kiện của dự án, không cần đạt công đoạn trước
     if (stage.requiredPrev && canAddStageId !== 'paint') {
@@ -2855,7 +2823,6 @@ export function QCInspectionScreen({
 
       if (activeModuleId === entry.id) {
         setActiveModuleId(null);
-        setIsInspectionModalOpen(false);
       }
     } catch (err) {
       handleFirestoreError(err, OperationType.UPDATE, 'projects');
@@ -3337,7 +3304,6 @@ export function QCInspectionScreen({
 
       let autoPassWhiteData: any = null;
       let autoPassPaintData: any = null;
-      let autoPassFinishData: any = null;
 
       if (resolvedStatus === 'pass') {
         const makePassBuData = (stageName: string, filterFunc: (inst: any) => boolean) => {
@@ -3372,9 +3338,6 @@ export function QCInspectionScreen({
             autoPassWhiteData = makePassBuData('white', inst => inst.qcWhite?.status === 'pass');
           }
         } else if (activeInspectionStage === 'pack') {
-          if (getModuleQcAggregate(activeModule, 'finish')?.status !== 'pass') {
-            autoPassFinishData = makePassBuData('finish', inst => inst.qcFinish?.status === 'pass');
-          }
           if (getModuleQcAggregate(activeModule, 'paint')?.status !== 'pass') {
             autoPassPaintData = makePassBuData('paint', inst => inst.qcPaint?.status === 'pass');
           }
@@ -3602,7 +3565,6 @@ export function QCInspectionScreen({
   };
 
   // Thêm vào cùng với các useState khác
-  const [isInspectionModalOpen, setIsInspectionModalOpen] = useState(false);
   const [isInspectionReadOnly, setIsInspectionReadOnly] = useState(false);
   const [showCreateTicketModal, setShowCreateTicketModal] = useState(false);
   const [toast, setToast] = useState<{ message: string; type: 'success' | 'error' } | null>(null);
@@ -3774,7 +3736,6 @@ export function QCInspectionScreen({
                         let errorStageLabel = 'Không rõ';
                         let errorStageKey: 'white' | 'paint' | 'finish' | 'pack' = 'white';
                         let errorNotes = '';
-                        let failedInstIndices: number[] = [];
                         const modInsts = getModuleInstances(mod);
 
                         const aggPack = getModuleQcAggregate(mod, 'pack');
@@ -4065,7 +4026,6 @@ export function QCInspectionScreen({
                 // Fallback: tìm trong qcTickets (trường hợp phiếu vừa tạo, onSnapshot chưa cập nhật filteredTicketGroups)
                 const rawTicket = qcTickets.find(t => t.id === selectedTicketId);
                 if (rawTicket) {
-                  const stage = QC_STAGES.find(s => s.id === rawTicket.stage);
                   const totalModules = rawTicket.modules?.length || 0;
                   const passModules = rawTicket.modules?.filter((m: any) => m.status === 'pass').length || 0;
                   const failModules = rawTicket.modules?.filter((m: any) => m.status === 'fail').length || 0;
@@ -4967,7 +4927,6 @@ export function QCInspectionScreen({
               <div className="grid grid-cols-1 gap-2 flex-1">
                 {filteredSuggestions.length > 0 ? (
                   filteredSuggestions.map(module => {
-                    const instances = getModuleInstances(module);
                     const maxQty = module.quantity || 1;
 
                     // Lấy danh sách instance đã có trong phiếu (khi đang mở phiếu)
@@ -5010,7 +4969,6 @@ export function QCInspectionScreen({
                         <div className="p-2 flex flex-wrap gap-1.5">
                           {Array.from({ length: maxQty }, (_, i) => i + 1).map(idx => {
                             const isUsed = usedIndices.has(idx);
-                            const inst = instances.find(inst => inst.instanceIndex === idx);
                             return (
                               <button
                                 key={idx}

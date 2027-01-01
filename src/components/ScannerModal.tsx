@@ -43,7 +43,6 @@ export function ScannerModal({ onClose, onScan, projectEntries }: ScannerModalPr
  const videoRef = useRef<HTMLVideoElement>(null);
  const canvasRef = useRef<HTMLCanvasElement>(null);
  const fileInputRef = useRef<HTMLInputElement>(null);
- const [stream, setStream] = useState<MediaStream | null>(null);
  const [error, setError] = useState<string | null>(null);
  const [cameraReady, setCameraReady] = useState(false);
  const [tamChiTiet, setTamChiTiet] = useState<{ maDuAn: string; maTam: string; so?: number } | null>(null);
@@ -85,10 +84,8 @@ export function ScannerModal({ onClose, onScan, projectEntries }: ScannerModalPr
  for (const constraints of constraintsList) {
  try {
  if (!active) return;
- console.log("Đang tải luồng camera với cấu hình:", constraints);
  s = await navigator.mediaDevices.getUserMedia(constraints);
  if (s) {
- console.log("Khởi tạo camera thành công!");
  break;
  }
  } catch (err: any) {
@@ -116,7 +113,6 @@ export function ScannerModal({ onClose, onScan, projectEntries }: ScannerModalPr
 
  try {
  activeStreamRef.current = s;
- setStream(s);
  
  if (videoRef.current) {
  videoRef.current.srcObject = s;
@@ -144,7 +140,6 @@ export function ScannerModal({ onClose, onScan, projectEntries }: ScannerModalPr
  if (activeStreamRef.current) {
  activeStreamRef.current.getTracks().forEach(track => {
  track.stop();
- console.log("Đã dừng luồng camera:", track.label);
  });
  activeStreamRef.current = null;
  }

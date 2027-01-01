@@ -27,14 +27,7 @@ interface AuthContextType {
   xemThu: string[] | null;
   batXemThu: (vaiTro: string[]) => void;
   thoatXemThu: () => void;
-  /** Bản demo: admin xem như một người dùng cụ thể (đổi cả uid) để thử luồng duyệt theo người */
-  xemNhu: { uid: string; ten: string } | null;
-  batXemNhu: (profile: any) => void;
-  coXemNhu: boolean;
 }
-
-/** Chỉ bật ở bản demo — bản chạy thật không có chức năng nhập vai người khác */
-export const LA_BAN_DEMO = (import.meta as any).env?.VITE_BAN_DEMO === '1';
 
 /**
  * Đọc mã dự án của một tài khoản khách.
@@ -74,24 +67,18 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const anonymousReadyRef = React.useRef<(() => void) | null>(null);
 
   const [xemThu, setXemThu] = useState<string[] | null>(null);
-  const [xemNhuProfile, setXemNhuProfile] = useState<any | null>(null);
 
   // Khi xem thử: thay vai trò và bỏ quyền được chia sẻ để thấy đúng như người đó.
   // Rules của Firestore vẫn áp theo tài khoản thật, nên đây chỉ là xem giao diện.
-  const coXemNhu = LA_BAN_DEMO && roles.includes('admin');
-  const xn = coXemNhu ? xemNhuProfile : null;
   // Đổi mã vị trí đã gộp (VD Nhân viên kho → Thủ kho) để tài khoản cũ vẫn đúng quyền
-  const rolesHieuLuc = (xn ? (xn.roles?.length ? xn.roles : [xn.role || 'pending']) : xemThu ? moRongVaiTro(xemThu).roles : roles)
-    .map(maViTriHienHanh);
-  const roleHieuLuc = xn ? xn.role : xemThu ? moRongVaiTro(xemThu).role : role;
-  const profileHieuLuc = xn ? xn : xemThu && userProfile ? { ...userProfile, quyenThem: [] } : userProfile;
-  const userHieuLuc = xn && user ? ({ ...user, uid: xn.uid, displayName: xn.ten_that || xn.displayName, email: xn.email } as User) : user;
+  const rolesHieuLuc = (xemThu ? moRongVaiTro(xemThu).roles : roles).map(maViTriHienHanh);
+  const roleHieuLuc = xemThu ? moRongVaiTro(xemThu).role : role;
+  const profileHieuLuc = xemThu && userProfile ? { ...userProfile, quyenThem: [] } : userProfile;
   const duocXemThu = roles.includes('admin');
 
   const hasRole = (r: string) => rolesHieuLuc.includes(r);
-  const batXemThu = (vaiTro: string[]) => { if (duocXemThu) { setXemNhuProfile(null); setXemThu(vaiTro); } };
-  const batXemNhu = (p: any) => { if (coXemNhu) { setXemThu(null); setXemNhuProfile(p); } };
-  const thoatXemThu = () => { setXemThu(null); setXemNhuProfile(null); };
+  const batXemThu = (vaiTro: string[]) => { if (duocXemThu) setXemThu(vaiTro); };
+  const thoatXemThu = () => setXemThu(null);
 
   useEffect(() => {
     let unsubscribeRole: (() => void) | undefined;
@@ -370,7 +357,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       setUserProfile(null);
       setRoles([]);
       setXemThu(null);
-      setXemNhuProfile(null);
       setIsGuest(false);
       setGuestProjectCodes([]);
       setGuestProjectListCodes([]);
@@ -385,10 +371,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   return (
     <AuthContext.Provider value={{
-      user: userHieuLuc, role: roleHieuLuc, roles: rolesHieuLuc, userProfile: profileHieuLuc, loading, isGuest,
+      user, role: roleHieuLuc, roles: rolesHieuLuc, userProfile: profileHieuLuc, loading, isGuest,
       guestProjectCodes, guestProjectListCodes, guestProjectCount, customerLoginError, onAnonymousReady, login, logout, hasRole,
       rolesThat: roles, xemThu, batXemThu, thoatXemThu,
-      xemNhu: xn ? { uid: xn.uid, ten: xn.ten_that || xn.displayName || '' } : null, batXemNhu, coXemNhu,
     }}>
       {children}
     </AuthContext.Provider>

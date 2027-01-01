@@ -47,6 +47,18 @@ try {
 }
 
 import App from './App.tsx';
+
+// Màn hình tải theo nhu cầu: sau khi triển khai bản mới, tab đang mở có thể xin gói JS cũ đã bị thay.
+// Khi đó tải lại trang một lần để lấy bản mới (chặn lặp bằng sessionStorage).
+window.addEventListener('vite:preloadError', (e) => {
+ try {
+ const lan = Number(sessionStorage.getItem('draco_tai_lai_goi') || 0);
+ if (Date.now() - lan < 30000) return;
+ sessionStorage.setItem('draco_tai_lai_goi', String(Date.now()));
+ } catch { /* không có sessionStorage thì vẫn thử tải lại */ }
+ e.preventDefault();
+ window.location.reload();
+});
 import './index.css';
 import { AlertProvider } from './lib/AlertContext.tsx';
 import { LanguageProvider } from './lib/LanguageContext.tsx';
@@ -70,7 +82,6 @@ if ('serviceWorker' in navigator) {
  window.addEventListener('load', () => {
  navigator.serviceWorker.register('/sw.js')
  .then((reg) => {
- console.log('Service Worker registered successfully:', reg.scope);
  })
  .catch((err) => {
  console.warn('Service Worker registration failed:', err);
@@ -78,8 +89,7 @@ if ('serviceWorker' in navigator) {
  });
 }
 
-// Bản demo nạp dữ liệu đã lưu trên trình duyệt trước khi hiển thị; bản chính thức không có bước này
-Promise.resolve((globalThis as any).__demoSanSang).catch(() => {}).finally(() => createRoot(document.getElementById('root')!).render(
+createRoot(document.getElementById('root')!).render(
  <StrictMode>
  <LanguageProvider>
  <AlertProvider>
@@ -87,4 +97,4 @@ Promise.resolve((globalThis as any).__demoSanSang).catch(() => {}).finally(() =>
  </AlertProvider>
  </LanguageProvider>
  </StrictMode>,
-));
+);

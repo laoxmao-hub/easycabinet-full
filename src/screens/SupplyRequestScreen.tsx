@@ -18,7 +18,6 @@ import { taiTatCaVatTu } from '../lib/materialSources';
 import MaVatTuCopy from '../components/MaVatTuCopy';
 import { tienVN } from '../lib/projectCodes';
 import { lyDoKhongXoaVi, soPhieuTiep } from '../lib/trangThaiWbs';
-import { useDeNghiThauPhu } from '../components/DeNghiThauPhu';
 import { ChiTietDNVTCongTruong, ghiDuyetKho as ghiDuyetKhoChung } from '../components/DuyetDNVTCongTruong';
 import { db } from '../lib/firebase';
 import { useMoPhieu } from '../lib/moPhieuLienKet';
@@ -227,15 +226,12 @@ const SupplyRequestScreen: React.FC = () => {
 
   /* ---------- Đầu mục WBS phân bổ cho Mua hàng → QLDA / CHT tạo ĐNVT ---------- */
   const [boqMH, setBoqMH] = useState<any[]>([]);
-  const [cfgDuAn, setCfgDuAn] = useState<any[]>([]);
   useEffect(() => {
     const u1 = onSnapshot(collection(db, 'projectBOQ'), s2 => setBoqMH(s2.docs.map(d => ({ id: d.id, ...(d.data() as any) }))), () => setBoqMH([]));
-    const u2 = onSnapshot(collection(db, 'projectConfigs'), s2 => setCfgDuAn(s2.docs.map(d => ({ id: d.id, ...(d.data() as any) }))), () => setCfgDuAn([]));
-    return () => { u1(); u2(); };
+    return () => { u1(); };
   }, []);
 
   // Chỉ hiện dự án còn đầu mục chưa lập ĐNVT
-  const dsThauPhu = useDeNghiThauPhu();
   const klWbsMH = useMemo(() => new Map(boqMH.map(b => [b.id, { kl: Number(b.quantity) || 0, unit: b.unit }])), [boqMH]);
 
   /* ---------- Thông báo Kỹ thuật đã phát hành BOM tạm / BOM chính ---------- */
@@ -525,8 +521,6 @@ const SupplyRequestScreen: React.FC = () => {
     }));
   };
 
-  const tongCapKho = dongVT.reduce((a, b) => a + b.capTuKho, 0);
-  const tongPhaiMua = dongVT.reduce((a, b) => a + b.phaiMua, 0);
 
   const luuDeNghi = async () => {
     if (!maDuAn) return showError('Vui lòng chọn dự án.', 'Thiếu thông tin');

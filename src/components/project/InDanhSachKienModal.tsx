@@ -6,7 +6,7 @@
  * để check giao nhận thủ công. Bản in có ô vuông trống để tick tay và cột
  * ghi chú.
  */
-import React, { useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Printer, ListChecks, X } from 'lucide-react';
 import { useLanguage } from '../../lib/LanguageContext';
@@ -16,7 +16,6 @@ import {
   danhSachCumDuAn,
   danhSachLoaiCauKien,
   laPhanLoaiCongDon,
-  type DongGiaoNhan,
 } from '../../lib/danhSachGiaoNhan';
 import { getEntryType } from '../../screens/ProjectManagementScreen';
 

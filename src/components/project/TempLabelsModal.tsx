@@ -504,7 +504,6 @@ export function TempLabelsModal({ onClose, modules, projectCode }: TempLabelsMod
  }));
  await trackerBatch.commit();
 
- console.log(`[STT Tem Tạm] Đã đồng bộ và lưu STT độc lập: Thùng(${trackerData.maxStt_thung || 0}), Cánh(${trackerData.maxStt_canh_mat_ctht || 0}), Filler(${trackerData.maxStt_filler_len || 0}), Đá(${trackerData.maxStt_da || 0})`);
  }
  } catch (err) {
  console.error('[STT Tem Tạm] Lỗi khi xử lý STT:', err);
@@ -519,14 +518,6 @@ export function TempLabelsModal({ onClose, modules, projectCode }: TempLabelsMod
  return buildAndSortTree(modules);
  }, [modules]);
 
- const globalNormalInstanceMap = React.useMemo(() => {
- const map = new Map<string, number>();
- const list = getStableSortedAllNormalInstances(modules);
- list.forEach((item, idx) => {
- map.set(`${item.moduleId}_${item.instanceId}`, idx + 1);
- });
- return map;
- }, [modules]);
 
  const globalIndexMap = React.useMemo(() => {
  const map = new Map<string, number>();

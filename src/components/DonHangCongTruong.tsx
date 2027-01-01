@@ -23,7 +23,6 @@ import { VAI_TRO_LAP_DNVT_WBS } from '../lib/wbsMuaHang';
 import { congNgay, DK_RONG, duDK, quaHan, type DieuKhoanNT } from './DeNghiThauPhu';
 import { ThanhToanGK } from './ThanhToanThauPhu';
 import { taiBienBan } from '../lib/bienBanNghiemThu';
-import { batBuocTep } from '../lib/banDemo';
 import { lapHopDong, loaiHDCT, taiMauHopDong, thongTinBenB, type HopDongDon } from '../lib/hopDongCongTruong';
 import { OHopDongDon } from './OHopDongDon';
 
@@ -174,7 +173,7 @@ export const DonHangCongTruong: React.FC<{ dn: any }> = ({ dn }) => {
   const luuGN = async () => {
     if (!gnMo) return;
     if (gn.dong.every(d => !(d.slNhan > 0))) return showError('Nhập số lượng thực nhận cho ít nhất một dòng.', 'Thiếu số lượng');
-    if (batBuocTep() && !gn.tep.length) return showError('Upload ảnh phiếu giao hàng / biên bản giao nhận có chữ ký.', 'Thiếu chứng từ');
+    if (!gn.tep.length) return showError('Upload ảnh phiếu giao hàng / biên bản giao nhận có chữ ký.', 'Thiếu chứng từ');
     if (!gn.nguoiNhan.trim() || !gn.nguoiGiao.trim()) return showError('Ghi tên người nhận (công trường) và người giao (NCC).', 'Thiếu người ký');
     if (dangTai > 0) return showError('Đang tải ảnh, chờ một chút.');
     try {

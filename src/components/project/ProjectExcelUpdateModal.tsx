@@ -1,4 +1,3 @@
-import React from 'react';
 import { X } from 'lucide-react';
 import { ExcelImportScreen } from '../../screens/ExcelImportScreen';
 import { ExcelImportScreenParts } from '../../screens/ExcelImportScreenParts';

@@ -17,6 +17,3 @@ scripts/service-account*.json
 .vercel/
 .freebuff/
 .cloud-attachments/
-
-# File sinh tu dong (anh base64 cho ban demo) - GitHub bao nham secret, khong commit
-src/preview/anhQuyTrinh.ts

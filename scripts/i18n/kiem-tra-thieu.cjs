@@ -11,7 +11,7 @@ const root = path.join(__dirname, '../../src');
 const VI = /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i;
 const norm = s => s.replace(/\s+/g, ' ').trim();
 const dictSrc = fs.readFileSync(path.join(root, 'lib/i18n/enDict.ts'), 'utf8');
-const json = (name) => JSON.parse(dictSrc.split(`export const ${name}`)[1].replace(/^[^=]*=\s*/, '').replace(/;\s*(export[\s\S]*)?$/, ''));
+const json = (name) => JSON.parse(dictSrc.split(`export const ${name}`)[1].replace(/^[^=]*=\s*/, '').replace(/;\s*(export[\s\S]*)?$/, '').replace(/,(\s*[}\]])\s*$/, '$1'));
 const DICT = json('DICT'), TPL = json('TPL');
 const coDict = new Set(Object.keys(DICT).map(k => norm(k).toLowerCase()));
 const trans = fs.readFileSync(path.join(root, 'lib/translate.ts'), 'utf8');

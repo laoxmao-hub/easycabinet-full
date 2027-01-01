@@ -79,7 +79,6 @@ export function PrinterStationScreen() {
     if (!pendingJob) return;
     const job = pendingJob;
     const copies = job.copies || 4;
-    console.log('[PrinterStation] Print job:', job.packageName, 'copies:', copies, 'raw copies:', job.copies);
 
     setPrinting(true);
 

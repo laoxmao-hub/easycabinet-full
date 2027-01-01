@@ -46,4 +46,10 @@
 - Code ở `src/taiChinh/`, bố cục theo file "DRACO - Finance Management 2027": Sổ thu chi (dùng lại `FinanceTransactionScreen`, giữ đọc ảnh chuyển khoản), Thu / Chi theo hợp đồng (thay màn Công nợ khi ráp), Khoản vay, Dòng tiền (tháng thực tế + 48 tuần W1–W4), Danh mục.
 - Cây khoản mục quản trị `taiChinh/khoanMucQT.ts`: giữ mã DT/CP hiện có, mỗi mã gắn một dòng của cây (mã chi chưa có dòng → dòng riêng 2.8.x). Báo cáo thuế KQKD 01–60 không đổi.
 - Dữ liệu thêm: `contracts.duTruTuan / duTruMoc / khoanMucTC`, `financeTransactions.soHoaDon / khoanVayId`, `configs/khoanVay`, `configs/duTruDongTien`. Ghi map trong configs luôn gửi cả map (mock setDoc merge không gộp sâu).
-- Build demo riêng: `npx vite build --config vite.taichinh.config.ts && node make-taichinh.cjs` → `/mnt/user-data/outputs/draco-tai-chinh-demo.html` (kho IndexedDB riêng `draco-taichinh-demo`).
+
+## Hiệu năng tải app
+- Màn hình trong `App.tsx` nạp bằng `React.lazy` (mỗi màn một gói JS, khung chờ `KhungChoMan`). Màn mới cũng khai báo lazy; không import tĩnh màn hình (`screens/*`) từ App hay từ component luôn hiển thị (VD `TroLyQuyTrinh`), nếu không cả màn và thư viện nặng (xlsx, docx, three) bị kéo vào gói khởi động.
+- Firestore dùng `experimentalAutoDetectLongPolling` (lib/firebase.ts) — không ép long-polling.
+- Bộ nhớ đệm cấu kiện dự án ở IndexedDB (`lib/boNhoDemDuAn.ts`, hạn 7 ngày): mở app hiện ngay bản đệm rồi tải mới ở nền. Không lưu dữ liệu lớn vào localStorage (giới hạn ~5 MB).
+- Danh mục vật tư cho Quản lý kỹ thuật (3 kho `KHO_VAT_TU`) chỉ nạp khi mở tab `engineering` lần đầu; màn Kỹ thuật chờ đủ 3 kho mới dựng.
+- Không mở listener / truy vấn cả collection cho state không dùng tới; chạy `npx tsc --noEmit --noUnusedLocals -p .` phải sạch.

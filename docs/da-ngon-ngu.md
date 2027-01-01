@@ -19,4 +19,4 @@
 - AI dịch theo bảng thuật ngữ ngành (`THUAT_NGU` trong `src/lib/banDichDuLieu.ts`), giữ nguyên tên người, tên công ty, mã, kích thước.
 - **Quản trị hệ thống → Bản Dịch Dữ Liệu** (chỉ Admin, CEO): xem bản AI dịch, sửa tay, duyệt, dịch lại, xoá; nút "Dịch dữ liệu hiện có" quét toàn bộ
   dữ liệu đang có để dịch một lần. Bản đã sửa tay không bị AI ghi đè.
-- Mỗi chuỗi chỉ dịch một lần (lưu lại), nên số lượt gọi AI rất ít. Bản demo dùng dịch mô phỏng theo từ điển, không gọi AI.
+- Mỗi chuỗi chỉ dịch một lần (lưu lại), nên số lượt gọi AI rất ít.

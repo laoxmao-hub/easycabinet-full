@@ -1376,9 +1376,6 @@ export function ExcelImportScreen({ onComplete, duAnCoDinh, autoQuickMerge = tru
  ...analyzeSheet(XLSX.utils.sheet_to_json(workbook.Sheets[name], { header: 1, defval: '' }))
  }));
 
- console.log('[BOM DEBUG] Sheet analyses:', sheetAnalyses.map(s => ({
- name: s.name, module: s.hasModule, dim: s.hasDim, pack: s.hasPack, acc: s.hasAccessory
- })));
 
  // Sheet có kích thước = nền tảng (có module + kích thước)
  const dimSheet = sheetAnalyses.find(s => s.hasModule && (s.hasDim || s.hasPack));
@@ -1494,7 +1491,6 @@ export function ExcelImportScreen({ onComplete, duAnCoDinh, autoQuickMerge = tru
  }
  }
 
- console.log('[BOM DEBUG] Sheet kích thước:', dimSheet.name, '→ modules:', modulesMap.size);
 
  // ===== BƯỚC 2: Parse sheet phụ kiện → bổ sung accessories =====
  if (accSheet) {
@@ -1588,7 +1584,6 @@ export function ExcelImportScreen({ onComplete, duAnCoDinh, autoQuickMerge = tru
  }
  }
 
- console.log('[BOM DEBUG] Sau khi merge phụ kiện:', modulesMap.size, 'modules');
  }
  }
 
@@ -1609,7 +1604,6 @@ export function ExcelImportScreen({ onComplete, duAnCoDinh, autoQuickMerge = tru
  return;
  }
 
- console.log('[BOM DEBUG] modules:', finalData.length, 'with dims:', finalData.filter(d => d.width || d.depth || d.height).length, 'sample:', finalData[0]?.moduleCode, finalData[0]?.width, finalData[0]?.depth, finalData[0]?.height, finalData[0]?.pWidth, finalData[0]?.pDepth, finalData[0]?.pHeight);
  setData(finalData);
  setStep(2);
  return;

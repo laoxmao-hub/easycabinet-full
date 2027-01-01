@@ -7,7 +7,7 @@
  *    ô ý kiến (bắt buộc khi từ chối) và nút duyệt / từ chối — chỉ hiện cho người có quyền ở bước đó.
  *  - Bảng dòng vật tư / cung ứng, đối chiếu số lượng với khối lượng WBS.
  */
-import { addDoc, collection, doc, getDocs, onSnapshot, query, serverTimestamp, updateDoc, where, writeBatch } from 'firebase/firestore';
+import { addDoc, collection, doc, onSnapshot, query, serverTimestamp, updateDoc, where, writeBatch } from 'firebase/firestore';
 import { AlertTriangle, Link2, Loader2, Warehouse } from 'lucide-react';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useAlert } from '../lib/AlertContext';
@@ -96,14 +96,11 @@ export const ChiTietDNVTCongTruong: React.FC<{
   const { user, userProfile, roles } = useAuth();
   const { showSuccess, showError, showConfirm } = useAlert();
   const quyen = useQuyen();
-  const [cfg, setCfg] = useState<any>(null);
   const [dangGhi, setDangGhi] = useState(false);
   /** ĐNMH của dự án — tiến độ Mua hàng xử lý / kho nhận hàng cho phiếu chuyển Mua hàng */
   const [dnmh, setDnmh] = useState<any[]>([]);
   useEffect(() => onSnapshot(query(collection(db, 'purchaseRequests'), where('projectCode', '==', dn.projectCode)),
     s => setDnmh(s.docs.map(d => d.data())), () => setDnmh([])), [dn.projectCode]);
-  useEffect(() => onSnapshot(query(collection(db, 'projectConfigs'), where('projectCode', '==', dn.projectCode)),
-    s => setCfg(s.docs[0]?.data() || null), () => setCfg(null)), [dn.projectCode]);
 
   /* ── Đối chiếu tồn kho xưởng: phần tồn KHẢ DỤNG (ngoài phần giữ cho BOM các dự án) → phiếu đề nghị gửi Kế hoạch xưởng xuất kho ── */
   const { ds: danhMuc } = useDanhMucVatTu();

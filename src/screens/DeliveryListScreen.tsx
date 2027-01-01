@@ -88,7 +88,7 @@ export function DeliveryListScreen({ hideHeader = false, initialOrderId, onSelec
   const { user } = useAuth();
   const [orders, setOrders] = useState<ShippingOrder[]>([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const [error] = useState<string | null>(null);
   const [filter, setFilter] = useState<'all' | 'receive' | 'ship'>('all');
   const [statusFilter, setStatusFilter] = useState<'all' | 'pending' | 'completed'>('all');
   const [searchQuery, setSearchQuery] = useState('');
@@ -503,7 +503,6 @@ export function DeliveryListScreen({ hideHeader = false, initialOrderId, onSelec
           <p className="text-xs text-gray-400 max-w-xs">Nếu bạn chắc chắn link này đúng, vui lòng thử tải lại trang hoặc liên hệ quản trị viên.</p>
         </div>
       ) : filteredOrders.length > 0 ? (() => {
-        const totalPages = Math.ceil(filteredOrders.length / 10);
         const startIdx = (currentPage - 1) * 10;
         const paginatedOrders = filteredOrders.slice(startIdx, startIdx + 10);
         return (

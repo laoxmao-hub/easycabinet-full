@@ -2,7 +2,7 @@
  * Hộp thoại yêu cầu tải file lớn hơn 10 MB lên Google Drive và dán link chia sẻ.
  * Dùng khi file vượt giới hạn Cloudinary.
  */
-import React, { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { CloudUpload, ExternalLink, Link2, X } from 'lucide-react';
 
 interface HopThoaiLinkDriveProps {

@@ -45,8 +45,6 @@ import { yeuCauMoPhieu } from '../lib/moPhieuLienKet';
 import type { ProjectEntry } from '../types';
 import { giaiChiCuaPhieu } from '../lib/giaCongNgoai';
 import { buocCK, cauKienDon, choNhanTheoPKL, treHan as treHanDXT, useDonXuong, useXuongDoiTac } from '../lib/xuongDoiTac';
-import { CuaSoViec, NoiDungChungTu, NoiDungViecGiao, NutViecHeThong } from '../components/ChiTietViec';
-import { guiLienKet } from '../lib/lienKet';
 import { duyetMaVatTu } from '../lib/danhMucVatTu';
 
 /**
@@ -704,7 +702,6 @@ const MyTasksScreen: React.FC<{
 
     // Gia công ngoài (xưởng): thủ kho lập phiếu → Kế hoạch kiểm → CEO duyệt → Mua hàng lập ĐNMH / phát hành đơn
     const laNguoiLapGCN = quyen.laAdmin || quyen.duocDuyet('lap_dnvt_xuong');
-    const laNguoiDNMHGCN = quyen.laAdmin || quyen.duocDuyet('lap_dnmh_xuong');
     // BOM phát hành có mục Gia công ngoài chưa lập đề nghị
     if (laNguoiLapGCN) mucGCNChoDeNghi(bomGCN, gcn).forEach(x => them({ nguon: x,
       id: `gcn_bom_${x.projectCode}`, tieuDe: `Lập đề nghị gia công ngoài dự án ${x.projectCode}`,
@@ -933,15 +930,6 @@ const MyTasksScreen: React.FC<{
   const nhanCls = 'block text-[10px] font-black text-slate-500 uppercase tracking-widest mb-1.5';
 
   /** Mở màn xử lý của việc hệ thống; màn hỗ trợ liên kết sâu thì mở luôn đúng chứng từ */
-  const moXuLy = (v: ViecHeThong) => {
-    setChiTiet(null);
-    // Giải chi quỹ thủ kho: mở luôn form Giải chi tạm ứng (chọn khoản mua nhỏ lẻ xưởng)
-    if (v.id === 'gcn_quy_gc') { setMoDeNghiCN('giai_chi'); return; }
-    const id = v.nguon?.id ? String(v.nguon.id) : '';
-    if (id && ['supply-request', 'purchase-request', 'partner-orders', 'partner-production'].includes(v.tab)) guiLienKet(v.tab, { id });
-    else if (id && v.tab === 'construction-scope') guiLienKet(v.tab, v.id.startsWith('dntp') ? { tp: id } : v.id.startsWith('dnvt_ct') ? { dnvt: id } : {});
-    onNavigateToTab?.(v.tab);
-  };
 
   const theViec = (v: ViecGiao, choToi: boolean) => {
     const tre = v.trangThai !== 'xong' && v.hanChot && v.hanChot < new Date().toISOString().slice(0, 10);

@@ -5,7 +5,7 @@
  *    quy tắc nghiệp vụ; trích dẫn bước [[buoc:bom.8]] và màn [[man:payment]] → hiện ảnh minh hoạ và nút mở màn.
  *  - Dữ liệu thật: mô hình yêu cầu công cụ (tìm chứng từ, việc của tôi, tổng quan dự án), trình duyệt chạy bằng
  *    quyền của người hỏi (lib/troLy/congCu.ts) rồi gửi kết quả lên. Trợ lý chỉ đọc, không thao tác thay người dùng.
- *  - Bản demo / máy chủ chưa có GEMINI_API_KEY / lỗi mạng: chế độ không AI (lib/troLy/cucBo.ts).
+ *  - Máy chủ chưa có GEMINI_API_KEY / lỗi mạng: chế độ không AI (lib/troLy/cucBo.ts).
  */
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Bot, ExternalLink, Loader2, RotateCcw, Search, Send, X } from 'lucide-react';
@@ -15,15 +15,14 @@ import { moManLienKet } from '../lib/lienKet';
 import { TRO_LY, timBuoc, type Ngu } from '../lib/troLy/kienThuc';
 import { chayCongCu, type NguCanhCongCu, type ViecTroLy } from '../lib/troLy/congCu';
 import { traLoiCucBo } from '../lib/troLy/cucBo';
-import MyTasksScreen from '../screens/MyTasksScreen';
+/** Màn Công việc (dùng ẩn để lấy danh sách việc) — tải khi cần, không kéo cả màn vào gói khởi động */
+const MyTasksScreen = React.lazy(() => import('../screens/MyTasksScreen'));
 import { urlAnhQuyTrinh } from '../lib/anhQuyTrinh';
 
 interface TinNhan { vai: 'nguoi' | 'tro_ly'; text: string; daTra?: string[]; cucBo?: boolean; loi?: boolean }
 type Phan = { text?: string; functionCall?: { name: string; args?: any; id?: string }; functionResponse?: any; thoughtSignature?: string };
 type NoiDung = { role: 'user' | 'model'; parts: Phan[] };
 
-/** Bản demo không có máy chủ AI → chế độ không AI. (Kiểm thử vòng gọi công cụ trên demo: localStorage troLyThuAI = '1') */
-const BAN_DEMO = (import.meta as any).env?.VITE_BAN_DEMO === '1' && (() => { try { return localStorage.getItem('troLyThuAI') !== '1'; } catch { return true; } })();
 const VONG_TOI_DA = 5;
 
 export default function TroLyQuyTrinh({ tabDuoc, tenTab, manHienTai }: { tabDuoc: string[]; tenTab: Record<string, string>; manHienTai: string }) {
@@ -35,7 +34,7 @@ export default function TroLyQuyTrinh({ tabDuoc, tenTab, manHienTai }: { tabDuoc
   const [tin, setTin] = useState<TinNhan[]>([]);
   const [o, setO] = useState('');
   const [dang, setDang] = useState(false);
-  const [aiTat, setAiTat] = useState(BAN_DEMO);
+  const [aiTat, setAiTat] = useState(false);
   const lichSu = useRef<NoiDung[]>([]);
   const cuon = useRef<HTMLDivElement>(null);
   const tabSet = useRef(new Set<string>());
@@ -190,7 +189,7 @@ export default function TroLyQuyTrinh({ tabDuoc, tenTab, manHienTai }: { tabDuoc
   if (!user) return null;
   return (
     <>
-      {canViec && <MyTasksScreen chiLayViec={nhanViec} />}
+      {canViec && <React.Suspense fallback={null}><MyTasksScreen chiLayViec={nhanViec} /></React.Suspense>}
       {!mo && (
         <button type="button" onClick={() => setMo(true)} title={U('ten')} data-nut-tro-ly
           className="fixed z-[90] right-4 bottom-24 lg:bottom-14 flex items-center gap-2 pl-3 pr-4 h-11 rounded-full bg-indigo-600 text-white shadow-lg hover:bg-indigo-700 cursor-pointer">

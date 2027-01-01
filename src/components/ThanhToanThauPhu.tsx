@@ -26,7 +26,7 @@ import { moTepHoSoDuAn } from '../lib/engineeringData';
 import { db } from '../lib/firebase';
 import { tienVN } from '../lib/projectCodes';
 import { soPhieuTiep } from '../lib/trangThaiWbs';
-import { batBuocHoSoDNTT } from '../lib/banDemo';
+import { batBuocHoSoDNTT } from '../lib/quyDinhChungTu';
 import { soanNoiDungCK, type DuAnCK, type NccCK } from '../lib/noiDungChuyenKhoan';
 import { RotateCcw } from 'lucide-react';
 

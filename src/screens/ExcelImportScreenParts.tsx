@@ -4,12 +4,11 @@
  */
 
 import React, { useState, useEffect, useMemo, useRef } from 'react';
-import { motion } from 'motion/react';
-import { FileSpreadsheet, X, Upload, Table as TableIcon, Loader2, CheckCircle, ArrowLeft, RefreshCw, PlusCircle, Trash2, Plus, Settings, Eye, ChevronDown, ChevronUp, Check, AlertCircle, Download, Search } from 'lucide-react';
-import { collection, addDoc, serverTimestamp, writeBatch, doc, setDoc, query, where, getDocs, orderBy, limit, getDoc, onSnapshot } from 'firebase/firestore';
+import { FileSpreadsheet, X, Upload, Table as TableIcon, Loader2, CheckCircle, ArrowLeft, RefreshCw, PlusCircle, Trash2, Plus, Settings, Eye, Check, AlertCircle, Download, Search } from 'lucide-react';
+import { collection, addDoc, serverTimestamp, writeBatch, doc, setDoc, getDocs, getDoc, onSnapshot } from 'firebase/firestore';
 import { useAuth } from '../lib/AuthContext';
 import { buildProjectCode } from '../lib/codeUtils';
-import { COT_BOM_VAT_TU, taiFormMauBOM, taiFormMauBOMVatTu, taiFormMauCauKienMoi, taiFormMauCheckList } from '../lib/projectTemplate';
+import { taiFormMauBOM, taiFormMauBOMVatTu, taiFormMauCauKienMoi, taiFormMauCheckList } from '../lib/projectTemplate';
 import { db, handleFirestoreError, OperationType } from '../lib/firebase';
 import * as XLSX from 'xlsx';
 import { formatProjectName } from '../lib/formatters';
@@ -28,12 +27,6 @@ const makeShelfModuleCode = (parentCode: string): string => {
  return `Đợt di động_${parentCode}`;
 };
 
-// Bộ lọc tên cấu kiện bỏ qua khi nhập Excel
-const SKIP_PATTERNS = ["Nóc_", "Hậu_", "Đáy_", "Chặn cánh_", "Chặn_", "Giằng nóc_", "Hông trái_", "Hông phải_", "Mặt_", "HK mặt", "Hk mặt", "mặt hỗ trợ", "mặt sau", "mặt trước", "mặt fix", "tăng dày", "hậu hk", "hông phải hk", "hông trái hk", "chân tăng", "tay nắm", "mặt hk"];
-const shouldSkipPart = (name: string): boolean => {
- const cleanName = name.trim().toLowerCase();
- return SKIP_PATTERNS.some(pattern => cleanName.includes(pattern.toLowerCase()));
-};
 
 /**
  * Bộ lọc đầu nguồn của Excel cấu kiện — danh sách từ khoá tên ĐƯỢC NHẬN.
@@ -1106,7 +1099,7 @@ export function ExcelImportScreenParts({ onComplete, initialProject, onlyImportT
  /** Nhập mới: chỉ tạo module chưa có, giữ nguyên module đã có (không chép đè, không xoá). */
  createOnly?: boolean,
 }) {
- const { user, role, roles, userProfile, hasRole } = useAuth();
+ const { user, userProfile, hasRole } = useAuth();
  const [data, setData] = useState<any[]>([]);
  const [accumulatedData, setAccumulatedData] = useState<any[]>([]);
  const [accumulatedSources, setAccumulatedSources] = useState<{ type: string; label: string; count: number }[]>([]);
@@ -1688,14 +1681,6 @@ export function ExcelImportScreenParts({ onComplete, initialProject, onlyImportT
  };
 
 
- const handleUpdateRow = (index: number, field: string, value: any) => {
- setData(prev => prev.map((row, idx) => {
- if (idx === index) {
- return { ...row, [field]: value };
- }
- return row;
- }));
- };
 
  const handleAddRow = () => {
  const newRow = {
@@ -1715,9 +1700,6 @@ export function ExcelImportScreenParts({ onComplete, initialProject, onlyImportT
  setData(prev => [...prev, newRow]);
  };
 
- const handleDeleteRow = (index: number) => {
-  setData(prev => prev.filter((_, idx) => idx !== index));
- };
 
  const handleDeleteRowById = (rowId: string) => {
   setData(prev => prev.filter(r => r.id !== rowId));
@@ -2236,9 +2218,6 @@ export function ExcelImportScreenParts({ onComplete, initialProject, onlyImportT
  ...analyzeSheet(XLSX.utils.sheet_to_json(workbook.Sheets[name], { header: 1, defval: '' }))
  }));
 
- console.log('[BOM DEBUG] Sheet analyses:', sheetAnalyses.map(s => ({
- name: s.name, module: s.hasModule, dim: s.hasDim, pack: s.hasPack, acc: s.hasAccessory
- })));
 
  // Sheet có kích thước = nền tảng (có module + kích thước)
  const dimSheet = sheetAnalyses.find(s => s.hasModule && (s.hasDim || s.hasPack));
@@ -2354,7 +2333,6 @@ export function ExcelImportScreenParts({ onComplete, initialProject, onlyImportT
  }
  }
 
- console.log('[BOM DEBUG] Sheet kích thước:', dimSheet.name, '→ modules:', modulesMap.size);
 
  // ===== BƯỚC 2: Parse sheet phụ kiện → bổ sung accessories =====
  if (accSheet) {
@@ -2458,7 +2436,6 @@ export function ExcelImportScreenParts({ onComplete, initialProject, onlyImportT
  }
  }
 
- console.log('[BOM DEBUG] Sau khi merge phụ kiện:', modulesMap.size, 'modules');
  }
  }
 
@@ -2479,7 +2456,6 @@ export function ExcelImportScreenParts({ onComplete, initialProject, onlyImportT
  return;
  }
 
- console.log('[BOM DEBUG] modules:', finalData.length, 'with dims:', finalData.filter(d => d.width || d.depth || d.height).length, 'sample:', finalData[0]?.moduleCode, finalData[0]?.width, finalData[0]?.depth, finalData[0]?.height, finalData[0]?.pWidth, finalData[0]?.pDepth, finalData[0]?.pHeight);
  setData(finalData);
  setStep(2);
  return;

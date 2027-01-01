@@ -1,12 +1,13 @@
 import { initializeApp } from "firebase/app";
 import { getAuth, GoogleAuthProvider } from "firebase/auth";
-import { initializeFirestore, doc, getDocFromServer, persistentLocalCache, persistentMultipleTabManager, getFirestore } from "firebase/firestore";
+import { initializeFirestore, doc, persistentLocalCache, persistentMultipleTabManager, getFirestore } from "firebase/firestore";
 import firebaseConfig from "@/firebase-applet-config.json";
 
 // Initialize Firebase
 const app = initializeApp(firebaseConfig);
 
-// Initialize Services with long-polling enabled to avoid WebSocket connection blocks inside sandboxed runtimes/iframes
+// Kết nối Firestore: tự dò — dùng kênh luồng (nhanh) khi mạng cho phép, chỉ chuyển sang long-polling
+// khi proxy / iframe chặn. Trước đây ép long-polling cho mọi máy nên mỗi listener đều chậm.
 const firestoreDbId = (firebaseConfig as any).firestoreDatabaseId && (firebaseConfig as any).firestoreDatabaseId !== "(default)"
  ? (firebaseConfig as any).firestoreDatabaseId
  : undefined;
@@ -16,7 +17,7 @@ const firestoreDbId = (firebaseConfig as any).firestoreDatabaseId && (firebaseCo
 let dbInstance;
 try {
  const firestoreSettings = {
- experimentalForceLongPolling: true,
+ experimentalAutoDetectLongPolling: true,
  cache: persistentLocalCache({
  tabManager: persistentMultipleTabManager(),
  }),
@@ -29,7 +30,7 @@ try {
  console.warn("Failed to initialize Firestore with persistentLocalCache (likely due to third-party storage restrictions in mobile iframe). Falling back to non-cached settings.", error);
  try {
  const fallbackSettings = {
- experimentalForceLongPolling: true
+ experimentalAutoDetectLongPolling: true
  };
  dbInstance = firestoreDbId
  ? initializeFirestore(app, fallbackSettings, firestoreDbId)
@@ -140,23 +141,6 @@ export function handleFirestoreError(error: unknown, operationType: OperationTyp
  throw new Error(JSON.stringify(errInfo));
 }
 
-// Test Connection
-async function testConnection() {
- try {
- // We try to read a doc to ensure Firestore is reachable
- await getDocFromServer(doc(db, 'test', 'connection'));
- } catch (error: any) {
- // Only warn if truly offline or config is fundamentally broken
- if (error.message?.includes('the client is offline') || error.code === 'unavailable') {
- console.warn("Firebase check: Client seems offline or service is unavailable. This is often normal during initial load or dev refresh.");
- } else {
- // Permission denied or other errors are fine, it means we reached the server
- console.log("Firebase check: Connection verified (Server reached).");
- }
- }
-}
-
-testConnection();
 
 // ── Customers CRUD ──────────────────────────────────────────────
 

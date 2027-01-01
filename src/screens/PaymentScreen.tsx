@@ -24,7 +24,7 @@ import { daThanhToan as daTTHopDong, ganGiaoDich, giaTriHienHanh, hopDongCuaPO, 
 import { choDuyetHaiBen, daDuyetHaiBen, mienHopDong } from '../lib/trangThaiMuaHang';
 import { CLOUDINARY_MAX_FILE_BYTES, hasCloudinaryConfig, uploadFileToCloudinary } from '../lib/cloudinary';
 import { useHopThoaiLinkDrive } from '../components/HopThoaiLinkDrive';
-import { batBuocHoSoDNTT } from '../lib/banDemo';
+import { batBuocHoSoDNTT } from '../lib/quyDinhChungTu';
 
 /* ---------- Kiểu dữ liệu ---------- */
 
@@ -180,7 +180,7 @@ const PaymentScreen: React.FC = () => {
   const [keHoach, setKeHoach] = useState('');
   const [hinhThuc, setHinhThuc] = useState('Chuyển khoản');
   /** Khoản mục hạch toán khi chi tiền, mặc định chi phí vật tư */
-  const [khoanMucChi, setKhoanMucChi] = useState('CPNVLNC');
+  const [khoanMucChi] = useState('CPNVLNC');
 
   // Hợp đồng NCC và sổ thu chi: để gắn ĐNTT vào hợp đồng và biết giá trị còn lại
   const [hopDongs, setHopDongs] = useState<HopDong[]>([]);

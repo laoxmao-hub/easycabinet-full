@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-export type Tab = 'stats' | 'management' | 'excel' | 'delivery' | 'timeline' | 'packing' | 'loading' | 'inventory' | 'outsourcing' | 'outsourcing-contracts' | 'partner-orders' | 'partner-production' | 'partner-factories' | 'users' | 'scanner' | 'qc' | 'filter' | 'extensions' | 'planning' | 'customers'
+export type Tab = 'stats' | 'management' | 'delivery' | 'packing' | 'loading' | 'inventory' | 'outsourcing' | 'outsourcing-contracts' | 'partner-orders' | 'partner-production' | 'partner-factories' | 'users' | 'scanner' | 'qc' | 'planning' | 'customers'
   // Phân hệ chuỗi cung ứng
   | 'supply-request' | 'purchase-request' | 'supplier-orders' | 'finance-transactions' | 'finance-receipts' | 'finance-payments' | 'finance-loans' | 'cash-flow' | 'debts' | 'budget' | 'financial-report' | 'production-orders' | 'project-registry' | 'payment' | 'goods-receipt'
   // Phân hệ quản trị doanh nghiệp

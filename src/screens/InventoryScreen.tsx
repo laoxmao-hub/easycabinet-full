@@ -7,7 +7,7 @@ import NhanCanGiao from '../components/NhanCanGiao';
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { createPortal } from 'react-dom';
-import { Boxes, Plus, Search, Trash2, Package, Loader2, Save, X, BarChart3, ArrowDownLeft, ArrowUpRight, History, Download, User, CheckCircle2, AlertTriangle, Building, FileText, Info, Tag, RefreshCw, FileSpreadsheet, Upload, CheckSquare, Edit3, Power, Pencil, RotateCcw, ChevronRight, Lock, Unlock, Send, Zap, ClipboardCheck, MessageSquare, Truck, Paperclip, ImageIcon, Printer, Copy, Check, Eye, EyeOff } from 'lucide-react';
+import { Boxes, Plus, Search, Trash2, Package, Loader2, Save, X, BarChart3, ArrowDownLeft, ArrowUpRight, History, Download, User, CheckCircle2, AlertTriangle, Building, FileText, Info, Tag, RefreshCw, FileSpreadsheet, Upload, CheckSquare, Edit3, Power, Pencil, RotateCcw, ChevronRight, Lock, Unlock, Send, Zap, ClipboardCheck, MessageSquare, Truck, Paperclip, ImageIcon, Printer, Eye, EyeOff } from 'lucide-react';
 import { 
  collection, addDoc, serverTimestamp, deleteDoc, doc, updateDoc, getDoc, setDoc, 
  onSnapshot, query, orderBy, limit, getDocs, writeBatch, where, getCountFromServer, startAfter 
@@ -1534,9 +1534,6 @@ export function InventoryScreen({ projectEntries, projectPanelsByCode, loading: 
  errors: string[];
  } | null>(null);
 
- // Mã vật tư vừa sao chép — đổi biểu tượng thành dấu ✓ trong 1,5 giây
- const [maVuaChep, setMaVuaChep] = useState<string>('');
- const henXoaMaVuaChep = useRef<ReturnType<typeof setTimeout> | null>(null);
  // Cập nhật mã mới cho vật tư còn mã cũ MAT-xxxxx mà bảng quy đổi chưa có
  const [suaMa, setSuaMa] = useState<{ ma: string; moi: string } | null>(null);
  const [dangLuuMa, setDangLuuMa] = useState(false);
@@ -1566,14 +1563,6 @@ export function InventoryScreen({ projectEntries, projectPanelsByCode, loading: 
  } finally { setDangLuuMa(false); }
  };
 
- const chepMaVatTu = (ma: string) => {
- if (!ma) return;
- // Hiện dấu ✓ ngay khi bấm (trình duyệt có thể chặn clipboard mà không báo)
- setMaVuaChep(ma);
- if (henXoaMaVuaChep.current) clearTimeout(henXoaMaVuaChep.current);
- henXoaMaVuaChep.current = setTimeout(() => setMaVuaChep(''), 1500);
- navigator.clipboard?.writeText(ma).catch(() => {});
- };
 
  // Phản hồi người dùng
  const [feedback, setFeedback] = useState<{ success: boolean; msg: string } | null>(null);
@@ -3466,9 +3455,8 @@ export function InventoryScreen({ projectEntries, projectPanelsByCode, loading: 
 
   if (doiTen) {
    await updateDoc(doc(db, kho, mat.id), { name: tenMoi });
-   let soBanDanhMuc = 0;
    try {
-    soBanDanhMuc = await syncMaterialCatalogName(
+    await syncMaterialCatalogName(
      [mat.code, (mat as any).maMoi, maHienThiCuaVatTu(mat)],
      tenMoi,
      { kho, id: mat.id },
@@ -3476,8 +3464,7 @@ export function InventoryScreen({ projectEntries, projectPanelsByCode, loading: 
    } catch (err) {
     console.warn('[ĐỒNG BỘ EXCEL] Không đồng bộ được danh mục song sinh:', err);
    }
-   const synced = await syncMaterialNameToDocuments({ id: mat.id, code: mat.code }, tenMoi);
-   console.log(`[ĐỒNG BỘ EXCEL] ${maRaw}: đổi tên "${tenCu}" → "${tenMoi}" (${synced.transactions} giao dịch, ${synced.tickets} phiếu, ${soBanDanhMuc} bản danh mục).`);
+   await syncMaterialNameToDocuments({ id: mat.id, code: mat.code }, tenMoi);
    mat.name = tenMoi;
   }
   if (doiNhom) {
@@ -7879,7 +7866,6 @@ projectEntries.forEach(entry => {
        <div className="px-4 py-3 flex flex-wrap gap-1.5">
         {req.items?.map((it: any, i: number) => {
          const itemName = it.name || it.materialName;
-         const mItem = timVatTuCuaDong(it);
          return (
           <span key={i} className="inline-flex items-center gap-1.5 bg-white border border-slate-200 rounded-lg px-2.5 py-1 text-[10px] font-bold">
            <span className="text-slate-800 uppercase">{itemName}</span>

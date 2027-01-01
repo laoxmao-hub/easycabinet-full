@@ -18,66 +18,75 @@ import { locPhieuLenHangTheoKhach } from './lib/phamViKhach';
 import { useLanguage } from './lib/LanguageContext';
 import { db, handleFirestoreError, OperationType } from './lib/firebase';
 import { setProjectEntriesCache } from './lib/dualWrite';
+import { coBoNhoDem, docBoNhoDem, ghiBoNhoDem, xoaBoNhoDem } from './lib/boNhoDemDuAn';
 
 // Types
 import { Tab, StockItem, ProjectEntry, UserProfile, BusinessNotification, getModuleQcAggregate, laCKDoiTac, laPhanLoaiXDT } from './types';
 
 // Screens
-import { PackingScreen } from './screens/PackingScreen';
-import { LoadingScreen } from './screens/LoadingScreen';
-import { ManagementScreen } from './screens/ProjectManagementScreen';
-import { DeliveryReceiptScreen } from './screens/DeliveryReceiptScreen';
 import { LoginScreen } from './screens/LoginScreen';
 import ChoPhepPlugin from './components/ChoPhepPlugin';
 import { docYeuCauPlugin, xoaYeuCauPlugin } from './lib/ketNoiPlugin';
-import { InventoryScreen } from './screens/InventoryScreen';
-import { OutsourcingScreen } from './screens/OutsourcingScreen';
-import PartnerOrderScreen, { PartnerFactoryScreen } from './screens/PartnerOrderScreen';
 import { locCauKienXuong, usePhamViXuong } from './lib/xuongDoiTac';
-import { UserManagementScreen } from './screens/UserManagementScreen';
-import { CustomersScreen } from './screens/CustomersScreen';
-import { QuickScannerScreen } from './screens/QuickScannerScreen';
-import { QCInspectionScreen } from './screens/QCInspectionScreen';
-import { ExtensionsScreen } from './screens/ExtensionsScreen';
-import { ModuleFilterScreen } from './screens/ModuleFilterScreen';
-import { StatsScreen } from './screens/StatsScreen';
-import { PlanningScreen } from './screens/PlanningScreen';
-import ModuleScaffoldScreen from './screens/ModuleScaffoldScreen';
-import CustomerDataScreen from './screens/CustomerDataScreen';
-import DataIntegrityScreen from './screens/DataIntegrityScreen';
-import DataTranslationScreen from './screens/DataTranslationScreen';
-import SupplyRequestScreen from './screens/SupplyRequestScreen';
-import PurchaseRequestScreen from './screens/PurchaseRequestScreen';
-import SupplierScreen from './screens/SupplierScreen';
-import SupplierOrderScreen from './screens/SupplierOrderScreen';
-import GoodsReceiptScreen from './screens/GoodsReceiptScreen';
-import QualityDossierScreen from './screens/QualityDossierScreen';
-import ContractScreen from './screens/ContractScreen';
-import ExportSummaryScreen from './screens/ExportSummaryScreen';
-import HrBusinessTripScreen from './screens/HrBusinessTripScreen';
-import PersonalRequestScreen from './screens/PersonalRequestScreen';
-import PaymentScreen from './screens/PaymentScreen';
-import FinanceTransactionScreen from './screens/FinanceTransactionScreen';
-import ManTaiChinhApp from './taiChinh/ManTaiChinhApp';
-import BudgetScreen from './screens/BudgetScreen';
-import ProjectRegistryScreen from './screens/ProjectRegistryScreen';
-import MaterialCatalogScreen from './screens/MaterialCatalogScreen';
-import ConstructionScopeScreen from './screens/ConstructionScopeScreen';
-import ConstructionLogScreen from './screens/ConstructionLogScreen';
-import SiteReceiptScreen from './screens/SiteReceiptScreen';
-import MyTasksScreen from './screens/MyTasksScreen';
-import QcKpiScreen from './screens/QcKpiScreen';
-import HrEmployeeScreen from './screens/HrEmployeeScreen';
-import HrAttendanceScreen from './screens/HrAttendanceScreen';
-import HrPayrollScreen from './screens/HrPayrollScreen';
-import HrOfficeScreen from './screens/HrOfficeScreen';
-import HrCatalogScreen from './screens/HrCatalogScreen';
 import { timVaiTro, useQuyen } from './lib/phanQuyen';
-import ConstructionProgressScreen from './screens/ConstructionProgressScreen';
 import { useDuAnKhaiBao } from './lib/duAnKhaiBao';
 import { datBangQuyDoiToanCuc } from './lib/maVatTuHienThi';
 import { gopVatTuTheoMa, KHO_VAT_TU } from './lib/materialSources';
 // Phân hệ Kỹ thuật là màn nặng nhất — tách gói riêng, tải khi cần
+// Các màn hình tải theo nhu cầu (mỗi màn một gói JS riêng) — lần đầu mở app chỉ tải khung + màn đang xem
+/** Khung chờ trong lúc tải gói JS của một màn */
+const KhungChoMan = () => (
+  <div className="flex items-center justify-center py-24 text-slate-400 gap-2 text-sm" data-khung-cho-man>
+    <Loader2 size={18} className="animate-spin" /> Đang mở màn hình…
+  </div>
+);
+const PackingScreen = React.lazy(() => import('./screens/PackingScreen').then(m => ({ default: m.PackingScreen })));
+const LoadingScreen = React.lazy(() => import('./screens/LoadingScreen').then(m => ({ default: m.LoadingScreen })));
+const ManagementScreen = React.lazy(() => import('./screens/ProjectManagementScreen').then(m => ({ default: m.ManagementScreen })));
+const DeliveryReceiptScreen = React.lazy(() => import('./screens/DeliveryReceiptScreen').then(m => ({ default: m.DeliveryReceiptScreen })));
+const InventoryScreen = React.lazy(() => import('./screens/InventoryScreen').then(m => ({ default: m.InventoryScreen })));
+const OutsourcingScreen = React.lazy(() => import('./screens/OutsourcingScreen').then(m => ({ default: m.OutsourcingScreen })));
+const PartnerOrderScreen = React.lazy(() => import('./screens/PartnerOrderScreen'));
+const PartnerFactoryScreen = React.lazy(() => import('./screens/PartnerOrderScreen').then(m => ({ default: m.PartnerFactoryScreen })));
+const UserManagementScreen = React.lazy(() => import('./screens/UserManagementScreen').then(m => ({ default: m.UserManagementScreen })));
+const CustomersScreen = React.lazy(() => import('./screens/CustomersScreen').then(m => ({ default: m.CustomersScreen })));
+const QuickScannerScreen = React.lazy(() => import('./screens/QuickScannerScreen').then(m => ({ default: m.QuickScannerScreen })));
+const QCInspectionScreen = React.lazy(() => import('./screens/QCInspectionScreen').then(m => ({ default: m.QCInspectionScreen })));
+const ExtensionsScreen = React.lazy(() => import('./screens/ExtensionsScreen').then(m => ({ default: m.ExtensionsScreen })));
+const ModuleFilterScreen = React.lazy(() => import('./screens/ModuleFilterScreen').then(m => ({ default: m.ModuleFilterScreen })));
+const StatsScreen = React.lazy(() => import('./screens/StatsScreen').then(m => ({ default: m.StatsScreen })));
+const PlanningScreen = React.lazy(() => import('./screens/PlanningScreen').then(m => ({ default: m.PlanningScreen })));
+const ModuleScaffoldScreen = React.lazy(() => import('./screens/ModuleScaffoldScreen'));
+const CustomerDataScreen = React.lazy(() => import('./screens/CustomerDataScreen'));
+const DataIntegrityScreen = React.lazy(() => import('./screens/DataIntegrityScreen'));
+const DataTranslationScreen = React.lazy(() => import('./screens/DataTranslationScreen'));
+const SupplyRequestScreen = React.lazy(() => import('./screens/SupplyRequestScreen'));
+const PurchaseRequestScreen = React.lazy(() => import('./screens/PurchaseRequestScreen'));
+const SupplierScreen = React.lazy(() => import('./screens/SupplierScreen'));
+const SupplierOrderScreen = React.lazy(() => import('./screens/SupplierOrderScreen'));
+const GoodsReceiptScreen = React.lazy(() => import('./screens/GoodsReceiptScreen'));
+const QualityDossierScreen = React.lazy(() => import('./screens/QualityDossierScreen'));
+const ContractScreen = React.lazy(() => import('./screens/ContractScreen'));
+const ExportSummaryScreen = React.lazy(() => import('./screens/ExportSummaryScreen'));
+const HrBusinessTripScreen = React.lazy(() => import('./screens/HrBusinessTripScreen'));
+const PersonalRequestScreen = React.lazy(() => import('./screens/PersonalRequestScreen'));
+const PaymentScreen = React.lazy(() => import('./screens/PaymentScreen'));
+const FinanceTransactionScreen = React.lazy(() => import('./screens/FinanceTransactionScreen'));
+const ManTaiChinhApp = React.lazy(() => import('./taiChinh/ManTaiChinhApp'));
+const BudgetScreen = React.lazy(() => import('./screens/BudgetScreen'));
+const ProjectRegistryScreen = React.lazy(() => import('./screens/ProjectRegistryScreen'));
+const MaterialCatalogScreen = React.lazy(() => import('./screens/MaterialCatalogScreen'));
+const ConstructionScopeScreen = React.lazy(() => import('./screens/ConstructionScopeScreen'));
+const ConstructionLogScreen = React.lazy(() => import('./screens/ConstructionLogScreen'));
+const SiteReceiptScreen = React.lazy(() => import('./screens/SiteReceiptScreen'));
+const MyTasksScreen = React.lazy(() => import('./screens/MyTasksScreen'));
+const QcKpiScreen = React.lazy(() => import('./screens/QcKpiScreen'));
+const HrEmployeeScreen = React.lazy(() => import('./screens/HrEmployeeScreen'));
+const HrAttendanceScreen = React.lazy(() => import('./screens/HrAttendanceScreen'));
+const HrPayrollScreen = React.lazy(() => import('./screens/HrPayrollScreen'));
+const HrOfficeScreen = React.lazy(() => import('./screens/HrOfficeScreen'));
+const HrCatalogScreen = React.lazy(() => import('./screens/HrCatalogScreen'));
+const ConstructionProgressScreen = React.lazy(() => import('./screens/ConstructionProgressScreen'));
 const EngineeringScreenRaw = React.lazy(() => import('./screens/EngineeringScreen'));
 // Hướng dẫn quy trình: màn nặng (dữ liệu + ảnh) — tách gói riêng
 const ProcessGuideScreen = React.lazy(() => import('./screens/ProcessGuideScreen'));
@@ -156,7 +165,7 @@ function docOrderIdTuUrl(): string | null {
 }
 
 function MainScreen() {
-  const { user, role, roles, hasRole, isGuest, guestProjectCodes, guestProjectCount, userProfile, xemThu, xemNhu, thoatXemThu } = useAuth();
+  const { user, role, roles, isGuest, guestProjectCodes, guestProjectCount, userProfile, xemThu, thoatXemThu } = useAuth();
 
   /**
    * Tài khoản công trường = tài khoản khách có customers.type === 'worksite'.
@@ -165,7 +174,6 @@ function MainScreen() {
    */
   const laCongTruong = isGuest && (userProfile as any)?.type === 'worksite';
   const { lang, setLang, t } = useLanguage();
-  const isAdmin = hasRole('admin');
   const quyen = useQuyen();
   const duocVao = (item: any) => !!item && quyen.duocVaoTab(item.id, item.roles || []);
   const [activeTab, setActiveTab] = useState<Tab>(() => docNavTuUrl() || (docOrderIdTuUrl() ? 'delivery' : 'stats'));
@@ -179,7 +187,6 @@ function MainScreen() {
   const [selectedPackingId, setSelectedPackingId] = useState<string | null>(null);
   const [focusModuleName, setFocusModuleName] = useState<string | null>(null);
   const [focusInstanceIndex, setFocusInstanceIndex] = useState<number | null>(null);
-  const [isPackingEditing, setIsPackingEditing] = useState(false);
   // Phiếu lên hàng cần mở thẳng khi điều hướng nội bộ từ chi tiết cấu kiện
   const [selectedLoadingPklId, setSelectedLoadingPklId] = useState<string | null>(() => docPklTuUrl().id);
   /** id PKL của lần ghi URL trước — dùng để biết lần mở phiếu mới (push history) */
@@ -200,10 +207,7 @@ function MainScreen() {
   const [selectedOrderId, setSelectedOrderId] = useState<string | null>(() => docOrderIdTuUrl());
   const [isBackgroundLoadingProjects, setIsBackgroundLoadingProjects] = useState(() => {
     // Nếu có cache → không cần chờ load → QR button hoạt động ngay
-    try {
-      const ts = Number(localStorage.getItem('easycabinet_project_entries_ts') || 0);
-      return !(Date.now() - ts <= 60 * 60 * 1000);
-    } catch { return true; }
+    return !coBoNhoDem();
   });
 
   // Real-time navigation badges state
@@ -349,7 +353,6 @@ function MainScreen() {
       }));
       setSelectedProject(null);
       setSelectedPackingId(null);
-      setIsPackingEditing(false);
       setSelectedOrderId(null);
     } else {
       setActiveTab(tabId);
@@ -407,7 +410,6 @@ function MainScreen() {
         setSelectedPackingId(detail.packingListId);
         setFocusModuleName(detail.moduleName ?? null);
         setFocusInstanceIndex(detail.instanceIndex ?? null);
-        setIsPackingEditing(false);
         setActiveTab('packing');
         return;
       }
@@ -539,33 +541,8 @@ function MainScreen() {
   // === projectConfigs: load modules on-demand ===
   const tabsWithoutModules: Tab[] = ['users'];
 
-  // --- localStorage cache helpers ---
-  const PROJECT_CACHE_KEY = 'easycabinet_project_entries_cache';
-  const PROJECT_CACHE_TS_KEY = 'easycabinet_project_entries_ts';
-  const CACHE_MAX_AGE_MS = 60 * 60 * 1000; // 60 minutes
-
-  const readCache = (): ProjectEntry[] | null => {
-    try {
-      const ts = Number(localStorage.getItem(PROJECT_CACHE_TS_KEY) || 0);
-      if (Date.now() - ts > CACHE_MAX_AGE_MS) return null;
-      const raw = localStorage.getItem(PROJECT_CACHE_KEY);
-      if (!raw) return null;
-      return JSON.parse(raw, (_key, val) => {
-        // Restore Date objects from ISO strings
-        if (typeof val === 'string' && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(val)) {
-          return new Date(val);
-        }
-        return val;
-      });
-    } catch { return null; }
-  };
-
-  const writeCache = (entries: ProjectEntry[]) => {
-    try {
-      localStorage.setItem(PROJECT_CACHE_KEY, JSON.stringify(entries));
-      localStorage.setItem(PROJECT_CACHE_TS_KEY, String(Date.now()));
-    } catch { /* quota exceeded, ignore */ }
-  };
+  // Bộ nhớ đệm cấu kiện trên máy (IndexedDB, lib/boNhoDemDuAn): mở app hiện ngay, tải mới ở nền
+  const writeCache = ghiBoNhoDem;
 
   useEffect(() => {
     // Guest: chờ auth xác định guestProjectCodes xong mới load
@@ -654,7 +631,6 @@ function MainScreen() {
             }
           }
 
-          console.log(`[App] Guest loaded all project modules`);
           setIsBackgroundLoadingProjects(false);
         } catch (err) {
           console.error('[App] Guest load failed:', err);
@@ -670,33 +646,31 @@ function MainScreen() {
     const doLoad = async () => {
       modulesLoadedRef.current = true;
 
+      // Tải danh sách dự án song song với lúc đọc bộ nhớ đệm
+      const configsPromise = getDocs(collection(db, 'projectConfigs'));
+      configsPromise.catch(() => { /* xử lý ở dưới */ });
       // Bước 1: Hiển thị từ cache ngay lập tức (nếu có)
-      const cached = readCache();
+      const cached = await docBoNhoDem();
       if (cached && cached.length > 0) {
         setProjectEntries(cached);
         setProjectEntriesCache(cached);
         setIsSyncingData(false);
         setLoading(false);
-        console.log(`[App] Loaded ${cached.length} entries from cache (instant)`);
       }
 
       try {
-        const loadStart = Date.now();
 
         // Bước 2: Fetch fresh data từ Firestore
         // Chỉ tải configs trước — KHÔNG tải toàn bộ modules (kể cả modules của
         // projects hoàn tất) như trước đây. Modules của projects hoàn tất được load
         // on-demand khi người dùng mở project đó → giảm ~40% payload khởi động.
-        const configsSnap = await getDocs(collection(db, 'projectConfigs'));
+        const configsSnap = await configsPromise;
         if (configsSnap.empty) {
           // Không còn dự án nào trên máy chủ: phải dọn luôn cache cũ. Nếu chỉ bỏ qua,
           // máy đã từng mở app sẽ hiện mãi danh sách dự án cũ cho tới khi cache hết hạn.
           setProjectEntries([]);
           setProjectEntriesCache([]);
-          try {
-            localStorage.removeItem(PROJECT_CACHE_KEY);
-            localStorage.removeItem(PROJECT_CACHE_TS_KEY);
-          } catch { /* chế độ riêng tư chặn localStorage */ }
+          xoaBoNhoDem();
           setIsSyncingData(false);
           setLoading(false);
           // Phải tắt cả vòng quay của nút quét QR, nếu không app trống thì nút quay mãi
@@ -780,8 +754,6 @@ function MainScreen() {
         } as ProjectEntry));
 
         const allModules = [...activeModules, ...completedModules];
-        const elapsed = ((Date.now() - loadStart) / 1000).toFixed(1);
-        console.log(`[App] Loaded ${activeModules.length} active + ${completedModules.length} completed modules in ${elapsed}s`);
         setProjectEntries(allModules);
         setProjectEntriesCache(allModules);
         writeCache(allModules);
@@ -837,7 +809,6 @@ function MainScreen() {
         setProjectEntriesCache(merged);
         return merged;
       });
-      console.log(`[App] On-demand loaded ${moduleEntries.length} modules for completed project "${fallback.projectCode}"`);
     } catch (err) {
       console.warn('[App] On-demand load completed project modules failed:', err);
       completedModulesLoadedRef.current.delete(configId); // cho phép thử lại lần sau
@@ -1256,7 +1227,6 @@ function MainScreen() {
     } else {
       setSelectedPackingId(null);
     }
-    setIsPackingEditing(false);
     if (activeTab !== 'delivery') {
       setSelectedOrderId(null);
     }
@@ -1451,10 +1421,13 @@ function MainScreen() {
 
   // Danh mục vật tư trung tâm cho phân hệ Kỹ thuật — theo dõi trực tiếp (onSnapshot) để vật tư vừa thêm
   // (từ BOM, công trường hay màn Danh Mục Vật Tư) hiện ngay trong ô chọn của BOM tạm / BOM.
+  // Chỉ nạp khi mở Quản lý kỹ thuật lần đầu (3 kho vật tư đầy đủ khá nặng — không tải lúc khởi động cho mọi người).
+  // Màn Kỹ thuật chờ đủ 3 kho rồi mới dựng: dựng khi danh mục còn rỗng thì nó tưởng chưa tích hợp và tự tải bản riêng.
+  const [canDanhMucKT, setCanDanhMucKT] = useState(false);
+  const [danhMucKTSan, setDanhMucKTSan] = useState(false);
+  useEffect(() => { if (activeTab === 'engineering') setCanDanhMucKT(true); }, [activeTab]);
   useEffect(() => {
-    // Nạp sớm, không chờ mở tab: nếu chờ thì phân hệ Kỹ thuật khởi động trước khi
-    // có danh mục, tưởng là chưa tích hợp rồi tự đi tải một bản riêng.
-    if (!user) return;
+    if (!user || !canDanhMucKT) return;
     // Gộp cả 3 nguồn vật tư (kh_inventory, kh_materials, materials) để ô chọn BOM có đủ mọi mã.
     const theoKho: Record<string, any[]> = { kh_inventory: [], kh_materials: [], materials: [] };
     const phat = () => {
@@ -1485,11 +1458,13 @@ function MainScreen() {
       }).filter(m => m.materialCode);
       setEngineeringCatalog(list);
     };
+    const daNhan = new Set<string>();
+    const xongKho = (kho: string) => { daNhan.add(kho); if (daNhan.size >= KHO_VAT_TU.length) setDanhMucKTSan(true); };
     const unsubs = KHO_VAT_TU.map(kho => onSnapshot(collection(db, kho),
-      snap => { theoKho[kho] = snap.docs.map(d => ({ id: d.id, ...(d.data() as any), nguonKho: kho })); phat(); },
+      snap => { theoKho[kho] = snap.docs.map(d => ({ id: d.id, ...(d.data() as any), nguonKho: kho })); phat(); xongKho(kho); },
       err => {
         console.error(`Lỗi tải danh mục vật tư (${kho}) cho phân hệ Kỹ thuật:`, err);
-        phat();
+        phat(); xongKho(kho);
       },
     ));
     const huy = () => unsubs.forEach(u => u());
@@ -1498,7 +1473,7 @@ function MainScreen() {
       .filter(n => n.supplierCode).map(n => ({ code: String(n.supplierCode).toUpperCase(), name: n.name || '' }))
       .sort((a, b) => a.code.localeCompare(b.code)))).catch(err => console.error('Lỗi tải NCC:', err));
     return huy;
-  }, [user]);
+  }, [user, canDanhMucKT]);
 
   const menuGroups = useMemo(() => [
     {
@@ -1624,13 +1599,7 @@ function MainScreen() {
     }
   }, [activeTab, findMenuGroup]);
 
-  // Lọc id 'scanner', 'qc' ra khỏi filteredMenuItems để cố định vị trí hiển thị
-  const fixedMenuIds = ['scanner', 'qc'];
-  const fixedMenuItems = menuItems.filter(item => fixedMenuIds.includes(item.id));
-  // filteredMenuItems sẽ không chứa các mục đã cố định, và sẽ được sắp xếp theo roles
-  const remainingMenuItems = menuItems.filter(item => !fixedMenuIds.includes(item.id));
   // Lọc theo phân quyền: người có vai trò mới đi theo bảng vai trò, người cũ giữ quy tắc cũ
-  const filteredMenuItems = remainingMenuItems.filter(duocVao);
   const filteredMenuItems0 = menuItems.filter(duocVao);
 
   // Guest: chỉ cho phép xem Dự án, Đóng gói, Lên hàng.
@@ -2243,12 +2212,10 @@ function MainScreen() {
           )}
         </header>
 
-        {(xemThu || xemNhu) && (
+        {xemThu && (
           <div className="bg-amber-100 border-b border-amber-300 px-4 py-2 flex items-center justify-between gap-3">
             <span className="text-[11px] font-black text-amber-800 uppercase tracking-widest">
-              {xemNhu
-                ? `Bản demo · đang xem như ${xemNhu.ten} — thao tác sẽ ghi dưới tên người này`
-                : `Đang xem thử với quyền: ${xemThu!.map(v => timVaiTro(v)?.ten || v).join(', ')}`}
+              {`Đang xem thử với quyền: ${xemThu.map(v => timVaiTro(v)?.ten || v).join(', ')}`}
             </span>
             <button onClick={() => { thoatXemThu(); setActiveTab('users' as any); }}
               className="px-3 py-1.5 rounded-lg bg-amber-600 text-white text-[10px] font-black uppercase tracking-widest hover:bg-amber-700 cursor-pointer">
@@ -2270,7 +2237,7 @@ function MainScreen() {
                   <p className="text-[9px] text-slate-400 uppercase tracking-wider font-bold text-center">Bố cục ứng dụng đã sẵn sàng. Dữ liệu mộc & hoàn thiện đang được tải ngầm...</p>
                 </div>
               ) : (
-                <>
+                <React.Suspense fallback={<KhungChoMan />}>
                   {activeTab === 'stats' && (
                     <StatsScreen
                       key={`stats-${resetKeys['stats'] || 0}`}
@@ -2490,7 +2457,8 @@ function MainScreen() {
                   {activeTab === 'materials-catalog' && (
                     <MaterialCatalogScreen key={`materials-catalog-${resetKeys['materials-catalog'] || 0}`} />
                   )}
-                  {activeTab === 'engineering' && (
+                  {activeTab === 'engineering' && !danhMucKTSan && <KhungChoKyThuat />}
+                  {activeTab === 'engineering' && danhMucKTSan && (
                     <React.Suspense fallback={<KhungChoKyThuat />}>
                     <EngineeringScreen
                       key={`engineering-${resetKeys['engineering'] || 0}`}
@@ -2537,7 +2505,7 @@ function MainScreen() {
                       />
                     );
                   })()}
-                </>
+                </React.Suspense>
               )}
             </div>
           </div>
@@ -2887,7 +2855,6 @@ function KhungChoKyThuat() {
 
 function AppContent() {
   const { user, login, loading, logout, role, roles, isGuest } = useAuth();
-  const { setLang } = useLanguage();
   const [yeuCauPlugin, setYeuCauPlugin] = useState(docYeuCauPlugin);
   const [isQuickScanPage, setIsQuickScanPage] = useState(false);
 
@@ -2949,12 +2916,14 @@ function AppContent() {
     }
     return (
       <div className="min-h-screen bg-slate-100 transition-colors duration-300">
-        <QuickScannerScreen
-          onBack={() => {
-            setIsQuickScanPage(false);
-            window.history.replaceState({}, '', '/');
-          }}
-        />
+        <React.Suspense fallback={<KhungChoMan />}>
+          <QuickScannerScreen
+            onBack={() => {
+              setIsQuickScanPage(false);
+              window.history.replaceState({}, '', '/');
+            }}
+          />
+        </React.Suspense>
       </div>
     );
   }

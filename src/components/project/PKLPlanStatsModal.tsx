@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { X, FileSpreadsheet, PackageCheck, PackageX, PackagePlus, ListChecks } from 'lucide-react';
 import { useLanguage } from '../../lib/LanguageContext';
 import {

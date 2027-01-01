@@ -4,14 +4,12 @@ import { CheckCircle, AlertTriangle, X, Info, Boxes, History, Cuboid, Save, Load
 import { useAuth } from "../../lib/AuthContext";
 import { useLanguage } from "../../lib/LanguageContext";
 import { ProjectEntry, getModuleInstances, apDungCongDoan } from "../../types";
-import { ModuleThreeViewer, MatchLogEntry } from "./ModuleThreeViewer";
 import { QcStageBadges } from "../QcStageBadges";
 import { collection, addDoc, serverTimestamp, query, onSnapshot, where, doc } from "firebase/firestore";
 import { db, cleanUndefinedFields } from "../../lib/firebase";
 import { updateProjectModule, findProjectConfigId } from "../../lib/dualWrite";
 
 import { NutTaiAnh } from '../KhungXemTep';
-import { navigateInApp } from "../../lib/appNavigation";
 import { dsFile3D, tenTimCauKien } from "../../lib/timFile3D";
 import { MoHinhCauKien3D } from "./MoHinhCauKien3D";
 import { PackingLoadingLinks } from "./PackingLoadingLinks";
@@ -105,7 +103,6 @@ interface ModuleDetailModalProps {
  }: ModuleDetailModalProps) => {
  const { user, userProfile, hasRole } = useAuth();
  const { unit, t } = useLanguage();
- const [showAllTempLabels, setShowAllTempLabels] = React.useState(false);
 
  const [localModule, setLocalModule] = React.useState<ProjectEntry>(module);
  const [isEditing, setIsEditing] = React.useState(false);
@@ -232,7 +229,7 @@ interface ModuleDetailModalProps {
    setPackingInfo(infos);
   }, () => { setPackingPhotos([]); setPackingInfo([]); });
   return unsub;
- }, [matchedEntry?.id, instanceIndex]); const [detailMatchLogs, setDetailMatchLogs] = React.useState<MatchLogEntry[]>([]);
+ }, [matchedEntry?.id, instanceIndex]);
 
  const [formValues, setFormValues] = React.useState({
   moduleCode: module.moduleCode || "",
@@ -812,7 +809,6 @@ interface ModuleDetailModalProps {
      moduleName={tenCauKien}
      cameraAngle={matchedEntry.cameraAngle}
      stateOverrides={matchedEntry.objectStateOverrides}
-     onMatchLog={setDetailMatchLogs}
      customFadedKeys={
        (matchedEntry.objectClusterName || '')
          .split(/[\n,]/)

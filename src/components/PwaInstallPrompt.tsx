@@ -64,9 +64,7 @@ export function PwaInstallPrompt() {
  
  const choiceResult = await deferredPrompt.userChoice;
  if (choiceResult.outcome === 'accepted') {
- console.log('User accepted the install prompt');
  } else {
- console.log('User dismissed the install prompt');
  // Nếu huỷ thì lưu dismissal để tránh hiện lại liên tục
  localStorage.setItem('pwa_dismiss_install_prompt', Date.now().toString());
  }

@@ -37,10 +37,7 @@ export function nenAnh(file: Blob, canhDai = 1600, chatLuong = 0.82): Promise<{ 
   });
 }
 
-const laBanDemo = () => (import.meta as any).env?.VITE_BAN_DEMO === '1';
-
 async function quaMayChu(base64: string, mimeType: string): Promise<DuLieuAnhCK | null> {
-  if (laBanDemo()) return null;
   const ctl = new AbortController();
   const hen = setTimeout(() => ctl.abort(), 45000);
   try {

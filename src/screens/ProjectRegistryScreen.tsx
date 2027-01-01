@@ -4,7 +4,7 @@
  */
 
 import {
-  addDoc, collection, deleteDoc, doc, getDocs, onSnapshot, query, serverTimestamp, setDoc, updateDoc, where, writeBatch,
+  addDoc, collection, deleteDoc, doc, getDocs, onSnapshot, query, serverTimestamp, setDoc, updateDoc, where, 
 } from 'firebase/firestore';
 import { CalendarRange, FileText, FolderKanban, Layers, Loader2, Paperclip, Factory, HardHat, PenTool, Plus, Search, Trash2, UserCog, X } from 'lucide-react';
 import React, { useEffect, useMemo, useState } from 'react';

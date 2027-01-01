@@ -4,7 +4,7 @@
  */
 
 import {
-  addDoc, collection, deleteDoc, doc, getDocs, onSnapshot, query, serverTimestamp, updateDoc, where, writeBatch,
+  addDoc, collection, doc, getDocs, onSnapshot, query, serverTimestamp, updateDoc, where, writeBatch,
 } from 'firebase/firestore';
 import {
   AlertTriangle, CheckCircle2, ChevronDown, ChevronRight, Download, Layers, Loader2, LockKeyhole, Plus, Sigma, Trash2, Upload, Wallet, Wrench, X,

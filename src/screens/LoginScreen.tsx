@@ -66,7 +66,7 @@ export function LoginScreen() {
 
     try {
       // Sign in anonymously first to get Firestore access
-      const cred = await signInAnonymously(auth);
+      await signInAnonymously(auth);
 
       // Query customers by loginId
       const q = query(collection(db, 'customers'), where('loginId', '==', loginId.trim()));

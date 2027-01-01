@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Search, X, Code } from 'lucide-react';
 import { PackingItem, PackingList } from '../../types';
 import { useLanguage } from '../../lib/LanguageContext';

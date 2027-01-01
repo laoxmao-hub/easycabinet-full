@@ -16,7 +16,6 @@ import { dichDanhSach, dichLai, dsBanDich, onBanDichThayDoi, quetDuLieuHienCo, t
 import { vaiTroMoiCua } from '../lib/vaiTro';
 
 const inputCls = 'px-3 py-2 bg-white border border-slate-200 rounded-lg text-sm text-slate-700 outline-none focus:border-indigo-600';
-const laBanDemo = () => (import.meta as any).env?.VITE_BAN_DEMO === '1';
 
 const DataTranslationScreen: React.FC = () => {
   const { roles, user, userProfile } = useAuth();
@@ -102,7 +101,7 @@ const DataTranslationScreen: React.FC = () => {
     setDangLam(b.id);
     try {
       const en = await dichLai(b);
-      await updateDoc(doc(db, 'banDich', b.id), { en, nguon: laBanDemo() ? 'mo_phong' : 'ai', trangThai: 'cho_duyet', taoLuc: new Date().toISOString() });
+      await updateDoc(doc(db, 'banDich', b.id), { en, nguon: 'ai', trangThai: 'cho_duyet', taoLuc: new Date().toISOString() });
     } catch (e: any) { showError(e?.message || 'Không dịch lại được.'); }
     finally { setDangLam(null); }
   };
@@ -135,7 +134,6 @@ const DataTranslationScreen: React.FC = () => {
             Tên vật tư, nhóm vật tư, quy cách, cấu kiện, hạng mục BOQ, dự án, chức vụ / phòng ban… được AI dịch sang tiếng Anh ngay khi thêm vào hệ thống
             (hoặc khi màn hình English gặp chữ chưa có bản dịch). Admin / CEO sửa và duyệt tại đây — bản đã sửa tay không bị AI ghi đè.
           </p>
-          {laBanDemo() && <p className="text-[11px] text-amber-700 mt-1">Bản demo: dịch mô phỏng theo từ điển, không gọi AI. Hệ thống thật dùng Gemini ở máy chủ.</p>}
         </div>
         <button onClick={dichHienCo} disabled={!!dangQuet}
           className="flex items-center justify-center gap-2 px-4 py-2.5 bg-indigo-600 text-white rounded-lg text-sm font-black hover:bg-indigo-700 cursor-pointer disabled:bg-slate-300 shrink-0">

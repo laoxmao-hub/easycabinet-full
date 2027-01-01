@@ -84,7 +84,6 @@ export function DeliveryReceiptScreen({ projectEntries, onComplete, initialOrder
       setLoading(true);
       const displayLabel = userProfile?.ten_that || user?.displayName || 'Unknown';
       const now = new Date();
-      const dateStr = now.toISOString().replace(/[:.]/g, '-').slice(0, 19);
       const typeLabel = type === 'ship' ? 'Giao' : 'Nhận';
 
       const orderDoc = {

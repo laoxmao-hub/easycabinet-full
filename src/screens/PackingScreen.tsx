@@ -136,7 +136,6 @@ export function PackingScreen({
 }: PackingScreenProps) {
   const { user, userProfile, hasRole } = useAuth();
   const { t } = useLanguage();
-  const { showSuccess, showError, showConfirm } = useAlert();
   const [packingLists, setPackingLists] = useState<PackingList[]>([]);
   const [pklLists, setPklLists] = useState<PKLOrder[]>([]);
   const [customerProjectMap, setCustomerProjectMap] = useState<Record<string, string>>({});
@@ -148,9 +147,6 @@ export function PackingScreen({
   const [showCreateModal, setShowCreateModal] = useState(false);
   const [createMode, setCreateMode] = useState<'project' | 'manual' | null>(null);
   const [selectedProject, setSelectedProject] = useState('');
-  const [selectableEntries, setSelectableEntries] = useState<ProjectEntry[]>([]);
-  const [selectedEntriesForPack, setSelectedEntriesForPack] = useState<string[]>([]);
-  const [packingFilter, setPackingFilter] = useState<'thung' | 'hang_son' | 'all'>('all');
   const [showCompletedProjects, setShowCompletedProjects] = useState(false);
   const [hienDuAnCu, setHienDuAnCu] = useState(false);
   const [manualTitle, setManualTitle] = useState('');
@@ -333,7 +329,6 @@ export function PackingScreen({
   }, []);
 
   useEffect(() => {
-    setPackingFilter('all');
   }, [selectedProject, createMode]);
 
   // Yêu cầu App load modules on-demand nếu đang mở project hoàn tất chưa load modules thật
@@ -347,28 +342,6 @@ export function PackingScreen({
       }
     }
   }, [createMode, selectedProject, projectEntries, onOpenCompletedProject]);
-
-  useEffect(() => {
-    if (createMode === 'project' && selectedProject) {
-      let filtered = projectEntries.filter(e => e.projectCode === selectedProject);
-
-      if (packingFilter === 'thung') {
-        filtered = filtered.filter(e => getEntryType(e) === 'Thùng');
-      } else if (packingFilter === 'hang_son') {
-        filtered = filtered.filter(e => {
-          const type = getEntryType(e);
-          return type === 'Cánh' || type === 'Mặt HK' || type === 'CTHT';
-        });
-      }
-
-      const sorted = [...filtered].sort((a, b) => (a.sortIndex || 0) - (b.sortIndex || 0));
-      setSelectableEntries(sorted);
-      setSelectedEntriesForPack(sorted.map(e => e.id)); // Default to all
-    } else {
-      setSelectableEntries([]);
-      setSelectedEntriesForPack([]);
-    }
-  }, [createMode, selectedProject, packingFilter, projectEntries]);
 
   const projectsTatCa = useMemo(() => {
     return sapXepMaDuAnTheoNgayTao(projectEntries).map(code => {
@@ -1312,7 +1285,7 @@ function PackingDetailScreen({ packingList, onBack, mode, projectEntries, select
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [packingList.id]);
 
-  const [title, setTitle] = useState(packingList.title);
+  const [title] = useState(packingList.title);
   const [showExcelEditor, setShowExcelEditor] = useState(false);
   const [showLoadCheckModal, setShowLoadCheckModal] = useState(false);
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
@@ -1407,9 +1380,8 @@ function PackingDetailScreen({ packingList, onBack, mode, projectEntries, select
   const [showQRPrintScanner, setShowQRPrintScanner] = useState(false);
   const [qrPrintConfirmItem, setQrPrintConfirmItem] = useState<{ name: string; item: PackingItem; instanceIndex?: number; totalInstances?: number } | null>(null);
   const [qrPrintCopies, setQrPrintCopies] = useState(4);
-  const [checkingType, setCheckingType] = useState<'product' | 'packing' | null>(null);
+  const [checkingType] = useState<'product' | 'packing' | null>(null);
   const [isEditingCthtDraft, setIsEditingCthtDraft] = useState(false);
-  const [currentImageIdx, setCurrentImageIdx] = useState(0);
   const [lightboxImageIdx, setLightboxImageIdx] = useState<number | null>(null);
 
   // Tự động mở modal đóng gói cho kiện được focus từ bên ngoài (link từ chi tiết module).
@@ -3043,7 +3015,6 @@ function PackingDetailScreen({ packingList, onBack, mode, projectEntries, select
         const instances = getModuleInstances(entry);
         const totalInstances = instances.length || 1;
                 for (let i = 0; i < totalInstances; i++) {
-          const inst = instances[i];
           const newItemName = totalInstances > 1 ? `${entry.moduleCode} #${i + 1}/${totalInstances}` : entry.moduleCode;
           // Phụ kiện của module chia đều cho từng instance (kiện #i/N)
           const shelfQuantity = shelfQuantityForInstance(entry.accessories, totalInstances, i + 1);
@@ -3130,7 +3101,6 @@ function PackingDetailScreen({ packingList, onBack, mode, projectEntries, select
       };
 
       let updatedCount = 0;
-      console.log('=== TÍNH LẠI CÂN NẶNG ===');
       const updatedItems = items.map(item => {
         const w = parseFloat(item.w) || 0;
         const d = parseFloat(item.d) || 0;
@@ -3151,7 +3121,6 @@ function PackingDetailScreen({ packingList, onBack, mode, projectEntries, select
             }
           }
           const newWeight = Math.round(totalWeight * 10) / 10;
-          console.log(`[CTHT] ${item.name} | ${w}x${d}x${h} | ${item.weight}kg → ${newWeight}kg`);
           if (newWeight !== item.weight) {
             updatedCount++;
             return { ...item, weight: newWeight };
@@ -3159,7 +3128,6 @@ function PackingDetailScreen({ packingList, onBack, mode, projectEntries, select
         } else {
           // Module: weight = calculateCabinetWeight(w, d, h)
           const newWeight = parseFloat(calculateCabinetWeight(String(w), String(d), String(h))) || 0;
-          console.log(`[Module] ${item.name} | ${w}x${d}x${h} | ${item.weight}kg → ${newWeight}kg`);
           if (newWeight !== item.weight) {
             updatedCount++;
             return { ...item, weight: newWeight };
@@ -3167,7 +3135,6 @@ function PackingDetailScreen({ packingList, onBack, mode, projectEntries, select
         }
         return item;
       });
-      console.log(`=== Tổng: ${updatedCount} kiện thay đổi ===`);
 
       if (updatedCount === 0) {
         showSuccess('Tất cả cân nặng đã chính xác!');
@@ -3464,7 +3431,6 @@ function PackingDetailScreen({ packingList, onBack, mode, projectEntries, select
         // Mở ngay module kiểm và lọc tên
         setSearchTerm(''); // Xoá tìm kiếm để hiển thị đúng item trong danh sách
         setActiveCheckingIdx(idx);
-        setCurrentImageIdx(0);
       }
     } else {
       alert(`Mã cấu kiện "${finalCode}" không tồn tại trong danh sách đóng gói đóng gói này. Vui lòng kiểm tra lại!`);
@@ -3690,7 +3656,6 @@ function PackingDetailScreen({ packingList, onBack, mode, projectEntries, select
 
     try {
       const qrUrl = await QRCode.toDataURL(qrText, { margin: 1, width: 300, color: { dark: '#000000', light: '#ffffff' } });
-      console.log('[handlePrintLabel] QR:', { qrText, name: item.name, isCthtKien, instIdx, totalInst, baseCode });
       await addDoc(collection(db, 'print_jobs'), {
         createdAt: serverTimestamp(),
         packageId: item.id || '',
@@ -3995,8 +3960,6 @@ function PackingDetailScreen({ packingList, onBack, mode, projectEntries, select
 
 
 
-  const mainItemsList = items.filter(i => !i.isExtra);
-  const extraItemsList = items.filter(i => i.isExtra);
 
   const renderItem = (item: PackingItem, actualIdx: number, displayIdx: number) => {
     const isFilteredOut = searchTerm &&
@@ -4043,7 +4006,6 @@ function PackingDetailScreen({ packingList, onBack, mode, projectEntries, select
         onClick={() => {
           setActiveCheckingIdx(actualIdx);
           setPrintSentForIdx(null);
-          setCurrentImageIdx(0);
         }}
         className={`mb-1 bg-white rounded-lg p-3 md:p-2.5 flex items-center gap-3 md:gap-2 transition-all hover:bg-slate-100/40 relative overflow-hidden cursor-pointer ${item.packed
           ? 'hover:border-emerald-300'
@@ -4221,14 +4183,12 @@ function PackingDetailScreen({ packingList, onBack, mode, projectEntries, select
                       !matchSearchQuery(item.cluster || '', searchTerm) &&
                       !(item.rawQR && matchSearchQuery(item.rawQR, searchTerm));
                     if (isFiltered) return null;
-                    const pQty = typeof item.packedQty === 'number' ? item.packedQty : (item.packed ? item.quantity : 0);
                     return (
                       <tr
                         key={originalIndex}
                         onClick={() => {
                           setActiveCheckingIdx(originalIndex);
                           setPrintSentForIdx(null);
-                          setCurrentImageIdx(0);
                         }}
                         className={`hover:bg-slate-100 transition-colors cursor-pointer ${item.packed ? 'bg-emerald-100/30' : ''}`}
                       >
@@ -4895,7 +4855,6 @@ function PackingDetailScreen({ packingList, onBack, mode, projectEntries, select
                       {(() => {
                         const item = items[activeCheckingIdx];
                         const isCthtItem = item.subType === 'kienCTHT';
-                        console.log('[Photo Debug]', { name: item.name, subType: item.subType, isCthtItem, photosCount: item.photos?.length, productImageUrl: item.productImageUrl, packingImageUrl: item.packingImageUrl });
                         const displayPhotos = isCthtItem
                           ? (item.photos || [])
                           : (item.photos && item.photos.length > 0 ? item.photos : [item.productImageUrl, item.packingImageUrl].filter(Boolean) as string[]);

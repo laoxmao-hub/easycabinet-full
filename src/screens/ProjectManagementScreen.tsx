@@ -4,11 +4,10 @@
  */
 
 import { canLenhSX, khongCanLenh, useMucNhaMayTheoDuAn } from '../lib/canLenhSX';
-import { navigateInApp } from '../lib/appNavigation';
-import { chonFile3DChuaCauKien, dsFile3D, tenTimCauKien } from '../lib/timFile3D';
+import { dsFile3D, tenTimCauKien } from '../lib/timFile3D';
 import React, { useState, useEffect, useMemo, useRef } from "react";
 import { motion } from "motion/react";
-import { ArrowLeft, Table as TableIcon, ChevronRight, ChevronLeft, Trash2, Package, Boxes, Loader2, Pencil, X, Save, Plus, CheckCircle, Eye, EyeOff, FileSearch, Check, CreditCard, ClipboardCheck, GripVertical, GitMerge, Cuboid, MoreVertical, Image as ImageIcon, Code, Factory, ShieldCheck, MessageSquareWarning, BellRing, Gem, ListChecks, RefreshCw, Search, Truck } from "lucide-react";
+import { ArrowLeft, Table as TableIcon, ChevronRight, ChevronLeft, Trash2, Package, Boxes, Loader2, Pencil, X, Save, Plus, CheckCircle, Eye, EyeOff, FileSearch, Check, CreditCard, ClipboardCheck, GripVertical, GitMerge, Cuboid, MoreVertical, Image as ImageIcon, Code, Factory, ShieldCheck, MessageSquareWarning, BellRing, Gem, ListChecks, RefreshCw, Search } from "lucide-react";
 import AddProjectPanelModal from "../components/project/AddProjectPanelModal";
 import { SyncAccessoryMaterialsModal } from "../components/project/SyncAccessoryMaterialsModal";
 import { useBangQuyDoiMaVatTu } from "../lib/maVatTuHienThi";
@@ -704,7 +703,6 @@ export function ManagementScreen({
         });
     };
 
-    const laDonHang = (ma: string) => !!hoSoDuAn.find(h => h.projectCode === ma)?.donHangSXLuc;
 
     const [maDuAnTuSua, setMaDuAnTuSua] = useState(false);
 
@@ -913,7 +911,6 @@ export function ManagementScreen({
         );
     };
     const isPrivileged = isAdmin;
-    const canSendQC = hasRole("admin") || hasRole("mod_x1");
     const canUploadClusterPhotos = hasRole("admin") || hasRole("mod_qc");
 
 
@@ -1318,9 +1315,6 @@ export function ManagementScreen({
                 counts: daLuu,
                 totalDocs: Object.values(daLuu).reduce((a, b) => a + b, 0),
             });
-            console.log(
-                `[Sao lưu ${maLuuTru}] Đã lưu trữ: ` + JSON.stringify(daLuu),
-            );
             } catch (err) {
                 console.warn(`Không sao lưu được dự án ${target} vào deletedProjects:`, err);
             }
@@ -1383,7 +1377,6 @@ export function ManagementScreen({
                 purchase: await donTheoTruong("purchaseRequests", "projectCode", "=="),
                 receipt: await donTheoTruong("goodsReceipts", "projectCode", "=="),
             };
-            console.log(`[Xoá dự án ${target}] Đã dọn chứng từ liên quan: ` + JSON.stringify(daDon));
 
             const displayLabel = userProfile?.ten_that
                 ? `${userProfile.ten_that} (${userProfile.chuc_danh || "NV"})`
@@ -3005,9 +2998,6 @@ export function ManagementScreen({
             ? rawEntries.find((e) => e.id === selectedModuleId)
             : null;
 
-        const isCompletedProject = projects.find(
-            (p) => p.code === selectedProject,
-        )?.isCompleted;
 
         /* DỮ LIỆU SẢN XUẤT — hồ sơ sản xuất phát hành từ phân hệ Quản Lý Kỹ Thuật.
            Nhà máy chỉ mở các khâu sản xuất khi dữ liệu này đã có. */
@@ -4161,11 +4151,6 @@ export function ManagementScreen({
                                                 selectedModuleIds.includes(
                                                     entry.id,
                                                 );
-                                            const lastStatus = entry.status
-                                                ? entry.status
-                                                      .split(" - ")
-                                                      .pop() || ""
-                                                : "";
 
                                             const entryType =
                                                 getEntryType(entry);
@@ -4382,10 +4367,6 @@ export function ManagementScreen({
                                             selectedModuleIds.includes(
                                                 entry.id,
                                             );
-                                        const lastStatus = entry.status
-                                            ? entry.status.split(" - ").pop() ||
-                                              ""
-                                            : "";
 
                                         const entryType = getEntryType(entry);
                                         const isChild = (entry as any).isChild;

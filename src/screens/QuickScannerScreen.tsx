@@ -7,7 +7,7 @@ import React, { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { ScanQrCode, X, Boxes, Info, CheckCircle, AlertTriangle, AlertCircle, Camera, Loader2, Save, XCircle, Plus, MessageSquare, Image as ImageIcon, History, CheckSquare, Check, AlertOctagon, Cuboid, ChevronLeft, ChevronRight } from "lucide-react";
 import { ScannerModal, ScannedResult } from "../components/ScannerModal";
-import { ProjectEntry, getModuleInstances, getModuleQcAggregate, apDungCongDoan } from "../types";
+import { ProjectEntry, getModuleInstances, apDungCongDoan } from "../types";
 import { QcStageBadges } from "../components/QcStageBadges";
 import { useAuth } from "../lib/AuthContext";
 import { useQuyen } from "../lib/phanQuyen";
@@ -19,7 +19,6 @@ import { MoHinhCauKien3D } from "../components/project/MoHinhCauKien3D";
 import { getEntryType, getQCCriteria } from "../lib/qcCriteria";
 import { uploadToCloudinary } from "../lib/cloudinary";
 import { ModuleDetailModal } from "../components/project/ModuleDetailModal";
-import { ModuleThreeViewer } from "../components/project/ModuleThreeViewer";
 import { autoPassBuForPackage } from "../lib/qcPassBu";
 
 import { NutTaiAnh } from '../components/KhungXemTep';
@@ -1354,55 +1353,6 @@ export function QuickScannerScreen({
     })
   };
 
-  let autoPassWhiteData: any = null;
-  let autoPassPaintData: any = null;
-  let autoPassFinishData: any = null;
-
-  if (resolvedStatus === 'pass') {
-    const makePassBuData = (stageName: string, filterFunc: (inst: any) => boolean) => {
-      const passedItems = updatedInstances
-        .filter(filterFunc)
-        .map(inst => inst.id || inst.instanceId);
-      const passedQty = passedItems.length;
-      const isAllPassed = passedQty === qty;
-      const resolvedStatusVal = isAllPassed ? 'pass' : (passedQty > 0 ? 'pending' : 'none');
-
-      return {
-        status: resolvedStatusVal,
-        notes: 'Pass bù',
-        photos: [],
-        date: new Date(),
-        by: displayLabel,
-        role: roleLabel,
-        passedItems: passedItems,
-        passedQty: passedQty
-      };
-    };
-
-    if (activeStage.id === 'paint') {
-      if (getModuleQcAggregate(scannedEntry, 'white')?.status !== 'pass') {
-        autoPassWhiteData = makePassBuData('white', inst => inst.qcWhite?.status === 'pass');
-      }
-    } else if (activeStage.id === 'finish') {
-      if (getModuleQcAggregate(scannedEntry, 'paint')?.status !== 'pass') {
-        autoPassPaintData = makePassBuData('paint', inst => inst.qcPaint?.status === 'pass');
-      }
-      if (getModuleQcAggregate(scannedEntry, 'white')?.status !== 'pass') {
-        autoPassWhiteData = makePassBuData('white', inst => inst.qcWhite?.status === 'pass');
-      }
-    } else if (activeStage.id === 'pack') {
-      if (getModuleQcAggregate(scannedEntry, 'finish')?.status !== 'pass') {
-        autoPassFinishData = makePassBuData('finish', inst => inst.qcFinish?.status === 'pass');
-      }
-      if (getModuleQcAggregate(scannedEntry, 'paint')?.status !== 'pass') {
-        autoPassPaintData = makePassBuData('paint', inst => inst.qcPaint?.status === 'pass');
-      }
-      if (getModuleQcAggregate(scannedEntry, 'white')?.status !== 'pass') {
-        autoPassWhiteData = makePassBuData('white', inst => inst.qcWhite?.status === 'pass');
-      }
-    }
-      }
-
   const isStagePass = (activeStage.id === "paint" || activeStage.id === "finish") && resolvedStatus === "pass";
  if (isStagePass) {
  const currentRecQty = scannedEntry.receivedQuantity || 0;
@@ -1492,33 +1442,6 @@ export function QuickScannerScreen({
 
  // Align child current stage field
  childUpdateData[`${activeStage.field}`] = childQCData;
-
- let autoChildWhite = child.qcWhite;
- let autoChildPaint = child.qcPaint;
- let autoChildFinish = child.qcFinish;
-
- if (activeStage.id === "paint") {
- if (!child.qcWhite || child.qcWhite.status !== "pass") {
- autoChildWhite = makeChildQCData("Hàng Trắng");
- }
- } else if (activeStage.id === "finish") {
- if (!child.qcPaint || child.qcPaint.status !== "pass") {
- autoChildPaint = makeChildQCData("Hàng Sơn");
- }
- if (!child.qcWhite || child.qcWhite.status !== "pass") {
- autoChildWhite = makeChildQCData("Hàng Trắng");
- }
- } else if (activeStage.id === "pack") {
- if (!child.qcFinish || child.qcFinish.status !== "pass") {
- autoChildFinish = makeChildQCData("Hoàn Thiện");
- }
- if (!child.qcPaint || child.qcPaint.status !== "pass") {
- autoChildPaint = makeChildQCData("Hàng Sơn");
- }
- if (!child.qcWhite || child.qcWhite.status !== "pass") {
- autoChildWhite = makeChildQCData("Hàng Trắng");
- }
-  }
 
   if (child.instances && Array.isArray(child.instances)) {
  childUpdateData.instances = child.instances.map((inst: any) => {
@@ -1781,12 +1704,6 @@ export function QuickScannerScreen({
   : null;
 
   // Tính toán QC status từ instances thay vì module-level
-  const qcStatuses = matchedEntry ? {
-  white: getModuleQcAggregate(matchedEntry, 'white'),
-  paint: getModuleQcAggregate(matchedEntry, 'paint'),
-  finish: getModuleQcAggregate(matchedEntry, 'finish'),
-  pack: getModuleQcAggregate(matchedEntry, 'pack'),
-  } : null;
 
  return (
  <div className="space-y-4 md:space-y-6 pb-6 md:pb-24 h-full flex flex-col min-h-0">

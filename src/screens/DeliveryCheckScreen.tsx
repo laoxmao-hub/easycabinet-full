@@ -15,7 +15,7 @@
  *     danh sách giao thì không đụng tới, dòng không ghép được module thì báo lỗi.
  */
 
-import React, { useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { AlertTriangle, ArrowLeft, CheckCircle2, ClipboardCheck, Loader2, RefreshCw, Search, Truck } from 'lucide-react';
 import { addDoc, collection, doc, getDocs, query, serverTimestamp, updateDoc, where } from 'firebase/firestore';
 import { useAuth } from '../lib/AuthContext';
@@ -27,7 +27,7 @@ import { resolveShipLineModule } from '../lib/receiveFromShipOrder';
 import { lineReceivedQty, planProjectReconcile, type ProjectReconcilePlan, type ReconcileLine } from '../lib/deliveryReconcile';
 import { isShipOrderFullyReceived } from '../lib/deliveryOrderStats';
 import { displayOrderItemCode } from '../lib/instanceLabel';
-import { formatProjectCode, formatProjectName } from '../lib/formatters';
+import { formatProjectCode } from '../lib/formatters';
 import { getModuleInstances, ProjectEntry, ShippingOrder } from '../types';
 
 interface DeliveryCheckScreenProps {

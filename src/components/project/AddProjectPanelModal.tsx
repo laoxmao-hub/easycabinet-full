@@ -1,4 +1,4 @@
-import { guardFirestore, guardFirestoreSilent } from '../../lib/firebaseSafe';
+import { guardFirestore } from '../../lib/firebaseSafe';
 /**
  * @license
  * SPDX-License-Identifier: Apache-2.0
@@ -12,11 +12,8 @@ import {
     collection,
     doc,
     getDoc,
-    getDocs,
-    query,
     serverTimestamp,
     updateDoc,
-    where,
 } from "firebase/firestore";
 import { db, handleFirestoreError, OperationType } from "../../lib/firebase";
 import { findProjectConfigId } from "../../lib/dualWrite";
@@ -28,8 +25,6 @@ import MaVatTuCopy from "../MaVatTuCopy";
 import { ThanhLocVatTu, useBoLocVatTu } from "../ThanhLocVatTu";
 import {
     matchSearchText,
-    normalizeSearchText,
-    rankSearchMatches,
     round1,
     fmt1,
 } from "../../lib/formatters";

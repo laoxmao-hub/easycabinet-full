@@ -244,8 +244,6 @@ function Model({ url, moduleName, onLoad, onMatchLog, customFadedKeys = [], cust
     // Nhiều tên module (vd kiện CTHT chứa nhiều cấu kiện) → gộp khoá của tất cả để clear đủ các object
     const parsedFadedList = parsedModules.map(m => (m.fadedKey || '').toLowerCase()).filter(Boolean);
     const parsedClearList = parsedModules.map(m => (m.clearKey || '').toLowerCase()).filter(Boolean);
-    const parsedFaded = parsedFadedList[0] || '';
-    const parsedClear = parsedClearList[0] || '';
 
     const customFadedOrig = customFadedKeys.map(k => k.trim()).filter(Boolean);
     const customClearOrig = customClearKeys.map(k => k.trim()).filter(Boolean);
@@ -333,7 +331,6 @@ function Model({ url, moduleName, onLoad, onMatchLog, customFadedKeys = [], cust
        child.material = freshMat;
       }
 
-       const meshLower = meshName.toLowerCase();
        const meshCmp = cleanKeyToCompare(meshName);
 
        // Mặc định FADED (hiển thị mờ) thay vì HIDDEN (ẩn hẳn): đảm bảo MỌI material luôn

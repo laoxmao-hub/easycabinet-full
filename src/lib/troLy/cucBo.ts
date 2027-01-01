@@ -1,5 +1,5 @@
 /**
- * TRỢ LÝ QUY TRÌNH — CHẾ ĐỘ KHÔNG AI (bản demo, hoặc máy chủ chưa cấu hình GEMINI_API_KEY / lỗi mạng)
+ * TRỢ LÝ QUY TRÌNH — CHẾ ĐỘ KHÔNG AI (máy chủ chưa cấu hình GEMINI_API_KEY / lỗi mạng)
  *
  * Không hiểu câu như mô hình, nhưng vẫn trả lời có căn cứ:
  *  - có số chứng từ → tìm chứng từ, nêu trạng thái và bước hướng dẫn liên quan

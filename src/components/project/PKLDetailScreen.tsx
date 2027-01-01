@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 // createPortal removed - no longer needed
 import { motion, AnimatePresence } from 'motion/react';
-import { ArrowLeft, Truck, User, Calendar, Trash2, QrCode, Plus, CheckCircle, Check, FileText, FileSpreadsheet, ListChecks, UploadCloud, ExternalLink, Info, Loader2, RefreshCw, Settings, MoreVertical, PackageCheck, Clock, Link2, Search } from 'lucide-react';
+import { ArrowLeft, Truck, User, Calendar, Trash2, QrCode, Plus, CheckCircle, Check, FileText, FileSpreadsheet, ListChecks, UploadCloud, ExternalLink, Info, Loader2, RefreshCw, Settings, MoreVertical, PackageCheck, Link2, Search } from 'lucide-react';
 import {
   collection, query, where, onSnapshot, doc, setDoc, updateDoc, deleteDoc, addDoc, serverTimestamp, getDocs, getDoc
 } from 'firebase/firestore';
@@ -413,7 +413,6 @@ export function PKLDetailScreen({
   const [centeredToast, setCenteredToast] = useState<{ show: boolean; message: string }>({ show: false, message: '' });
 
  // Search state inside Modal chọn kiện
- const [selectSearchTerm, setSelectSearchTerm] = useState('');
 
   // Suy luận cụm cho kiện khi quét QR/thêm thủ công:
   // 1) Lấy từ kiện packing, 2) Tra projectEntries theo mã module (ưu tiên rawQrData chứa mã thật), 3) Tìm kiện khác cùng tên có cụm
@@ -677,14 +676,12 @@ export function PKLDetailScreen({
 
   for (let i = 0; i < currentManual.length; i++) {
     if ((currentManual[i].rawQR || '').toLowerCase().startsWith('ctht-')) {
-    console.log(`[CTHT-QR] Xóa rawQR: "${currentManual[i].name}" "${currentManual[i].rawQR}"`);
     currentManual[i] = { ...currentManual[i], rawQR: '' };
     clearedCount++;
     }
   }
   for (let i = 0; i < currentScanQR.length; i++) {
     if ((currentScanQR[i].rawQR || '').toLowerCase().startsWith('ctht-')) {
-    console.log(`[CTHT-QR] Xóa rawQR: "${currentScanQR[i].name}" "${currentScanQR[i].rawQR}"`);
     currentScanQR[i] = { ...currentScanQR[i], rawQR: '' };
     clearedCount++;
     }
@@ -1159,16 +1156,6 @@ export function PKLDetailScreen({
  return unsub;
  }, [currentPkl.id]);
 
- // Lấy ra danh sách các ID kiện đã được xếp trong PKL bất kỳ (để chặn bốc trùng)
- // Thực tế, để chính xác, ta sẽ truy vấn tất cả loading_histories
- const [allLoadedPackageIds, setAllLoadedPackageIds] = useState<string[]>([]);
- useEffect(() => {
- const unsub = onSnapshot(collection(db, 'loading_histories'), (snapshot) => {
- const ids = snapshot.docs.map(docSnap => docSnap.data().packageId as string);
- setAllLoadedPackageIds(ids);
- });
- return unsub;
- }, []);
 
 
 
@@ -1624,16 +1611,6 @@ export function PKLDetailScreen({
     const savedManual = (currentPkl as any).manualItems || [];
     const savedScanQR = (currentPkl as any).scanQRItems || [];
     const pklItems = [...savedManual, ...savedScanQR];
-    console.log('[GUEST-SCAN] Bắt đầu quét QR nhận hàng:', {
-      rawQR: rawName,
-      key,
-      pklCode: currentPkl.pklCode,
-      totalPklItems: pklItems.length,
-      manualCount: savedManual.length,
-      scanQRCount: savedScanQR.length,
-      isGuest,
-      user: user?.displayName || user?.email || 'unknown',
-    });
     const matched = pklItems.find((it: any) => {
       const itQr = normalizeLoadRawQR(it.rawQR || '').toLowerCase().trim();
       if (itQr && itQr === key) return true;
@@ -1643,7 +1620,6 @@ export function PKLDetailScreen({
       return itName === rawName.toLowerCase().trim() || itName === key || baseName === baseQr;
     });
     if (matched) {
-      console.log('[GUEST-SCAN] Khớp kiện:', { name: matched.name, rawQR: matched.rawQR });
     } else {
       console.warn('[GUEST-SCAN] Không khớp kiện nào. Chi tiết so sánh:', {
         scannedKey: key,
@@ -1698,10 +1674,6 @@ export function PKLDetailScreen({
     // Key chuẩn theo rawQR lưu trên kiện (để tick xanh luôn khớp), fallback sang tên kiện/key quét được
     const storeKey = (normalizeLoadRawQR(target.rawQR || '') || target.name || key).toLowerCase().trim();
     if (receivedKeys.has(storeKey)) {
-      console.log('[GUEST-SCAN] Kiện đã được nhận trước đó (quét trùng):', {
-        name: target.name,
-        storeKey,
-      });
       showSuccess(t('Kiện đã được nhận hàng trước đó'));
       return;
     }
@@ -1754,11 +1726,6 @@ export function PKLDetailScreen({
   rawName = rawName.split('----')[0].trim();
   }
 
-  console.log('[LOAD-SCAN] Bắt đầu quét QR xếp lên xe:', {
-    rawQR: rawName,
-    pklCode: currentPkl.pklCode,
-    totalPackingItems: allPackingItems.length,
-  });
 
   // So khớp kiện theo cả tem thùng, tem tạm EC1, "Tên #X/Y" và "mã|N":
   // quy mọi dạng về (mã gốc + số cá thể) rồi so với rawQR / tên kiện đóng gói.
@@ -1797,14 +1764,11 @@ export function PKLDetailScreen({
   });
 
   if (allMatched.length > 0) {
-    console.log('[LOAD-SCAN] Khớp bước 1 (rawQR chính xác):', { name: allMatched[0].item.name, count: allMatched.length });
   } else {
     // Bước 2: Fallback theo tem tạm / "Tên #X/Y" / "mã|N" / mã gốc
     allMatched = allPackingItems.filter(khopKien);
     if (allMatched.length > 0) {
-      console.log('[LOAD-SCAN] Khớp tem tạm / theo tên:', { name: allMatched[0].item.name, count: allMatched.length, scanKeys });
     } else {
-      console.log('[LOAD-SCAN] Không khớp kiện đóng gói — thử lưu QR thô...');
     }
   }
 
@@ -1887,42 +1851,9 @@ export function PKLDetailScreen({
  }
  };
 
-  // Danh sách rawQR đã có trong phiếu lên hàng (dùng để ẩn kiện trùng)
- const loadedRawQRCodes = React.useMemo(() => {
-   const set = new Set<string>();
-   loadingHistories.forEach(h => {
-     const raw = (h as any).rawQrData;
-     if (raw) set.add(String(raw).toLowerCase().trim());
-   });
-   return set;
- }, [loadingHistories]);
 
- // Danh sách các kiện đã HOÀN TẤT đóng gói và còn số lượng để xếp lên xe
- const eligibleManualItems = (() => {
- const seen = new Set<string>();
- const allSavedItemIds = new Set([
-   ...((currentPkl as any).manualItems || []).map((m: any) => m.id),
-   ...((currentPkl as any).scanQRItems || []).map((s: any) => s.id)
- ]);
- return allPackingItems.filter(entry => {
- const name = (entry.item?.name || '').toLowerCase();
- if (seen.has(name)) return false;
- seen.add(name);
- // Ẩn nếu đã có trong manualItems hoặc scanQRItems
- if (allSavedItemIds.has(entry.item.id || '')) return false;
- // Ẩn nếu rawQR đã có trong loading_histories (trùng khi quét QR)
- if (entry.item?.rawQR && loadedRawQRCodes.has(entry.item.rawQR.toLowerCase().trim())) return false;
- return entry.item?.packed;
- });
- })();
 
  // Tìm kiếm kiện trong Modal thủ công
- const filteredEligibleItems = eligibleManualItems.filter(entry => {
- const search = selectSearchTerm.toLowerCase();
- return (entry.item?.name || '').toLowerCase().includes(search) ||
- (entry.item?.cluster || '').toLowerCase().includes(search) ||
- (entry.item?.rawQR || '').toLowerCase().includes(search);
- });
 
  const isPklProjectAll = !currentPkl.projectId || currentPkl.projectId === 'all';
  const totalToLoadCount = React.useMemo(() => {
